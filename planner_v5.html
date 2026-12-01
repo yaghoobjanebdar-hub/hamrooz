@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پلنر شمسی</title>
+<style>
+:root{--bg:#f4f6f2;--card:#fff;--tx:#20312c;--mu:#78847e;--bd:#e7ece7;--ac:#173b35;--red:#c45b55;--tdy:#e8f1ec;--gold:#c9962e}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212a;--tx:#e8edf5;--mu:#93a0b3;--bd:#2c3542;--ac:#3f8f6b;--red:#e8837c;--tdy:#22382f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;line-height:1.6}
+.wrap{max-width:980px;margin:auto;padding:12px;display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:820px){.wrap{grid-template-columns:1.5fr 1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+h2{margin:0;font-size:1.1rem}h3{margin:8px 0;font-size:1rem}
+button,input,select{font:inherit;color:inherit}
+button{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+button.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+input,select{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:6px 8px;width:100%}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.wd{text-align:center;font-size:.8rem;color:var(--mu)}
+.d{min-height:54px;border:1px solid var(--bd);border-radius:8px;padding:3px 5px;cursor:pointer;position:relative;font-size:.95rem}
+.d.o{visibility:hidden}.d.h,.d.f{color:var(--red)}.d.t{background:var(--tdy)}.d.s{outline:2px solid var(--ac)}
+.d small{display:block;font-size:.62rem;color:var(--mu);line-height:1.2}
+.dot{position:absolute;bottom:4px;left:5px;width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.dot.k{left:16px;background:var(--gold)}.dot.m{left:27px;background:var(--red)}
+.inc{color:#2e7d4f}.exp{color:var(--red)}.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;font-size:.85rem}.sum div{background:var(--bg);border-radius:10px;padding:6px 2px}.sum b{display:block;font-size:.8rem}
+.row{display:flex;gap:6px;margin:6px 0}
+.it{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--bd);padding:6px 0;gap:6px}
+.it.done .nm{text-decoration:line-through;color:var(--mu)}
+.pri{font-size:.7rem;padding:2px 6px;border-radius:6px;background:var(--bg)}.pri.high{color:var(--red)}
+.pb{height:7px;background:var(--bg);border-radius:9px;overflow:hidden;margin:0 0 6px}.pb i{display:block;height:100%;background:var(--ac)}
+.pn{width:64px;padding:3px 6px}.it label{flex:1;display:flex;gap:6px;align-items:center}.it input[type=checkbox]{width:auto}
+.mu{color:var(--mu);font-size:.85rem}
+#toast{position:fixed;bottom:14px;inset-inline:12px;margin:auto;max-width:420px;background:var(--ac);color:#fff;padding:10px 14px;border-radius:10px;display:none;z-index:9}
+@media(max-width:520px){.d{min-height:46px;font-size:.85rem}.d small{display:none}}
+#pvw{display:none;position:fixed;inset:0;background:#8a928d;z-index:20;overflow:auto;padding:10px}#pvw.on{display:block}
+.pbar{position:sticky;top:0;display:flex;gap:8px;margin-bottom:8px;z-index:2}
+#sht{background:#fff;color:#111;margin:auto;padding:10mm;width:210mm;min-height:297mm;box-sizing:border-box;font-size:12px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#sht.land{width:297mm;min-height:210mm}
+#sht h1{margin:0 0 2px;font-size:20px}#sht h3{margin:10px 0 4px;font-size:14px}#sht .sub{color:#555;margin-bottom:8px}
+#sht table{width:100%;border-collapse:collapse}#sht td,#sht th{border:1px solid #444;padding:3px 5px;vertical-align:top;text-align:right}#sht th{background:#e8f1ec}
+#sht .r{color:#c0392b}#sht .g9{color:#777;font-size:9px}#sht tr{page-break-inside:avoid}#sht .ft{margin-top:8px;color:#888;font-size:9px;text-align:center}
+@media print{body.pp>*{display:none!important}body.pp>#pvw{display:block!important;position:static;background:none;padding:0;overflow:visible}.pbar{display:none!important}#sht{width:auto!important;min-height:0!important;padding:0;margin:0}}
+.top{max-width:980px;margin:auto;padding:12px 12px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}.top b{font-size:1.15rem}
+.sw{display:flex;gap:8px;margin:4px 0 8px}.sw i{width:28px;height:28px;border-radius:50%;cursor:pointer;display:inline-block;border:2px solid var(--bd)}
+ul.mu{padding-inline-start:18px;margin:6px 0}details summary{cursor:pointer;margin:6px 0}
+</style>
+<style id="pgs"></style>
+</head>
+<body>
+<header class="top"><b id="bn"></b><span class="mu" id="tdy"></span></header>
+<noscript><p style="padding:12px">برای استفاده از برنامه، جاوااسکریپت مرورگر باید فعال باشد.</p></noscript>
+<div class="wrap">
+ <section class="card">
+  <div class="bar">
+   <button class="g" id="nx" aria-label="ماه بعد">›</button>
+   <h2 id="ttl"></h2>
+   <button class="g" id="pv" aria-label="ماه قبل">‹</button>
+  </div>
+  <div class="bar"><button class="g" id="td">امروز</button><span class="mu" id="gr"></span></div>
+  <div class="grid" id="wd"></div>
+  <div class="grid" id="g" style="margin-top:4px"></div>
+  <p class="mu">قرمز: تعطیل رسمی یا جمعه · نقطه سبز: یادآور · طلایی: برنامه · قرمز: تراکنش مالی</p>
+  <p class="mu">تعطیلات ۱۴۰۵ بر پایه تقویم رسمی منتشرشده است. تاریخ مناسبت‌های قمری ممکن است با رؤیت هلال ±۱ روز تغییر کند. تعطیلات قمری ۱۴۰۶ را پس از انتشار تقویم رسمی از بخش «به‌روزرسانی تعطیلات» اضافه کنید.</p>
+ </section>
+
+ <section style="display:grid;gap:12px;align-content:start">
+  <div class="card" id="wl" style="display:none">
+   <h3>خوش آمدید 👋</h3>
+   <p class="mu">برای آشنایی سریع، داده نمونه را بارگذاری کنید و بعد با یک کلیک حذفش کنید. یا مستقیم با صفحه خالی شروع کنید.</p>
+   <div class="row"><button id="wy">بارگذاری داده نمونه</button><button class="g" id="wn">شروع با صفحه خالی</button></div>
+  </div>
+  <div class="card">
+   <h3 id="dt"></h3>
+   <div id="hl" class="mu"></div>
+   <h3>برنامه روز</h3>
+   <div id="tl"></div>
+   <input id="tt" placeholder="مثلاً مطالعه فصل اول" maxlength="100">
+   <div class="row"><select id="tp"><option value="normal">اولویت عادی</option><option value="high">اولویت بالا</option><option value="low">اولویت پایین</option></select><select id="tg"></select></div>
+   <button id="ta">افزودن برنامه</button>
+   <h3>یادآورها</h3>
+   <div id="rl"></div>
+   <h3>یادآور جدید</h3>
+   <input id="rt" placeholder="عنوان یادآور">
+   <div class="row"><input id="rd" placeholder="تاریخ: ۱۴۰۵/۰۳/۱۵" inputmode="numeric"><input id="rh" type="time"></div>
+   <button id="add">افزودن یادآور</button>
+   <div class="row"><button class="g" id="ntf">فعال‌سازی اعلان مرورگر</button></div>
+   <p class="mu" id="ns"></p>
+  </div>
+  <div class="card">
+   <h3>اهداف <span id="gt"></span></h3>
+   <div id="gl"></div>
+   <div class="row"><input id="gn" placeholder="هدف این ماه، مثلاً ۴ کتاب بخوانم" maxlength="100"><button id="ga">افزودن</button></div>
+   <p class="mu">اگر برنامه‌ای را به یک هدف وصل کنید، درصد پیشرفت هدف خودکار حساب می‌شود؛ وگرنه درصد را دستی بنویسید.</p>
+   <p class="mu" id="st"></p>
+  </div>
+  <div class="card">
+   <h3>عادت‌ها <span id="hh"></span></h3>
+   <div id="hb"></div>
+   <div class="row"><input id="hn" placeholder="عادت جدید، مثلاً ۳۰ دقیقه مطالعه" maxlength="60"><button id="ha">افزودن</button></div>
+  </div>
+  <div class="card">
+   <h3>هزینه و درآمد <span id="fh"></span></h3>
+   <div id="fl"></div>
+   <div class="row"><select id="ft"><option value="out">هزینه</option><option value="in">درآمد</option></select><select id="fc"></select></div>
+   <div class="row"><input id="fm" inputmode="numeric" placeholder="مبلغ، مثلاً ۲۵۰٬۰۰۰"><input id="fu" maxlength="12" title="واحد پول" style="width:90px"></div>
+   <input id="fn" placeholder="توضیح (اختیاری)" maxlength="80">
+   <div class="row"><button id="fb">ثبت تراکنش</button></div>
+  </div>
+  <div class="card">
+   <h3>خلاصه مالی <span id="sm"></span></h3>
+   <div class="sum"><div>درآمد<b class="inc" id="si"></b></div><div>هزینه<b class="exp" id="so"></b></div><div>مانده<b id="sb"></b></div></div>
+   <h3>بودجه هزینه این ماه</h3>
+   <div class="row"><input id="bg" inputmode="numeric" placeholder="سقف هزینه ماه (خالی = بدون بودجه)"><button class="g" id="bs">ذخیره</button></div>
+   <div id="bp"></div><p class="mu" id="bt"></p>
+   <h3>هزینه به تفکیک دسته</h3>
+   <div id="fcat"></div>
+   <div class="row"><button class="g" id="fx">خروجی CSV این ماه</button></div>
+  </div>
+  <div class="card">
+   <h3>شخصی‌سازی و داده‌ها</h3>
+   <input id="stb" placeholder="نام برنامه / برند شما" maxlength="40">
+   <div class="row"><input id="sto" placeholder="نام شما (روی چاپ‌ها)" maxlength="40"></div>
+   <input id="sts" placeholder="ایمیل یا آیدی پشتیبانی" maxlength="60" dir="ltr">
+   <p class="mu">رنگ برنامه</p>
+   <div class="sw" id="sth"><i data-th="green" style="background:#173b35"></i><i data-th="blue" style="background:#2563eb"></i><i data-th="purple" style="background:#7c3aed"></i><i data-th="orange" style="background:#c2410c"></i></div>
+   <div class="row"><button class="g" id="dmo">بارگذاری داده نمونه</button><button class="g" id="dmx">حذف داده نمونه</button></div>
+   <div class="row"><button class="g" id="wipe" style="color:var(--red)">پاک کردن همه اطلاعات</button></div>
+  </div>
+  <div class="card">
+   <h3>راهنما و درباره</h3>
+   <details><summary>راهنمای سریع</summary><ul class="mu">
+    <li>روی هر روز تقویم بزنید؛ برنامه، یادآور، عادت و تراکنش همان روز را همان‌جا ثبت می‌کنید.</li>
+    <li>برنامه را به یک هدف وصل کنید تا درصد پیشرفت هدف خودکار حساب شود.</li>
+    <li>از «چاپ و خروجی PDF» گزارش ماه و قالب‌های چاپی بگیرید.</li>
+    <li>اطلاعات فقط روی همین دستگاه ذخیره می‌شود. قبل از تعویض گوشی یا پاک کردن داده‌های مرورگر، پشتیبان JSON بگیرید.</li>
+    <li>اعلان‌ها فقط وقتی صفحه باز است کار می‌کنند.</li>
+   </ul></details>
+   <p class="mu" id="ab"></p>
+  </div>
+  <div class="card">
+   <h3>چاپ و خروجی PDF</h3>
+   <select id="ptp"><option value="rep">گزارش ماهانه (برنامه، اهداف، عادت‌ها، مالی)</option><option value="cal">تقویم ماهانه</option><option value="wk">برنامه هفتگی</option><option value="day">برنامه روزانه</option><option value="hab">ردیاب عادت ماهانه</option></select>
+   <label class="mu"><input type="checkbox" id="pbk" style="width:auto"> قالب خالی (بدون اطلاعات من)</label>
+   <div class="row"><button id="pbt">پیش‌نمایش و چاپ</button></div>
+   <p class="mu">برای PDF، در پنجره چاپ «ذخیره به‌صورت PDF» را انتخاب کنید. ماه یا روزِ باز در تقویم مبنا است.</p>
+  </div>
+  <div class="card">
+   <h3>پشتیبان‌گیری و انتقال</h3>
+   <div class="row"><button id="ex">دریافت پشتیبان JSON</button><button class="g" id="im">بازیابی</button></div>
+   <p class="mu" id="bk"></p>
+   <input type="file" id="fi" accept=".json" hidden>
+   <input id="em" type="email" placeholder="ایمیل (اختیاری، برای ارسال پشتیبان)" dir="ltr">
+   <div class="row"><button class="g" id="ml">ارسال پشتیبان به ایمیل</button></div>
+   <h3>به‌روزرسانی تعطیلات</h3>
+   <p class="mu">با فایل JSON به شکل {"1406-2-5":"نام مناسبت"} تعطیلات جدید اضافه کنید.</p>
+   <button class="g" id="hi">وارد کردن تعطیلات</button>
+   <input type="file" id="hf" accept=".json" hidden>
+   <p class="mu">داده‌ها فقط در همین مرورگر ذخیره می‌شوند و فقط با زدن «همگام‌سازی» در بخش ابری ارسال می‌شوند.</p>
+  </div>
+  <div class="card">
+   <h3>اتصال ابری (اختیاری)</h3>
+   <p class="mu">با Supabase و ایمیل. برای کار آفلاین لازم نیست و فقط با زدن «همگام‌سازی» داده ارسال می‌شود.</p>
+   <input id="cu" placeholder="https://xxxx.supabase.co" dir="ltr">
+   <div class="row"><input id="ck" placeholder="کلید عمومی (anon / publishable)" dir="ltr"></div>
+   <input id="ce" type="email" placeholder="ایمیل" dir="ltr">
+   <div class="row"><input id="cp" type="password" placeholder="رمز عبور" dir="ltr" autocomplete="current-password"></div>
+   <div class="row"><button id="cin">ورود</button><button class="g" id="cup">ثبت‌نام</button><button class="g" id="cout">خروج</button></div>
+   <label class="mu"><input type="checkbox" id="cf" style="width:auto"> شامل اطلاعات مالی در همگام‌سازی</label>
+   <button id="csy">همگام‌سازی</button>
+   <p class="mu" id="cst"></p>
+   <details><summary class="mu">راه‌اندازی جدول (فقط یک بار، در SQL Editor)</summary><pre dir="ltr" style="white-space:pre-wrap;font-size:.7rem;text-align:left">create table planner_data(
+  user_id uuid primary key references auth.users on delete cascade,
+  payload jsonb not null,
+  updated_at timestamptz default now());
+alter table planner_data enable row level security;
+create policy own on planner_data for all
+  using (auth.uid()=user_id) with check (auth.uid()=user_id);</pre></details>
+  </div>
+ </section>
+</div>
+<div id="pvw"><div class="pbar"><button id="ppr">چاپ / ذخیره PDF</button><button class="g" id="pcl" style="background:#fff;color:#111">بستن</button></div><div id="sht"></div></div>
+<div id="toast"></div>
+
+<script>
+/* ---------- تبدیل تاریخ شمسی/میلادی ---------- */
+function div(a,b){return ~~(a/b)}function mod(a,b){return a-~~(a/b)*b}
+var BR=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
+function g2d(gy,gm,gd){var d=div((gy+div(gm-8,6)+100100)*1461,4)+div(153*mod(gm+9,12)+2,5)+gd-34840408;return d-div(div(gy+100100+div(gm-8,6),100)*3,4)+752}
+function d2g(n){var j=4*n+139361631;j=j+div(div(4*n+183187720,146097)*3,4)*4-3908;var i=div(mod(j,1461),4)*5+308;var gd=div(mod(i,153),5)+1,gm=mod(div(i,153),12)+1;return[div(j,1461)-100100+div(8-gm,6),gm,gd]}
+function jalCal(jy){var gy=jy+621,lj=-14,jp=BR[0],jm,jump,i,n,leap,lg,march;
+ for(i=1;i<BR.length;i++){jm=BR[i];jump=jm-jp;if(jy<jm)break;lj+=div(jump,33)*8+div(mod(jump,33),4);jp=jm}
+ n=jy-jp;lj+=div(n,33)*8+div(mod(n,33)+3,4);if(mod(jump,33)===4&&jump-n===4)lj++;
+ lg=div(gy,4)-div((div(gy,100)+1)*3,4)-150;march=20+lj-lg;
+ if(jump-n<6)n=n-jump+div(jump+4,33)*33;leap=mod(mod(n+1,33)-1,4);if(leap===-1)leap=4;
+ return{leap:leap,gy:gy,march:march}}
+function j2d(jy,jm,jd){var r=jalCal(jy);return g2d(r.gy,3,r.march)+(jm-1)*31-div(jm,7)*(jm-7)+jd-1}
+function d2j(n){var gy=d2g(n)[0],jy=gy-621,r=jalCal(jy),f=g2d(gy,3,r.march),k=n-f,jm,jd;
+ if(k>=0){if(k<=185)return{jy:jy,jm:1+div(k,31),jd:mod(k,31)+1};k-=186}else{jy--;k+=179;if(r.leap===1)k++}
+ return{jy:jy,jm:7+div(k,30),jd:mod(k,30)+1}}
+function mLen(y,m){return m<=6?31:m<=11?30:(jalCal(y).leap===0?30:29)}
+function wday(y,m,d){return (j2d(y,m,d)+2)%7} /* 0 = شنبه */
+
+/* ---------- داده‌ها ---------- */
+var MN=["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+var WD=["ش","ی","د","س","چ","پ","ج"];
+var FIXED={"1-1":"آغاز نوروز","1-2":"عید نوروز","1-3":"عید نوروز","1-4":"عید نوروز","1-12":"روز جمهوری اسلامی","1-13":"سیزده‌به‌در","3-14":"رحلت امام خمینی","3-15":"قیام ۱۵ خرداد","11-22":"پیروزی انقلاب اسلامی","12-29":"ملی شدن صنعت نفت"};
+/* تعطیلات قمری هر سال به رؤیت هلال وابسته است؛ فقط موارد تاییدشده درج شده‌اند. بقیه را از «وارد کردن تعطیلات» اضافه کنید. */
+var LUNAR={"1405-1-1":"عید نوروز و عید فطر","1405-1-2":"عید نوروز و تعطیل عید فطر","1405-1-25":"شهادت امام جعفر صادق (ع)","1405-3-6":"عید سعید قربان","1405-3-14":"عید غدیر خم و رحلت امام خمینی","1405-4-3":"تاسوعای حسینی","1405-4-4":"عاشورای حسینی","1405-5-13":"اربعین حسینی","1405-5-21":"رحلت رسول اکرم (ص) و شهادت امام حسن (ع)","1405-5-22":"شهادت امام رضا (ع)","1405-5-30":"شهادت امام حسن عسکری (ع)","1405-6-8":"میلاد رسول اکرم (ص) و امام صادق (ع)","1405-10-2":"ولادت امام علی (ع) و روز پدر","1405-10-16":"مبعث رسول اکرم (ص)","1405-11-4":"ولادت حضرت قائم (عج)","1405-12-9":"شهادت امام علی (ع)","1405-12-19":"عید سعید فطر"};
+var DB={rem:[],hol:{},email:"",tasks:{},goals:{},habits:[],hc:{},tx:[],budget:{},cur:"تومان",set:{brand:"",owner:"",support:"",theme:"green",welcomed:0,lastBackup:0}};
+var MEM=null;
+function load(){try{var s=localStorage.getItem("planner_v1");if(s)DB=Object.assign(DB,JSON.parse(s))}catch(e){}}
+function save(){try{localStorage.setItem("planner_v1",JSON.stringify(DB))}catch(e){toast("ذخیره‌سازی مرورگر در دسترس نیست؛ پشتیبان بگیرید.")}}
+load();
+
+/* ---------- ابزار ---------- */
+var $=function(i){return document.getElementById(i)};
+function fa(n){return String(n).replace(/\d/g,function(d){return"۰۱۲۳۴۵۶۷۸۹"[d]})}
+function en(s){return String(s).replace(/[۰-۹]/g,function(d){return"۰۱۲۳۴۵۶۷۸۹".indexOf(d)}).replace(/[٠-٩]/g,function(d){return"٠١٢٣٤٥٦٧٨٩".indexOf(d)})}
+function key(y,m,d){return y+"-"+m+"-"+d}
+function holiday(y,m,d){var k=key(y,m,d),v=DB.hol[k];if(v==="-")return"";return v||LUNAR[k]||FIXED[m+"-"+d]||""}
+function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display="none"},5000)}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function gregStr(y,m,d){var g=d2g(j2d(y,m,d));return g[0]+"/"+g[1]+"/"+g[2]}
+
+/* ---------- وضعیت ---------- */
+var t0=d2j(g2d(new Date().getFullYear(),new Date().getMonth()+1,new Date().getDate()));
+var Y=t0.jy,M=t0.jm,SEL={y:t0.jy,m:t0.jm,d:t0.jd};
+
+function render(){
+ $("ttl").textContent=MN[M-1]+" "+fa(Y);var TD={};DB.tx.forEach(function(t){TD[t.date]=1});
+ var g1=d2g(j2d(Y,M,1)),g2=d2g(j2d(Y,M,mLen(Y,M)));
+ $("gr").textContent="میلادی: "+g1[0]+"/"+g1[1]+" تا "+g2[0]+"/"+g2[1];
+ var h="",off=wday(Y,M,1),i,n=mLen(Y,M);
+ for(i=0;i<off;i++)h+='<div class="d o"></div>';
+ for(i=1;i<=n;i++){
+  var w=wday(Y,M,i),hn=holiday(Y,M,i),has=DB.rem.some(function(r){return r.date===key(Y,M,i)}),hk=(DB.tasks[key(Y,M,i)]||[]).length,hm=TD[key(Y,M,i)];
+  var c="d"+(hn?" h":"")+(w===6?" f":"")+(Y===t0.jy&&M===t0.jm&&i===t0.jd?" t":"")+(SEL.y===Y&&SEL.m===M&&SEL.d===i?" s":"");
+  h+='<div class="'+c+'" data-d="'+i+'">'+fa(i)+(hn?"<small>"+esc(hn)+"</small>":"")+(has?'<span class="dot"></span>':"")+(hk?'<span class="dot k"></span>':"")+(hm?'<span class="dot m"></span>':"")+"</div>";
+ }
+ $("g").innerHTML=h;renderDay();renderTasks();renderGoals();renderHabits();renderFin();
+}
+function renderDay(){
+ var hn=holiday(SEL.y,SEL.m,SEL.d),k=key(SEL.y,SEL.m,SEL.d);
+ $("dt").textContent=WD_FULL[wday(SEL.y,SEL.m,SEL.d)]+" "+fa(SEL.d)+" "+MN[SEL.m-1]+" "+fa(SEL.y);
+ $("hl").textContent=hn?"مناسبت/تعطیلی: "+hn:"مناسبتی ثبت نشده است.";
+ var L=DB.rem.filter(function(r){return r.date===k}).sort(function(a,b){return a.time<b.time?-1:1});
+ $("rl").innerHTML=L.length?L.map(function(r){return'<div class="it'+(r.done?" done":"")+'"><span class="nm">'+esc(fa(r.time))+" — "+esc(r.title)+'</span><span><button class="g" data-k="'+r.id+'">✓</button> <button class="g" data-x="'+r.id+'">✕</button></span></div>'}).join(""):'<p class="mu">یادآوری برای این روز نیست.</p>';
+ $("rd").value=fa(SEL.y+"/"+("0"+SEL.m).slice(-2)+"/"+("0"+SEL.d).slice(-2));
+}
+var WD_FULL=["شنبه","یکشنبه","دوشنبه","سه‌شنبه","چهارشنبه","پنجشنبه","جمعه"];
+$("wd").innerHTML=WD.map(function(x){return'<div class="wd">'+x+"</div>"}).join("");
+
+$("g").onclick=function(e){var t=e.target.closest(".d");if(!t||t.classList.contains("o"))return;SEL={y:Y,m:M,d:+t.dataset.d};render()};
+$("nx").onclick=function(){M++;if(M>12){M=1;Y++}render()};
+$("pv").onclick=function(){M--;if(M<1){M=12;Y--}render()};
+$("td").onclick=function(){Y=t0.jy;M=t0.jm;SEL={y:Y,m:M,d:t0.jd};render()};
+
+/* ---------- یادآورها ---------- */
+$("add").onclick=function(){
+ var t=$("rt").value.trim(),p=en($("rd").value).split(/[\/\-]/).map(Number),tm=$("rh").value;
+ if(!t)return toast("عنوان را وارد کنید.");
+ if(p.length!==3||p.some(isNaN)||p[1]<1||p[1]>12||p[2]<1||p[2]>mLen(p[0],p[1]))return toast("تاریخ معتبر نیست (مثال: ۱۴۰۵/۰۳/۱۵).");
+ if(!tm)return toast("ساعت را انتخاب کنید.");
+ DB.rem.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),title:t,date:key(p[0],p[1],p[2]),time:tm,done:false,notified:false});
+ save();$("rt").value="";SEL={y:p[0],m:p[1],d:p[2]};Y=p[0];M=p[1];render();toast("یادآور ثبت شد.");
+};
+$("rl").onclick=function(e){
+ var k=e.target.dataset.k,x=e.target.dataset.x;
+ if(k)DB.rem.forEach(function(r){if(r.id===k)r.done=!r.done});
+ if(x)DB.rem=DB.rem.filter(function(r){return r.id!==x});
+ if(k||x){save();render()}
+};
+function dueDate(r){var p=r.date.split("-").map(Number),g=d2g(j2d(p[0],p[1],p[2])),t=r.time.split(":");return new Date(g[0],g[1]-1,g[2],+t[0],+t[1])}
+function check(){
+ var now=new Date(),ch=false;
+ DB.rem.forEach(function(r){
+  if(r.done||r.notified||dueDate(r)>now)return;
+  r.notified=true;ch=true; /* جلوگیری از تکرار اعلان */
+  toast("⏰ یادآور: "+r.title);
+  try{if("Notification" in window&&Notification.permission==="granted")new Notification("یادآور پلنر",{body:r.title+" — "+fa(r.time)})}catch(e){}
+ });
+ if(ch){save();renderDay()}
+}
+function nstat(){$("ns").textContent=!("Notification" in window)?"این مرورگر از اعلان پشتیبانی نمی‌کند؛ یادآور داخل برنامه کار می‌کند.":Notification.permission==="granted"?"اعلان فعال است (فقط وقتی صفحه باز است).":Notification.permission==="denied"?"اعلان در مرورگر مسدود است.":"اعلان هنوز فعال نشده است."}
+$("ntf").onclick=function(){if(!("Notification" in window))return nstat();Notification.requestPermission().then(nstat)};
+setInterval(check,20000);
+
+/* ---------- پشتیبان‌گیری ---------- */
+function dl(name,obj){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,1)],{type:"application/json"}));a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000)}
+function stamp(){return t0.jy+"-"+t0.jm+"-"+t0.jd}
+$("ex").onclick=function(){DB.set.lastBackup=Date.now();save();bkInfo();dl("planner-backup-"+stamp()+".json",DB)};
+$("im").onclick=function(){$("fi").click()};
+function readJSON(f,cb){var r=new FileReader();r.onload=function(){try{cb(JSON.parse(r.result))}catch(e){toast("فایل معتبر نیست.")}};r.readAsText(f)}
+$("fi").onchange=function(e){var f=e.target.files[0];if(!f)return;readJSON(f,function(o){
+ if(!Array.isArray(o.rem))return toast("ساختار پشتیبان درست نیست.");
+ merge(o);
+ save();$("em").value=DB.email;render();toast("بازیابی انجام شد (بدون حذف اطلاعات فعلی).")});e.target.value=""};
+$("hi").onclick=function(){$("hf").click()};
+$("hf").onchange=function(e){var f=e.target.files[0];if(!f)return;readJSON(f,function(o){
+ var n=0;Object.keys(o).forEach(function(k){if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(k)&&typeof o[k]==="string"){DB.hol[k]=o[k];n++}});
+ save();render();toast(n+" مناسبت اضافه شد.")});e.target.value=""};
+$("em").onchange=function(){DB.email=$("em").value.trim();save()};
+$("ml").onclick=function(){
+ var m=$("em").value.trim();if(!/^\S+@\S+\.\S+$/.test(m))return toast("ایمیل معتبر وارد کنید.");
+ DB.email=m;save();dl("planner-backup-"+stamp()+".json",DB);
+ toast("فایل پشتیبان دانلود شد؛ آن را به ایمیل خود پیوست کنید.");
+ location.href="mailto:"+m+"?subject="+encodeURIComponent("پشتیبان پلنر شمسی")+"&body="+encodeURIComponent("فایل پشتیبان را پیوست کنید.");
+};
+
+/* ---------- برنامه روز و اهداف ---------- */
+var PRI={high:"بالا",normal:"عادی",low:"پایین"},PO={high:0,normal:1,low:2};
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function renderTasks(){
+ var k=key(SEL.y,SEL.m,SEL.d),gs=DB.goals[SEL.y+"-"+SEL.m]||[];
+ var L=(DB.tasks[k]||[]).slice().sort(function(a,b){return (a.done-b.done)||(PO[a.pri]-PO[b.pri])});
+ $("tl").innerHTML=L.length?L.map(function(t){
+  var g=gs.filter(function(x){return x.id===t.goal})[0];
+  return '<div class="it'+(t.done?" done":"")+'"><label><input type="checkbox" data-c="'+t.id+'"'+(t.done?" checked":"")+'><span class="nm">'+esc(t.title)+'</span></label><span><small class="pri '+(PRI[t.pri]?t.pri:"normal")+'">'+(PRI[t.pri]||PRI.normal)+'</small>'+(g?' <small class="mu">🎯 '+esc(g.name)+'</small>':"")+' <button class="g" data-xt="'+t.id+'">✕</button></span></div>'}).join(""):'<p class="mu">برنامه‌ای برای این روز نیست.</p>';
+ $("tg").innerHTML='<option value="">بدون هدف</option>'+gs.map(function(g){return'<option value="'+g.id+'">'+esc(g.name)+"</option>"}).join("");
+}
+function goalPct(g){
+ var all=[];Object.keys(DB.tasks).forEach(function(k){DB.tasks[k].forEach(function(t){if(t.goal===g.id)all.push(t)})});
+ return all.length?{p:Math.round(all.filter(function(t){return t.done}).length/all.length*100),auto:1}:{p:Math.max(0,Math.min(100,Number(g.progress)||0)),auto:0};
+}
+function renderGoals(){
+ var gs=DB.goals[Y+"-"+M]||[];$("gt").textContent="— "+MN[M-1]+" "+fa(Y);
+ $("gl").innerHTML=gs.length?gs.map(function(g){var s=goalPct(g);
+  return '<div class="it"><span class="nm">'+esc(g.name)+'</span><span>'+(s.auto?'<small class="mu">خودکار</small>':'<input class="pn" type="number" min="0" max="100" inputmode="numeric" value="'+s.p+'" data-gp="'+g.id+'">')+' <b>'+fa(s.p)+'٪</b> <button class="g" data-xg="'+g.id+'">✕</button></span></div><div class="pb"><i style="width:'+s.p+'%"></i></div>'}).join(""):'<p class="mu">برای این ماه هدفی ثبت نشده است.</p>';
+ var pre=Y+"-"+M+"-",tot=0,dn=0;
+ Object.keys(DB.tasks).forEach(function(k){if(k.indexOf(pre)===0)DB.tasks[k].forEach(function(t){tot++;if(t.done)dn++})});
+ $("st").textContent=tot?"برنامه‌های این ماه: "+fa(dn)+" از "+fa(tot)+" انجام شد ("+fa(Math.round(dn/tot*100))+"٪)":"";
+}
+function addTask(){
+ var t=$("tt").value.trim();if(!t)return toast("عنوان برنامه را وارد کنید.");
+ var k=key(SEL.y,SEL.m,SEL.d);(DB.tasks[k]=DB.tasks[k]||[]).push({id:uid(),title:t,done:false,pri:$("tp").value,goal:$("tg").value});
+ save();$("tt").value="";render();toast("برنامه اضافه شد.");
+}
+$("ta").onclick=addTask;
+$("tt").onkeydown=function(e){if(e.key==="Enter")addTask()};
+$("tl").onclick=function(e){var x=e.target.dataset.xt;if(!x)return;var k=key(SEL.y,SEL.m,SEL.d);DB.tasks[k]=(DB.tasks[k]||[]).filter(function(t){return t.id!==x});if(!DB.tasks[k].length)delete DB.tasks[k];save();render()};
+$("tl").onchange=function(e){var c=e.target.dataset.c;if(!c)return;(DB.tasks[key(SEL.y,SEL.m,SEL.d)]||[]).forEach(function(t){if(t.id===c)t.done=e.target.checked});save();render()};
+function addGoal(){
+ var n=$("gn").value.trim();if(!n)return toast("عنوان هدف را وارد کنید.");
+ var k=Y+"-"+M;(DB.goals[k]=DB.goals[k]||[]).push({id:uid(),name:n,progress:0});save();$("gn").value="";render();
+}
+$("ga").onclick=addGoal;
+$("gn").onkeydown=function(e){if(e.key==="Enter")addGoal()};
+$("gl").onclick=function(e){var x=e.target.dataset.xg;if(!x)return;
+ DB.goals[Y+"-"+M]=(DB.goals[Y+"-"+M]||[]).filter(function(g){return g.id!==x});
+ Object.keys(DB.tasks).forEach(function(k){DB.tasks[k].forEach(function(t){if(t.goal===x)t.goal=""})});save();render()};
+$("gl").onchange=function(e){var x=e.target.dataset.gp;if(!x)return;
+ var v=Math.max(0,Math.min(100,Math.round(Number(en(e.target.value))||0)));
+ (DB.goals[Y+"-"+M]||[]).forEach(function(g){if(g.id===x)g.progress=v});save();renderGoals()};
+
+/* ---------- عادت‌ها ---------- */
+function renderHabits(){
+ var k=key(SEL.y,SEL.m,SEL.d),c=DB.hc[k]||{},pre=SEL.y+"-"+SEL.m+"-";
+ $("hh").textContent="— "+fa(SEL.d)+" "+MN[SEL.m-1];
+ $("hb").innerHTML=DB.habits.length?DB.habits.map(function(h){var n=0;
+  Object.keys(DB.hc).forEach(function(d){if(d.indexOf(pre)===0&&DB.hc[d][h.id])n++});
+  return '<div class="it"><label><input type="checkbox" data-h="'+h.id+'"'+(c[h.id]?" checked":"")+'><span class="nm">'+esc(h.name)+'</span></label><span><small class="mu">'+fa(n)+" از "+fa(mLen(SEL.y,SEL.m))+' روز</small> <button class="g" data-xh="'+h.id+'">✕</button></span></div>'}).join(""):'<p class="mu">عادتی ثبت نشده است.</p>';
+}
+function addHabit(){var n=$("hn").value.trim();if(!n)return toast("نام عادت را وارد کنید.");DB.habits.push({id:uid(),name:n});save();$("hn").value="";render()}
+$("ha").onclick=addHabit;
+$("hn").onkeydown=function(e){if(e.key==="Enter")addHabit()};
+$("hb").onchange=function(e){var h=e.target.dataset.h;if(!h)return;var k=key(SEL.y,SEL.m,SEL.d),c=DB.hc[k]=DB.hc[k]||{};
+ if(e.target.checked)c[h]=1;else delete c[h];if(!Object.keys(c).length)delete DB.hc[k];save();renderHabits()};
+$("hb").onclick=function(e){var x=e.target.dataset.xh;if(!x||!confirm("این عادت و سابقه‌اش حذف شود؟"))return;
+ DB.habits=DB.habits.filter(function(h){return h.id!==x});
+ Object.keys(DB.hc).forEach(function(d){delete DB.hc[d][x];if(!Object.keys(DB.hc[d]).length)delete DB.hc[d]});save();render()};
+
+/* ---------- ادغام داده (بازیابی و ابر) ---------- */
+function merge(o){
+ if(!o||typeof o!=="object")return;
+ (Array.isArray(o.tx)?o.tx:[]).forEach(function(x){if(x&&/^[\w-]{1,40}$/.test(x.id)&&(x.type==="in"||x.type==="out")&&/^\d{4}-\d{1,2}-\d{1,2}$/.test(x.date)&&isFinite(x.amt)&&x.amt>0&&!DB.tx.some(function(c){return c.id===x.id}))DB.tx.push({id:x.id,date:x.date,type:x.type,amt:Math.round(Number(x.amt)),cat:String(x.cat||"سایر").slice(0,30),note:String(x.note||"").slice(0,80)})});
+ var bd=o.budget&&typeof o.budget==="object"?o.budget:{};Object.keys(bd).forEach(function(k){if(/^\d{4}-\d{1,2}$/.test(k)&&isFinite(bd[k])&&bd[k]>0&&!DB.budget[k])DB.budget[k]=Math.round(Number(bd[k]))});
+ [["rem"],["habits"]].forEach(function(n){n=n[0];var cur=DB[n]=DB[n]||[];(Array.isArray(o[n])?o[n]:[]).forEach(function(x){if(x&&/^[\w-]{1,40}$/.test(x.id)&&!cur.some(function(c){return c.id===x.id}))cur.push(x)})});
+ var hc=o.hc&&typeof o.hc==="object"?o.hc:{};Object.keys(hc).forEach(function(d){if(hc[d]&&typeof hc[d]==="object")DB.hc[d]=Object.assign({},hc[d],DB.hc[d]||{})});
+ Object.assign(DB.hol,o.hol||{});if(o.email)DB.email=o.email;
+ [["tasks"],["goals"]].forEach(function(n){var src=o[n]||{};if(typeof src!=="object"||Array.isArray(src))return;Object.keys(src).forEach(function(k){if(!Array.isArray(src[k]))return;var cur=DB[n]=DB[n]||{};cur[k]=cur[k]||[];src[k].forEach(function(x){if(x&&/^[\w-]{1,40}$/.test(x.id)&&!cur[k].some(function(c){return c.id===x.id}))cur[k].push(x)})})});
+}
+
+/* ---------- اتصال ابری (Supabase، اختیاری) ---------- */
+var CL={url:"",key:"",ses:null};
+try{CL=Object.assign(CL,JSON.parse(localStorage.getItem("planner_cloud")||"{}"))}catch(e){}
+function csave(){try{localStorage.setItem("planner_cloud",JSON.stringify(CL))}catch(e){}}
+function cs(m){$("cst").textContent=m}
+function cfg(){CL.url=$("cu").value.trim().replace(/\/$/,"");CL.key=$("ck").value.trim();
+ if(!/^https:\/\//.test(CL.url)||!CL.key)throw Error("آدرس پروژه (با https) و کلید عمومی را وارد کنید.");csave()}
+async function sb(path,opt,again){
+ opt=opt||{};var h=Object.assign({"Content-Type":"application/json",apikey:CL.key},opt.headers||{});
+ if(CL.ses&&!opt.noauth)h.Authorization="Bearer "+CL.ses.access_token;
+ var r=await fetch(CL.url+path,Object.assign({},opt,{headers:h}));
+ if(r.status===401&&!again&&!opt.noauth&&CL.ses&&CL.ses.refresh_token){await refresh();return sb(path,opt,true)}
+ return r}
+async function refresh(){
+ var r=await fetch(CL.url+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{"Content-Type":"application/json",apikey:CL.key},body:JSON.stringify({refresh_token:CL.ses.refresh_token})});
+ var o=await r.json();if(!r.ok||!o.access_token){CL.ses=null;csave();throw Error("نشست منقضی شد؛ دوباره وارد شوید.")}CL.ses=o;csave()}
+async function auth(up){
+ cfg();var e=$("ce").value.trim(),p=$("cp").value;if(!e||!p)throw Error("ایمیل و رمز عبور را وارد کنید.");
+ var r=await sb(up?"/auth/v1/signup":"/auth/v1/token?grant_type=password",{method:"POST",noauth:1,body:JSON.stringify({email:e,password:p})});
+ var o=await r.json();if(!r.ok)throw Error(o.msg||o.message||o.error_description||"ورود/ثبت‌نام ناموفق بود.");
+ $("cp").value="";DB.email=e;save();$("em").value=e;
+ if(o.access_token){CL.ses=o;csave();cs("وارد شدید: "+e)}else cs("ثبت‌نام انجام شد؛ اگر تأیید ایمیل فعال است، ایمیل را تأیید و سپس وارد شوید.")}
+async function sync(){
+ cfg();if(!CL.ses)throw Error("ابتدا وارد شوید.");var id=CL.ses.user.id;
+ var r=await sb("/rest/v1/planner_data?user_id=eq."+encodeURIComponent(id)+"&select=payload");
+ if(!r.ok)throw Error("خواندن ناموفق بود؛ SQL جدول را اجرا کرده‌اید؟");
+ var rows=await r.json();if(rows.length)merge(rows[0].payload);
+ var u=await sb("/rest/v1/planner_data?on_conflict=user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates"},body:JSON.stringify({user_id:id,payload:cloudData(),updated_at:new Date().toISOString()})});
+ if(!u.ok)throw Error("ذخیره ابری ناموفق بود؛ مجوزهای جدول را بررسی کنید.");
+ save();render();cs("همگام‌سازی انجام شد: "+fa(new Date().toTimeString().slice(0,5))+" (حذف‌ها بین دستگاه‌ها منتقل نمی‌شوند).")}
+function run(f){cs("در حال انجام...");f().catch(function(e){cs(e.message||"خطای شبکه؛ اینترنت را بررسی کنید.")})}
+$("cin").onclick=function(){run(function(){return auth(false)})};
+$("cup").onclick=function(){run(function(){return auth(true)})};
+$("csy").onclick=function(){run(sync)};
+$("cout").onclick=function(){CL.ses=null;csave();cs("از حساب ابری خارج شدید.")};
+$("cf").checked=!!CL.fin;$("cf").onchange=function(){CL.fin=$("cf").checked;csave()};$("cu").value=CL.url||"";$("ck").value=CL.key||"";$("ce").value=DB.email||"";
+if(CL.ses&&CL.ses.user)cs("وارد شده: "+CL.ses.user.email);
+
+/* ---------- هزینه و درآمد ---------- */
+var CAT={out:["خوراک","حمل‌ونقل","قبوض","اجاره/مسکن","سلامت","آموزش","سرگرمی","پوشاک","سایر"],in:["حقوق","فروش/کار آزاد","هدیه","سایر"]};
+function money(n){return fa(String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,"٬"))}
+function parseAmt(v){var n=Number(en(v).replace(/[,٬،\s]/g,""));return isFinite(n)&&n>0&&n<1e13?Math.round(n):0}
+function fillCat(){$("fc").innerHTML=(CAT[$("ft").value]||CAT.out).map(function(c){return"<option>"+c+"</option>"}).join("")}
+function cloudData(){var P=Object.assign({},DB);delete P.set;if(!CL.fin){delete P.tx;delete P.budget}return P}
+function renderFin(){
+ var k=key(SEL.y,SEL.m,SEL.d),u=DB.cur||"تومان";
+ $("fh").textContent="— "+fa(SEL.d)+" "+MN[SEL.m-1];
+ var L=DB.tx.filter(function(t){return t.date===k});
+ $("fl").innerHTML=L.length?L.map(function(t){return'<div class="it"><span class="nm">'+esc(t.cat)+(t.note?" — "+esc(t.note):"")+'</span><span><b class="'+(t.type==="in"?"inc":"exp")+'">'+(t.type==="in"?"+":"−")+money(t.amt)+'</b> <button class="g" data-xf="'+t.id+'">✕</button></span></div>'}).join(""):'<p class="mu">تراکنشی برای این روز نیست.</p>';
+ if(document.activeElement!==$("fu"))$("fu").value=u;
+ var pre=Y+"-"+M+"-",inc=0,out=0,cats={};
+ DB.tx.forEach(function(t){if(t.date.indexOf(pre)!==0)return;if(t.type==="in")inc+=t.amt;else{out+=t.amt;cats[t.cat]=(cats[t.cat]||0)+t.amt}});
+ $("sm").textContent="— "+MN[M-1]+" "+fa(Y);
+ $("si").textContent=money(inc)+" "+u;$("so").textContent=money(out)+" "+u;$("sb").textContent=(inc>=out?"":"−")+money(Math.abs(inc-out))+" "+u;
+ var bd=DB.budget[Y+"-"+M]||0;
+ if(document.activeElement!==$("bg"))$("bg").value=bd?fa(bd):"";
+ if(bd){var p=Math.round(out/bd*100);
+  $("bp").innerHTML='<div class="pb"><i style="width:'+Math.min(100,p)+'%;'+(p>=100?"background:var(--red)":p>=80?"background:var(--gold)":"")+'"></i></div>';
+  $("bt").textContent=fa(p)+"٪ از بودجه مصرف شده"+(p>=100?" — از بودجه گذشته‌اید":p>=80?" — نزدیک سقف بودجه":"");
+ }else{$("bp").innerHTML="";$("bt").textContent=""}
+ $("fcat").innerHTML=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a]}).map(function(c){var q=Math.round(cats[c]/out*100);return'<div class="it"><span class="nm">'+esc(c)+'</span><span class="mu">'+money(cats[c])+" ("+fa(q)+'٪)</span></div><div class="pb"><i style="width:'+q+'%"></i></div>'}).join("")||'<p class="mu">هزینه‌ای در این ماه ثبت نشده است.</p>';
+}
+function addTx(){
+ var a=parseAmt($("fm").value);if(!a)return toast("مبلغ معتبر وارد کنید.");
+ DB.tx.push({id:uid(),date:key(SEL.y,SEL.m,SEL.d),type:$("ft").value,amt:a,cat:$("fc").value,note:$("fn").value.trim().slice(0,80)});
+ save();$("fm").value="";$("fn").value="";render();toast("تراکنش ثبت شد.");
+}
+$("fb").onclick=addTx;
+$("fm").onkeydown=$("fn").onkeydown=function(e){if(e.key==="Enter")addTx()};
+$("ft").onchange=fillCat;
+$("fl").onclick=function(e){var x=e.target.dataset.xf;if(!x)return;DB.tx=DB.tx.filter(function(t){return t.id!==x});save();render()};
+$("fu").onchange=function(){DB.cur=$("fu").value.trim().slice(0,12)||"تومان";save();renderFin()};
+$("bs").onclick=function(){var v=$("bg").value.trim(),a=v?parseAmt(v):0,k=Y+"-"+M;if(a)DB.budget[k]=a;else delete DB.budget[k];save();renderFin();toast(a?"بودجه ذخیره شد.":"بودجه حذف شد.")};
+$("fx").onclick=function(){
+ var pre=Y+"-"+M+"-",rows=[["تاریخ شمسی","نوع","دسته","مبلغ ("+(DB.cur||"تومان")+")","توضیح"]];
+ DB.tx.filter(function(t){return t.date.indexOf(pre)===0}).sort(function(a,b){return a.date.split("-")[2]-b.date.split("-")[2]}).forEach(function(t){rows.push([t.date.replace(/-/g,"/"),t.type==="in"?"درآمد":"هزینه",t.cat,t.amt,t.note])});
+ if(rows.length<2)return toast("تراکنشی در این ماه نیست.");
+ var csv="\ufeff"+rows.map(function(r){return r.map(function(c){c=String(c);if(/^[=+\-@]/.test(c)&&isNaN(Number(c)))c="'"+c;return'"'+c.replace(/"/g,'""')+'"'}).join(",")}).join("\r\n");
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="finance-"+Y+"-"+M+".csv";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+};
+fillCat();
+
+/* ---------- چاپ، PDF و قالب‌های چاپی ---------- */
+function pHdr(t,x){return"<h1>"+t+'</h1><div class="sub">'+x+"</div>"}
+function mTitle(){return MN[M-1]+" "+fa(Y)}
+function dayLines(y,m,d,bl,max){
+ if(bl)return[];var k=key(y,m,d),a=[];
+ (DB.tasks[k]||[]).forEach(function(t){a.push((t.done?"☑ ":"☐ ")+t.title)});
+ DB.rem.filter(function(r){return r.date===k}).forEach(function(r){a.push("⏰ "+r.time+" "+r.title)});
+ return a.slice(0,max);
+}
+function tCal(bl){
+ var off=wday(Y,M,1),n=mLen(Y,M),c=Math.ceil((off+n)/7)*7;
+ var h=pHdr("تقویم "+mTitle(),"میلادی: "+gregStr(Y,M,1)+" تا "+gregStr(Y,M,n))+'<table style="table-layout:fixed"><tr>'+WD_FULL.map(function(w,i){return'<th class="'+(i===6?"r":"")+'">'+w+"</th>"}).join("")+"</tr>";
+ for(var i=0;i<c;i++){
+  if(i%7===0)h+="<tr>";var d=i-off+1;
+  if(d<1||d>n)h+='<td style="height:30mm"></td>';
+  else{var hn=holiday(Y,M,d);
+   h+='<td style="height:30mm" class="'+(hn||i%7===6?"r":"")+'"><b style="font-size:14px">'+fa(d)+'</b> <span class="g9">'+d2g(j2d(Y,M,d))[2]+"</span>"+(hn?'<div class="g9 r">'+esc(hn)+"</div>":"")+dayLines(Y,M,d,bl,3).map(function(x){return'<div class="g9" style="color:#222">'+esc(x)+"</div>"}).join("")+"</td>"}
+  if(i%7===6)h+="</tr>";
+ }
+ return h+"</table>";
+}
+function tWeek(bl){
+ var j0=j2d(SEL.y,SEL.m,SEL.d)-wday(SEL.y,SEL.m,SEL.d),a=d2j(j0),b=d2j(j0+6);
+ var h=pHdr("برنامه هفتگی","از "+fa(a.jd)+" "+MN[a.jm-1]+" تا "+fa(b.jd)+" "+MN[b.jm-1]+" "+fa(b.jy))+"<table>";
+ for(var i=0;i<7;i++){
+  var d=d2j(j0+i),hn=holiday(d.jy,d.jm,d.jd);
+  h+='<tr style="height:29mm"><td style="width:28mm" class="'+(hn||i===6?"r":"")+'"><b>'+WD_FULL[i]+"</b><br>"+fa(d.jd)+" "+MN[d.jm-1]+(hn?'<div class="g9">'+esc(hn)+"</div>":"")+"</td><td>"+dayLines(d.jy,d.jm,d.jd,bl,5).map(function(x){return"<div>"+esc(x)+"</div>"}).join("")+"</td></tr>";
+ }
+ return h+'</table><div style="border:1px solid #444;height:28mm;margin-top:4mm;padding:3px">یادداشت هفته</div>';
+}
+function tDay(bl){
+ var y=SEL.y,m=SEL.m,d=SEL.d,hn=holiday(y,m,d),k=key(y,m,d),T=bl?[]:(DB.tasks[k]||[]),R=bl?[]:DB.rem.filter(function(r){return r.date===k});
+ var h=pHdr(WD_FULL[wday(y,m,d)]+" "+fa(d)+" "+MN[m-1]+" "+fa(y),"میلادی: "+gregStr(y,m,d)+(hn?" — "+esc(hn):""));
+ function lines(n,f){var s="";for(var i=0;i<Math.max(n,f.length);i++)s+='<div style="border-bottom:1px solid #999;height:8mm;line-height:8mm">'+(f[i]?esc(f[i]):"")+"</div>";return s}
+ var tl=T.map(function(t){return(t.done?"☑ ":"☐ ")+t.title});
+ var hl=bl?[]:DB.habits.map(function(x){return((DB.hc[k]||{})[x.id]?"☑ ":"☐ ")+x.name});
+ var hrs="";
+ for(var i=6;i<=22;i++){var hh=("0"+i).slice(-2),tx=R.filter(function(r){return r.time.slice(0,2)===hh}).map(function(r){return r.time+" "+r.title}).join("، ");
+  hrs+='<tr style="height:12mm"><td style="width:16mm;text-align:center">'+fa(hh)+":۰۰</td><td>"+esc(tx)+"</td></tr>"}
+ return h+'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm"><div><b>برنامه‌های مهم</b>'+lines(8,tl)+'<b>عادت‌ها</b>'+lines(4,hl)+'<b>یادداشت</b>'+lines(5,[])+"</div><div><b>ساعت‌بندی</b><table>"+hrs+"</table></div></div>";
+}
+function tHab(bl){
+ var n=mLen(Y,M),H=bl?[]:DB.habits,rows=Math.max(8,H.length);
+ var h=pHdr("ردیاب عادت — "+mTitle(),"هر روز انجام‌شده را علامت بزنید")+'<table style="table-layout:fixed;font-size:9px"><tr><th style="width:42mm">عادت</th>';
+ for(var d=1;d<=n;d++)h+='<th class="'+(wday(Y,M,d)===6?"r":"")+'">'+fa(d)+"</th>";
+ h+="</tr>";
+ for(var i=0;i<rows;i++){var x=H[i];h+='<tr style="height:8mm"><td>'+(x?esc(x.name):"")+"</td>";
+  for(d=1;d<=n;d++)h+='<td style="text-align:center">'+(x&&(DB.hc[key(Y,M,d)]||{})[x.id]?"✓":"")+"</td>";
+  h+="</tr>"}
+ return h+"</table>";
+}
+function tRep(){
+ var pre=Y+"-"+M+"-",inc=0,out=0,L=[],tot=0,dn=0,u=esc(DB.cur||"تومان"),bd=DB.budget[Y+"-"+M]||0,gs=DB.goals[Y+"-"+M]||[];
+ DB.tx.forEach(function(t){if(t.date.indexOf(pre)===0){L.push(t);if(t.type==="in")inc+=t.amt;else out+=t.amt}});
+ L.sort(function(a,b){return a.date.split("-")[2]-b.date.split("-")[2]});
+ Object.keys(DB.tasks).forEach(function(k){if(k.indexOf(pre)===0)DB.tasks[k].forEach(function(t){tot++;if(t.done)dn++})});
+ var h=pHdr("گزارش ماهانه — "+mTitle(),"برنامه‌ها، اهداف، عادت‌ها و امور مالی");
+ h+="<p><b>برنامه‌ها:</b> "+fa(dn)+" از "+fa(tot)+" انجام شد"+(tot?" ("+fa(Math.round(dn/tot*100))+"٪)":"")+"</p><h3>اهداف</h3>";
+ h+=gs.length?'<table><tr><th>هدف</th><th style="width:25mm">پیشرفت</th></tr>'+gs.map(function(g){return"<tr><td>"+esc(g.name)+"</td><td>"+fa(goalPct(g).p)+"٪</td></tr>"}).join("")+"</table>":"<p>هدفی ثبت نشده است.</p>";
+ h+="<h3>عادت‌ها</h3>";
+ h+=DB.habits.length?"<table><tr><th>عادت</th><th>روزهای انجام‌شده</th></tr>"+DB.habits.map(function(x){var c=0;Object.keys(DB.hc).forEach(function(d){if(d.indexOf(pre)===0&&DB.hc[d][x.id])c++});return"<tr><td>"+esc(x.name)+"</td><td>"+fa(c)+" از "+fa(mLen(Y,M))+"</td></tr>"}).join("")+"</table>":"<p>عادتی ثبت نشده است.</p>";
+ h+="<h3>امور مالی ("+u+")</h3><table><tr><th>درآمد</th><th>هزینه</th><th>مانده</th>"+(bd?"<th>بودجه</th>":"")+"</tr><tr><td>"+money(inc)+"</td><td>"+money(out)+"</td><td>"+(inc>=out?"":"−")+money(Math.abs(inc-out))+"</td>"+(bd?"<td>"+money(bd)+" ("+fa(Math.round(out/bd*100))+"٪)</td>":"")+"</tr></table>";
+ if(L.length)h+="<h3>تراکنش‌ها</h3><table><tr><th>تاریخ</th><th>نوع</th><th>دسته</th><th>مبلغ</th><th>توضیح</th></tr>"+L.map(function(t){return"<tr><td>"+fa(t.date.replace(/-/g,"/"))+"</td><td>"+(t.type==="in"?"درآمد":"هزینه")+"</td><td>"+esc(t.cat)+"</td><td>"+money(t.amt)+"</td><td>"+esc(t.note||"")+"</td></tr>"}).join("")+"</table>";
+ return h;
+}
+var PTP={rep:tRep,cal:tCal,wk:tWeek,day:tDay,hab:tHab};
+function openPrint(){
+ var t=$("ptp").value,bl=$("pbk").checked&&t!=="rep",land=t==="hab";
+ $("sht").className=land?"land":"";
+ $("sht").innerHTML=PTP[t](bl)+'<div class="ft">'+esc(brandName())+(DB.set.owner?" — "+esc(DB.set.owner):"")+" — "+fa(t0.jy+"/"+t0.jm+"/"+t0.jd)+"</div>";
+ $("pgs").textContent="@page{size:A4 "+(land?"landscape":"portrait")+";margin:10mm}";
+ $("pvw").classList.add("on");document.body.classList.add("pp");$("pvw").scrollTop=0;
+}
+function closePrint(){$("pvw").classList.remove("on");document.body.classList.remove("pp")}
+$("pbt").onclick=openPrint;$("pcl").onclick=closePrint;$("ppr").onclick=function(){window.print()};
+
+/* ---------- نسخه حرفه‌ای: برند، داده نمونه، راهنما ---------- */
+DB.set=Object.assign({brand:"",owner:"",support:"",theme:"green",welcomed:0,lastBackup:0},DB.set||{});
+var BRAND={name:"پلنر شمسی",ver:"۵٫۰",support:""};
+var TH={green:"",blue:"#2563eb",purple:"#7c3aed",orange:"#c2410c"};
+function brandName(){return DB.set.brand||BRAND.name}
+function applyBrand(){
+ var st=document.documentElement.style,c=TH[DB.set.theme]||"";
+ if(c){st.setProperty("--ac",c);st.setProperty("--tdy",c+"22")}else{st.removeProperty("--ac");st.removeProperty("--tdy")}
+ $("bn").textContent=brandName()+(DB.set.owner?" — "+DB.set.owner:"");
+ $("tdy").textContent=WD_FULL[wday(t0.jy,t0.jm,t0.jd)]+" "+fa(t0.jd)+" "+MN[t0.jm-1]+" "+fa(t0.jy);
+ document.title=brandName();
+ var sup=BRAND.support||DB.set.support;
+ $("ab").textContent="نسخه "+BRAND.ver+(sup?" — پشتیبانی: "+sup:"");
+}
+function isDemo(x){return x&&String(x.id).indexOf("demo-")===0}
+function loadDemo(){
+ var y=t0.jy,m=t0.jm,L=mLen(y,m),k=y+"-"+m;
+ function D(n){return key(y,m,Math.min(n,L))}
+ rmDemo(true);
+ DB.goals[k]=(DB.goals[k]||[]).concat([{id:"demo-g1",name:"مطالعه ۴ کتاب",progress:0},{id:"demo-g2",name:"پس‌انداز ماهانه",progress:40}]);
+ [[3,"شروع کتاب اول","normal","demo-g1",1],[8,"پایان فصل‌های اول و دوم","high","demo-g1",0],[12,"مرور بودجه ماه","normal","",0],[20,"ورزش گروهی","low","",0]].forEach(function(a,i){var kk=D(a[0]);(DB.tasks[kk]=DB.tasks[kk]||[]).push({id:"demo-t"+i,title:a[1],done:!!a[4],pri:a[2],goal:a[3]})});
+ DB.habits.push({id:"demo-h1",name:"۳۰ دقیقه مطالعه"},{id:"demo-h2",name:"پیاده‌روی"});
+ for(var d=1;d<=Math.min(t0.jd,L);d++){var c=DB.hc[D(d)]=DB.hc[D(d)]||{};if(d%2)c["demo-h1"]=1;if(d%3===0)c["demo-h2"]=1;if(!Object.keys(c).length)delete DB.hc[D(d)]}
+ [[2,"in",9000000,"حقوق","حقوق ماه"],[4,"out",1200000,"خوراک","خرید هفتگی"],[9,"out",450000,"حمل‌ونقل",""],[14,"out",2800000,"اجاره/مسکن","سهم من"],[17,"out",350000,"سرگرمی","سینما"]].forEach(function(a,i){DB.tx.push({id:"demo-x"+i,date:D(a[0]),type:a[1],amt:a[2],cat:a[3],note:a[4]})});
+ if(!DB.budget[k]){DB.budget[k]=7000000;DB.set.demoBud=k}
+ save();render();toast("داده نمونه بارگذاری شد.");
+}
+function rmDemo(quiet){
+ Object.keys(DB.tasks).forEach(function(k){DB.tasks[k]=DB.tasks[k].filter(function(t){return !isDemo(t)});if(!DB.tasks[k].length)delete DB.tasks[k]});
+ Object.keys(DB.goals).forEach(function(k){DB.goals[k]=DB.goals[k].filter(function(g){return !isDemo(g)});if(!DB.goals[k].length)delete DB.goals[k]});
+ DB.habits=DB.habits.filter(function(h){return !isDemo(h)});
+ Object.keys(DB.hc).forEach(function(d){Object.keys(DB.hc[d]).forEach(function(h){if(h.indexOf("demo-")===0)delete DB.hc[d][h]});if(!Object.keys(DB.hc[d]).length)delete DB.hc[d]});
+ DB.tx=DB.tx.filter(function(t){return !isDemo(t)});
+ if(DB.set.demoBud){delete DB.budget[DB.set.demoBud];DB.set.demoBud=""}
+ if(!quiet){save();render();toast("داده‌های نمونه حذف شد.")}
+}
+function showWelcome(){$("wl").style.display=DB.set.welcomed?"none":""}
+function bkInfo(){
+ var t=DB.set.lastBackup;if(!t){$("bk").textContent="هنوز پشتیبان نگرفته‌اید.";return}
+ var d=Math.floor((Date.now()-t)/864e5);
+ $("bk").textContent="آخرین پشتیبان: "+(d?fa(d)+" روز پیش":"امروز")+(d>30?" — پیشنهاد می‌شود پشتیبان جدید بگیرید.":"");
+}
+$("wy").onclick=function(){loadDemo();DB.set.welcomed=1;save();showWelcome()};
+$("wn").onclick=function(){DB.set.welcomed=1;save();showWelcome()};
+$("dmo").onclick=loadDemo;$("dmx").onclick=function(){rmDemo()};
+$("stb").onchange=function(){DB.set.brand=$("stb").value.trim().slice(0,40);save();applyBrand()};
+$("sto").onchange=function(){DB.set.owner=$("sto").value.trim().slice(0,40);save();applyBrand()};
+$("sts").onchange=function(){DB.set.support=$("sts").value.trim().slice(0,60);save();applyBrand()};
+$("sth").onclick=function(e){var t=e.target.dataset.th;if(!t||!(t in TH))return;DB.set.theme=t;save();applyBrand()};
+$("wipe").onclick=function(){
+ if(!confirm("همه اطلاعات این برنامه از این دستگاه پاک شود؟ بهتر است اول پشتیبان بگیرید."))return;
+ if(!confirm("مطمئن هستید؟ این کار قابل بازگشت نیست."))return;
+ var st=DB.set;DB={rem:[],hol:{},email:"",tasks:{},goals:{},habits:[],hc:{},tx:[],budget:{},cur:"تومان",set:st};
+ save();render();applyBrand();bkInfo();toast("اطلاعات پاک شد.");
+};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closePrint()});
+$("stb").value=DB.set.brand;$("sto").value=DB.set.owner;$("sts").value=DB.set.support;
+applyBrand();showWelcome();bkInfo();
+(function(){var n=DB.tx.length+DB.rem.length+Object.keys(DB.tasks).length,t=DB.set.lastBackup;
+ if(n>10&&(!t||Date.now()-t>30*864e5))setTimeout(function(){toast("پیشنهاد: از اطلاعاتتان پشتیبان JSON بگیرید.")},1500)})();
+
+$("em").value=DB.email||"";
+nstat();render();check();
+</script>
+</body>
+</html>
