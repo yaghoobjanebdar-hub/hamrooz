@@ -1,0 +1,8 @@
+{
+  "appId": "com.hamrooz.planner",
+  "appName": "هم‌روز",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false
+  }
+}
