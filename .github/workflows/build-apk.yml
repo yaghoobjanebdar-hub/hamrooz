@@ -40,6 +40,9 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Sync Capacitor
+        run: npx cap sync android
+
       - name: Restore Release Keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -47,11 +50,26 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
+          set -e
+
+          test -n "$KEYSTORE_BASE64"
+          test -n "$KEYSTORE_PASSWORD"
+          test -n "$KEY_ALIAS"
+          test -n "$KEY_PASSWORD"
+
           mkdir -p android/app
-          echo "$KEYSTORE_BASE64" | base64 --decode > android/app/hamrooz-release.jks
+
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > android/app/hamrooz-release.jks
+
+          test -s android/app/hamrooz-release.jks
+
+          keytool -list \
+            -keystore android/app/hamrooz-release.jks \
+            -storepass "$KEYSTORE_PASSWORD" \
+            -alias "$KEY_ALIAS" > /dev/null
 
           cat > android/keystore.properties <<EOF
-          storeFile=app/hamrooz-release.jks
+          storeFile=hamrooz-release.jks
           storePassword=$KEYSTORE_PASSWORD
           keyAlias=$KEY_ALIAS
           keyPassword=$KEY_PASSWORD
@@ -79,9 +97,14 @@ jobs:
           """
 
           if "signingConfigs {" not in content:
-              content = content.replace("android {", "android {\n" + signing, 1)
+              content = content.replace(
+                  "android {",
+                  "android {\n" + signing,
+                  1
+              )
 
           marker = "buildTypes {"
+
           if marker not in content:
               raise Exception("buildTypes block not found")
 
@@ -96,9 +119,6 @@ jobs:
 
           path.write_text(before + marker + after)
           PY
-
-      - name: Sync Capacitor
-        run: npx cap sync android
 
       - name: Build Signed Release APK
         run: |
