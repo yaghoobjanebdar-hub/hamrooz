@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>پلنر شمسی</title>
 <style>
 :root{--bg:#f4f6f2;--card:#fff;--tx:#20312c;--mu:#78847e;--bd:#e7ece7;--ac:#173b35;--red:#c45b55;--tdy:#e8f1ec;--gold:#c9962e}
@@ -46,6 +46,34 @@ input,select{background:var(--bg);border:1px solid var(--bd);border-radius:8px;p
 .top{max-width:980px;margin:auto;padding:12px 12px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}.top b{font-size:1.15rem}
 .sw{display:flex;gap:8px;margin:4px 0 8px}.sw i{width:28px;height:28px;border-radius:50%;cursor:pointer;display:inline-block;border:2px solid var(--bd)}
 ul.mu{padding-inline-start:18px;margin:6px 0}details summary{cursor:pointer;margin:6px 0}
+
+.wrap{display:block!important;max-width:620px;padding:12px 12px calc(90px + env(safe-area-inset-bottom))}
+.wrap>section{display:contents!important}
+.pgc{display:none;margin-bottom:12px}.pgc.on{display:block;animation:pin .28s ease}
+@keyframes pin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+#nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);z-index:10}
+#nav button{flex:1;background:none;color:var(--mu);border-radius:0;padding:8px 2px;font-size:.68rem;line-height:1.3}
+#nav button b{display:block;font-size:1.25rem;font-weight:400}#nav button.on{color:var(--ac);font-weight:700}
+#dn{position:sticky;top:0;z-index:5;display:none;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}#dn.on{display:flex}
+#toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+.locked{position:relative;min-height:150px;overflow:hidden}.locked>*:not(.lko){filter:blur(4px);pointer-events:none;user-select:none}
+.lko{display:none}.locked>.lko{display:flex;position:absolute;inset:0;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(255,255,255,.6);color:#20312c;font-weight:700;z-index:3}
+@media(prefers-color-scheme:dark){.locked>.lko{background:rgba(18,22,28,.7);color:#e8edf5}}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.ov.on{display:flex}.ov .card{width:100%;max-width:420px}
+textarea{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:6px 8px;font:inherit;color:inherit}
+.badge{font-size:.7rem;padding:2px 8px;border-radius:99px;background:var(--mu);color:#fff;margin-inline-start:6px}.badge.p{background:var(--gold)}
+
+:root[data-m=dark]{--bg:#12161c;--card:#1b212a;--tx:#e8edf5;--mu:#93a0b3;--bd:#2c3542;--ac:#3f8f6b;--red:#e8837c;--tdy:#22382f}
+:root[data-m=light]{--bg:#f4f6f2;--card:#fff;--tx:#20312c;--mu:#78847e;--bd:#e7ece7;--ac:#173b35;--red:#c45b55;--tdy:#e8f1ec}
+
+#wk,#chn{background:linear-gradient(160deg,#111a3b,#0b1024);color:#e8edf5;border:1px solid #232c55}
+#wk .mu,#chn .mu{color:#9aa6c8}
+.wg{display:grid;grid-template-columns:minmax(0,2.3fr) repeat(7,minmax(0,1fr));gap:7px 5px;align-items:center}
+.wd{text-align:center;font-size:.68rem;color:#9aa6c8}.wd b{display:block;font-size:.85rem;color:#e8edf5}.wd.t b{color:#fff;background:#6366f1;border-radius:99px;padding:1px 0}
+.wn{display:flex;align-items:center;gap:5px;min-width:0;font-size:.8rem}.wn>i{font-style:normal;font-size:1.05rem}.wn em{font-style:normal;min-width:0}.wn span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wn small{color:#f5b94a;font-size:.68rem}
+.wc{aspect-ratio:1;width:100%;min-width:0;padding:0;border-radius:10px;border:1.5px solid #35416f;background:transparent;color:#fff;font-size:1rem;display:flex;align-items:center;justify-content:center}
+.wc.on{border-color:transparent;box-shadow:0 3px 10px rgba(0,0,0,.35)}.wc.fu{opacity:.22;pointer-events:none}
+.cd{width:100%;aspect-ratio:1;border-radius:50%;border:1.5px solid #35416f;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:#9aa6c8}.cd.on{background:linear-gradient(135deg,#f59e0b,#ef4444);border-color:transparent;color:#fff}
 </style>
 <style id="pgs"></style>
 </head>
@@ -136,7 +164,7 @@ ul.mu{padding-inline-start:18px;margin:6px 0}details summary{cursor:pointer;marg
     <li>برنامه را به یک هدف وصل کنید تا درصد پیشرفت هدف خودکار حساب شود.</li>
     <li>از «چاپ و خروجی PDF» گزارش ماه و قالب‌های چاپی بگیرید.</li>
     <li>اطلاعات فقط روی همین دستگاه ذخیره می‌شود. قبل از تعویض گوشی یا پاک کردن داده‌های مرورگر، پشتیبان JSON بگیرید.</li>
-    <li>اعلان‌ها فقط وقتی صفحه باز است کار می‌کنند.</li>
+    <li>در نسخه اپلیکیشن اندروید، اعلان‌ها حتی با بسته بودن برنامه و قفل بودن گوشی نمایش داده می‌شوند.</li>
    </ul></details>
    <p class="mu" id="ab"></p>
   </div>
@@ -182,6 +210,9 @@ create policy own on planner_data for all
  </section>
 </div>
 <div id="pvw"><div class="pbar"><button id="ppr">چاپ / ذخیره PDF</button><button class="g" id="pcl" style="background:#fff;color:#111">بستن</button></div><div id="sht"></div></div>
+<div id="dn" class="card"><button class="g" id="dp">روز قبل</button><b id="dl"></b><button class="g" id="dx">روز بعد</button></div>
+<div id="ob" class="ov"><div class="card"><h3>به پلنر خوش آمدید 👋</h3><p class="mu">ایمیلتان را ثبت کنید تا لایسنس حرفه‌ای و اطلاعاتتان به حساب شما وصل شود.</p><input id="oe" type="email" dir="ltr" placeholder="you@example.com"><div class="row"><button id="oy">ثبت ایمیل</button><button class="g" id="os">فعلاً نه</button></div></div></div>
+<nav id="nav"></nav>
 <div id="toast"></div>
 
 <script>
@@ -604,6 +635,412 @@ applyBrand();showWelcome();bkInfo();
 
 $("em").value=DB.email||"";
 nstat();render();check();
+
+/* ================= نسخه ۶: صفحه‌بندی، لایسنس، اعلان سیستمی ================= */
+var BUY_URL="https://getly.ir/YOUR-PRODUCT"; /* ← لینک پرداخت خودتان را اینجا بگذارید */
+var PUB={"kty": "EC", "crv": "P-256", "x": "LUsL78qCGdcf0dBJj1mmxmihaLl_viY9iROfTG1gOog", "y": "XE7FxT0pWWtXD7MhldoXbmvywMIKeE7tBftSa2ICxI0"};
+var PRO=false,PG="cal",PAGES=["cal","plan","goal","note","fin","set"];
+BRAND.ver="۶٫۰";
+function C(id){return $(id).closest(".card")}
+function b64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
+async function verifyLic(k,email){
+ var p=String(k).trim().split(".");if(p.length!==2)throw Error("کد لایسنس نامعتبر است.");
+ if(!(window.crypto&&crypto.subtle))throw Error("تأیید لایسنس در این محیط ممکن نیست (نیاز به https).");
+ var key=await crypto.subtle.importKey("jwk",PUB,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);
+ var ok=await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},key,b64u(p[1]),new TextEncoder().encode(p[0]));
+ if(!ok)throw Error("کد لایسنس نامعتبر است.");
+ var o=JSON.parse(new TextDecoder().decode(b64u(p[0])));
+ if(o.p!=="pro"||String(o.e).toLowerCase()!==email.toLowerCase())throw Error("این کد برای ایمیل دیگری صادر شده است.");
+ if(o.x&&o.x<Date.now())throw Error("اعتبار این لایسنس تمام شده است.");
+ return o}
+
+/* --- کارت‌های جدید --- */
+document.querySelectorAll(".wrap>section")[1].insertAdjacentHTML("beforeend",
+'<div class="card" id="dsc"><h3 id="dsh"></h3><p class="mu" id="dsx"></p><button id="dsg">رفتن به برنامه این روز</button></div>'+
+'<div class="card" id="ntc"><h3>یادداشت روز</h3><textarea id="nt" rows="7" placeholder="فکرها، اتفاق‌ها و یادآوری‌های این روز..."></textarea><p class="mu">ذخیره خودکار</p><h3>یادداشت‌های اخیر</h3><div id="nl"></div></div>'+
+'<div class="card" id="acc"><h3>حساب و لایسنس <span class="badge" id="pb"></span></h3><p class="mu" id="ap"></p><input id="ae" type="email" dir="ltr" placeholder="ایمیل شما"><textarea id="lk" dir="ltr" rows="3" placeholder="کد لایسنس را اینجا وارد کنید"></textarea><div class="row"><button id="la">فعال‌سازی</button><button class="g" id="lb">خرید نسخه حرفه‌ای</button></div><p class="mu" id="lm"></p></div>');
+
+/* --- تخصیص کارت‌ها به صفحه‌ها --- */
+var MAP={cal:[document.querySelector(".wrap>section.card"),$("wl"),$("dsc")],plan:[C("tl")],goal:[C("gl"),C("hb")],note:[$("ntc")],fin:[C("fl"),$("sm").closest(".card")],set:[$("acc"),C("stb"),C("ptp"),C("ex"),C("cu"),C("ab")]};
+var PROC=[C("fl"),$("sm").closest(".card"),C("stb"),C("ptp"),C("cu")];
+PAGES.forEach(function(p){MAP[p].forEach(function(c){c.classList.add("pgc");c.dataset.pg=p})});
+PROC.forEach(function(c){c.insertAdjacentHTML("beforeend",'<div class="lko"><span>🔒 مخصوص نسخه حرفه‌ای</span><button data-up="1">ارتقا</button></div>')});
+var NAVI=[["cal","📅","تقویم"],["plan","✅","برنامه‌ها"],["goal","🎯","اهداف"],["note","📝","یادداشت‌ها"],["fin","💰","مالی"],["set","⚙️","تنظیمات"]];
+$("nav").innerHTML=NAVI.map(function(n){return'<button data-p="'+n[0]+'"><b>'+n[1]+'</b>'+n[2]+'</button>'}).join("");
+function goPg(p){PG=p;
+ document.querySelectorAll(".pgc").forEach(function(c){c.classList.toggle("on",c.dataset.pg===p)});
+ $("nav").querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.p===p)});
+ $("dn").classList.toggle("on",p==="plan"||p==="note"||p==="fin");window.scrollTo(0,0)}
+$("nav").onclick=function(e){var b=e.target.closest("button");if(b)goPg(b.dataset.p)};
+document.addEventListener("click",function(e){if(e.target.dataset&&e.target.dataset.up){goPg("set");$("lk").focus()}});
+$("dsg").onclick=function(){goPg("plan")};
+var sx=0,sy=0;
+document.addEventListener("touchstart",function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+document.addEventListener("touchend",function(e){var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+ if(Math.abs(dx)<90||Math.abs(dy)>50||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||$("pvw").classList.contains("on"))return;
+ var i=PAGES.indexOf(PG)+(dx>0?1:-1);if(i>=0&&i<PAGES.length)goPg(PAGES[i])},{passive:true});
+
+/* --- حرکت بین روزها --- */
+function moveDay(n){var d=d2j(j2d(SEL.y,SEL.m,SEL.d)+n);SEL={y:d.jy,m:d.jm,d:d.jd};Y=d.jy;M=d.jm;render()}
+$("dp").onclick=function(){moveDay(-1)};$("dx").onclick=function(){moveDay(1)};
+
+/* --- یادداشت‌ها --- */
+function jk(k){var p=k.split("-").map(Number);return j2d(p[0],p[1],p[2])}
+function renderNotes(){
+ var k=key(SEL.y,SEL.m,SEL.d);if(document.activeElement!==$("nt"))$("nt").value=DB.notes[k]||"";
+ var ks=Object.keys(DB.notes).filter(function(x){return(DB.notes[x]||"").trim()}).sort(function(a,b){return jk(b)-jk(a)}).slice(0,40);
+ $("nl").innerHTML=ks.length?ks.map(function(x){var p=x.split("-");return'<div class="it" data-n="'+x+'" style="cursor:pointer"><span class="nm">'+fa(p[2])+" "+MN[p[1]-1]+" "+fa(p[0])+" — "+esc(DB.notes[x].slice(0,45))+"</span></div>"}).join(""):'<p class="mu">هنوز یادداشتی ننوشته‌اید.</p>'}
+$("nt").oninput=function(){var k=key(SEL.y,SEL.m,SEL.d),v=$("nt").value;if(v.trim())DB.notes[k]=v;else delete DB.notes[k];save();renderNotes()};
+$("nl").onclick=function(e){var t=e.target.closest("[data-n]");if(!t)return;var p=t.dataset.n.split("-").map(Number);SEL={y:p[0],m:p[1],d:p[2]};Y=p[0];M=p[1];render();$("nt").focus()};
+function renderSum(){
+ var k=key(SEL.y,SEL.m,SEL.d),T=DB.tasks[k]||[],R=DB.rem.filter(function(r){return r.date===k}),hn=holiday(SEL.y,SEL.m,SEL.d),dn=T.filter(function(t){return t.done}).length;
+ $("dsh").textContent=WD_FULL[wday(SEL.y,SEL.m,SEL.d)]+" "+fa(SEL.d)+" "+MN[SEL.m-1]+" "+fa(SEL.y);
+ $("dsx").textContent=(hn?hn+" · ":"")+fa(T.length)+" برنامه ("+fa(dn)+" انجام‌شده) · "+fa(R.length)+" یادآور"+(DB.notes[k]?" · یادداشت دارد":"");
+ $("dl").textContent=fa(SEL.d)+" "+MN[SEL.m-1]}
+var _r=render;render=function(){DB.notes=DB.notes||{};_r();renderSum();renderNotes()};
+var _mg=merge;merge=function(o){_mg(o);DB.notes=DB.notes||{};if(o&&o.notes&&typeof o.notes==="object")Object.keys(o.notes).forEach(function(k){if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(k)&&typeof o.notes[k]==="string"&&!DB.notes[k])DB.notes[k]=o.notes[k].slice(0,5000)})};
+
+/* --- حساب، ایمیل و لایسنس --- */
+var EM=/^\S+@\S+\.\S+$/;
+function setEmail(e){DB.email=e;save();$("ae").value=e;$("em").value=e;$("ce").value=e}
+function setPro(v,o){PRO=v;PROC.forEach(function(c){c.classList.toggle("locked",!v)});$("tg").style.display=v?"":"none";
+ $("pb").textContent=v?"حرفه‌ای ✦":"رایگان";$("pb").className="badge"+(v?" p":"");
+ $("ap").textContent=v?"نسخه حرفه‌ای فعال است"+(o&&o.x?" تا "+new Date(o.x).toLocaleDateString("fa-IR"):" (دائمی)")+".":"شما از نسخه رایگان استفاده می‌کنید. برای باز شدن مالی، چاپ و PDF، ابر، شخصی‌سازی و اتصال برنامه به هدف، لایسنس حرفه‌ای فعال کنید."}
+$("ae").onchange=function(){var e=$("ae").value.trim();if(!EM.test(e))return toast("ایمیل معتبر نیست.");setEmail(e);if(PRO&&!JSON.parse(localStorage.getItem("planner_lic")||"{}").e)return;checkLic()};
+$("la").onclick=async function(){var e=$("ae").value.trim();if(!EM.test(e))return $("lm").textContent="ابتدا ایمیل معتبر ثبت کنید.";
+ try{var k=$("lk").value.trim(),o=await verifyLic(k,e);setEmail(e);localStorage.setItem("planner_lic",JSON.stringify({k:k,e:e}));setPro(true,o);$("lm").textContent="";$("lk").value="";toast("نسخه حرفه‌ای فعال شد 🎉")}catch(x){$("lm").textContent=x.message}};
+$("lb").onclick=function(){var e=$("ae").value.trim(),u=BUY_URL+(BUY_URL.indexOf("?")<0?"?":"&")+"email="+encodeURIComponent(e),B=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Browser;if(B)B.open({url:u});else window.open(u,"_blank")};
+async function checkLic(){try{var s=JSON.parse(localStorage.getItem("planner_lic")||"null");if(!s)return setPro(false);setPro(true,await verifyLic(s.k,DB.email||s.e))}catch(e){setPro(false);$("lm").textContent=e.message}}
+$("oy").onclick=function(){var e=$("oe").value.trim();if(!EM.test(e))return toast("ایمیل معتبر نیست.");setEmail(e);DB.set.askedEmail=1;save();$("ob").classList.remove("on");checkLic()};
+$("os").onclick=function(){DB.set.askedEmail=1;save();$("ob").classList.remove("on")};
+
+/* --- اعلان سیستمی (Capacitor LocalNotifications): روی صفحه قفل هم نمایش داده می‌شود --- */
+var LN=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications,_nt;
+function hid(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)%2147483000+1}
+async function nsync(){if(!LN)return;try{
+ await LN.createChannel({id:"rem",name:"یادآورها",importance:5,visibility:1,vibration:true});
+ var p=await LN.getPending();if(p.notifications.length)await LN.cancel({notifications:p.notifications.map(function(n){return{id:n.id}})});
+ var now=Date.now(),L=DB.rem.filter(function(r){return !r.done&&dueDate(r)>now}).sort(function(a,b){return dueDate(a)-dueDate(b)}).slice(0,60);
+ if(L.length)await LN.schedule({notifications:L.map(function(r){return{id:hid(r.id),title:"⏰ "+brandName(),body:r.title+" — "+fa(r.time),channelId:"rem",schedule:{at:dueDate(r),allowWhileIdle:true}}})})}catch(e){}}
+var _sv=save;save=function(){_sv();clearTimeout(_nt);_nt=setTimeout(nsync,600)};
+var _nf=$("ntf").onclick;
+$("ntf").onclick=async function(){if(!LN)return _nf();
+ var p=await LN.requestPermissions();try{var x=await LN.checkExactNotificationSetting();if(x.exact_alarm!=="granted")await LN.changeExactNotificationSetting()}catch(e){}
+ $("ns").textContent=p.display==="granted"?"اعلان سیستمی فعال است؛ حتی با قفل بودن گوشی نمایش داده می‌شود.":"مجوز اعلان داده نشد؛ از تنظیمات گوشی فعالش کنید.";nsync()};
+if(LN)LN.requestPermissions().then(nsync).catch(function(){});
+
+
+/* ===== افزونه‌های ارزش‌افزا: تکرارشونده، زنجیره، گزارش، قفل، قالب، صبحگاهی ===== */
+var TG="jacob1574",SB_URL="https://fsouuedgvgvzpsxlhbjz.supabase.co",SB_KEY="sb_publishable_VGg1F9Y0oqrEgPSrVgyLsQ_gX7S--Qi"; /* SB_URL و SB_KEY: اگر پروژه Supabase خودتان را اینجا بگذارید، مشتری فقط ایمیل و رمز می‌زند */
+document.body.insertAdjacentHTML("beforeend",'<div id="lv" class="ov" style="background:var(--bg);z-index:99"><div class="card"><h3>🔒 برنامه قفل است</h3><input id="lp" type="password" inputmode="numeric" maxlength="6" dir="ltr" placeholder="رمز"><button id="lu" style="margin-top:8px">باز کردن</button><p class="mu" id="lmg"></p></div></div>');
+document.querySelectorAll(".wrap>section")[1].insertAdjacentHTML("beforeend",
+'<div class="card" id="rc"><h3>برنامه تکرارشونده 🔁</h3><input id="rn" placeholder="مثلاً ورزش" maxlength="60"><div class="row"><select id="ry"><option value="d">هر روز</option><option value="w">هر هفته (همین روز هفته)</option><option value="m">هر ماه (همین روز ماه)</option></select><button id="rg">افزودن</button></div><div id="rlst"></div><p class="mu">از روز انتخاب‌شده شروع می‌شود و خودکار در تقویم ساخته می‌شود.</p></div>'+
+'<div class="card" id="sk"><h3>زنجیره عادت‌ها 🔥</h3><div id="skl"></div><p class="mu">نقشه گرمایی این ماه (پررنگ‌تر = عادت‌های بیشتر انجام شده)</p><div id="skh" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px"></div></div>'+
+'<div class="card" id="rp"><h3>گزارش و نمودار 📊</h3><p class="mu">درصد انجام برنامه‌ها در ۷ روز اخیر</p><div id="rpb" style="display:flex;gap:6px"></div><p class="mu" id="rpm"></p><h3>هزینه‌ها به تفکیک دسته</h3><div style="display:flex;gap:12px;align-items:center"><div id="rpp" style="width:96px;height:96px;border-radius:50%;flex:none"></div><div id="rpl"></div></div></div>'+
+'<div class="card" id="mx"><h3>اعلان صبحگاهی و ظاهر</h3><label class="mu"><input type="checkbox" id="mon" style="width:auto"> خلاصه برنامه هر صبح</label><div class="row"><input id="mt" type="time" value="07:30"></div><p class="mu">ظاهر برنامه</p><select id="dk"><option value="">خودکار (مطابق گوشی)</option><option value="light">روشن</option><option value="dark">تیره</option></select></div>'+
+'<div class="card" id="plk"><h3>قفل برنامه 🔒</h3><input id="pin" type="password" inputmode="numeric" maxlength="6" dir="ltr" placeholder="رمز ۴ تا ۶ رقمی"><div class="row"><button id="pset">فعال‌سازی قفل</button><button class="g" id="prm">حذف قفل</button></div><p class="mu">قبل از فعال کردن پشتیبان بگیرید؛ اگر رمز را فراموش کنید راه بازیابی وجود ندارد.</p></div>'+
+'<div class="card" id="tpc"><h3>قالب آماده 🎒</h3><div class="row"><select id="tps"></select><button id="tpa">اعمال</button></div><p class="mu">عادت‌ها و اهداف نمونه این ماه را اضافه می‌کند و چیزی را حذف نمی‌کند.</p></div>');
+[["rc","plan",1],["sk","goal",0],["rp","goal",1],["mx","set",0],["plk","set",1],["tpc","set",1]].forEach(function(a){var c=$(a[0]);c.classList.add("pgc");c.dataset.pg=a[1];
+ if(a[2]){PROC.push(c);c.insertAdjacentHTML("beforeend",'<div class="lko"><span>🔒 مخصوص نسخه حرفه‌ای</span><button data-up="1">ارتقا</button></div>')}});
+
+/* --- تلگرام به‌جای خرید آنلاین --- */
+$("lb").textContent="خرید از طریق تلگرام";
+$("lb").onclick=function(){var e=$("ae").value.trim(),t="سلام، می‌خواهم نسخه حرفه‌ای پلنر را بگیرم."+(e?"\nایمیل من: "+e:"");try{navigator.clipboard.writeText(t);toast("متن پیام کپی شد؛ در تلگرام Paste کنید.")}catch(x){}window.open("t.me/"+TG,"_blank")};
+$("lm").insertAdjacentHTML("afterend",'<p class="mu">بعد از پرداخت، کد لایسنس در تلگرام برایتان ارسال می‌شود؛ همین‌جا همراه ایمیل واردش کنید.</p>');
+
+/* --- برنامه‌های تکرارشونده --- */
+var RT={d:"هر روز",w:"هر هفته",m:"هر ماه"};
+function genRec(y,m){DB.rec=DB.rec||[];if(!PRO||!DB.rec.length)return;var n=mLen(y,m),ch=0;
+ DB.rec.forEach(function(r){for(var d=1;d<=n;d++){var k=key(y,m,d);if(jk(k)<r.s||(r.skip||[]).indexOf(k)>=0)continue;
+  if(!(r.t==="d"||(r.t==="w"&&wday(y,m,d)===r.w)||(r.t==="m"&&d===Math.min(r.md,n))))continue;
+  var a=DB.tasks[k]=DB.tasks[k]||[];if(a.some(function(x){return x.rid===r.id}))continue;
+  a.push({id:uid(),title:r.title,done:false,pri:"normal",goal:"",rid:r.id});ch=1}});
+ if(ch)save()}
+function renderRec(){DB.rec=DB.rec||[];$("rlst").innerHTML=DB.rec.map(function(r){return'<div class="it"><span class="nm">'+esc(r.title)+" — "+RT[r.t]+'</span><button class="g" data-xr="'+r.id+'">×</button></div>'}).join("")}
+$("rg").onclick=function(){var t=$("rn").value.trim();if(!t)return toast("عنوان را وارد کنید.");DB.rec=DB.rec||[];
+ DB.rec.push({id:uid(),title:t,t:$("ry").value,w:wday(SEL.y,SEL.m,SEL.d),md:SEL.d,s:jk(key(SEL.y,SEL.m,SEL.d)),skip:[]});$("rn").value="";save();render();toast("برنامه تکرارشونده ثبت شد.")};
+$("rlst").onclick=function(e){var x=e.target.dataset.xr;if(!x)return;DB.rec=DB.rec.filter(function(r){return r.id!==x});
+ Object.keys(DB.tasks).forEach(function(k){DB.tasks[k]=DB.tasks[k].filter(function(t){return !(t.rid===x&&!t.done)});if(!DB.tasks[k].length)delete DB.tasks[k]});save();render()};
+$("tl").addEventListener("click",function(e){var x=e.target.dataset.xt;if(!x)return;var k=key(SEL.y,SEL.m,SEL.d);
+ (DB.tasks[k]||[]).forEach(function(t){if(t.id===x&&t.rid)(DB.rec||[]).forEach(function(r){if(r.id===t.rid)(r.skip=r.skip||[]).push(k)})})},true);
+
+/* --- زنجیره عادت‌ها و نقشه گرمایی --- */
+function streak(h){var j=j2d(t0.jy,t0.jm,t0.jd),n=0,c=function(d){return(DB.hc[key(d.jy,d.jm,d.jd)]||{})[h]};if(!c(d2j(j)))j--;while(c(d2j(j))){n++;j--}return n}
+function renderStreak(){
+ $("skl").innerHTML=DB.habits.length?DB.habits.map(function(h){var n=streak(h.id);return'<div class="it"><span class="nm">'+esc(h.name)+'</span><b>'+(n?"🔥 "+fa(n)+" روز پشت‌سرهم":"—")+"</b></div>"}).join(""):'<p class="mu">ابتدا یک عادت اضافه کنید.</p>';
+ var h="",i,n=mLen(Y,M),off=wday(Y,M,1),H=DB.habits.length;for(i=0;i<off;i++)h+="<i></i>";
+ for(i=1;i<=n;i++){var c=DB.hc[key(Y,M,i)]||{},v=H?Object.keys(c).filter(function(x){return DB.habits.some(function(q){return q.id===x})}).length/H:0;
+  h+='<i style="display:block;aspect-ratio:1;border-radius:5px;background:var(--ac);opacity:'+(.12+.88*v).toFixed(2)+'" title="'+fa(i)+'"></i>'}
+ $("skh").innerHTML=h}
+
+/* --- گزارش و نمودار --- */
+function pct(y,m){var p=y+"-"+m+"-",t=0,d=0;Object.keys(DB.tasks).forEach(function(k){if(k.indexOf(p)===0)DB.tasks[k].forEach(function(x){t++;if(x.done)d++})});return t?Math.round(d/t*100):0}
+function renderRep(){var j=j2d(t0.jy,t0.jm,t0.jd),h="",i;
+ for(i=6;i>=0;i--){var d=d2j(j-i),a=DB.tasks[key(d.jy,d.jm,d.jd)]||[],p=a.length?a.filter(function(x){return x.done}).length/a.length:0;
+  h+='<div style="flex:1;text-align:center"><div style="height:60px;display:flex;align-items:flex-end"><i style="display:block;width:100%;height:'+Math.max(4,p*100)+'%;background:var(--ac);border-radius:4px;opacity:'+(a.length?1:.2)+'"></i></div><small class="mu">'+fa(d.jd)+"</small></div>"}
+ $("rpb").innerHTML=h;var pm=M===1?[Y-1,12]:[Y,M-1];
+ $("rpm").textContent="تکمیل برنامه‌ها در "+MN[M-1]+": "+fa(pct(Y,M))+"٪ — ماه قبل: "+fa(pct(pm[0],pm[1]))+"٪";
+ var pre=Y+"-"+M+"-",c={},tot=0,cols=["#173b35","#c9962e","#c45b55","#2563eb","#7c3aed","#c2410c","#0d9488","#64748b","#a3a3a3"],acc=0,seg=[],lg="";
+ DB.tx.forEach(function(t){if(t.type==="out"&&t.date.indexOf(pre)===0){c[t.cat]=(c[t.cat]||0)+t.amt;tot+=t.amt}});
+ Object.keys(c).sort(function(a,b){return c[b]-c[a]}).forEach(function(k,i){var s0=acc/tot*100;acc+=c[k];seg.push(cols[i%9]+" "+s0+"% "+acc/tot*100+"%");lg+='<div class="mu"><span style="color:'+cols[i%9]+'">●</span> '+esc(k)+" "+fa(Math.round(c[k]/tot*100))+"٪</div>"});
+ $("rpp").style.background=tot?"conic-gradient("+seg.join(",")+")":"var(--bg)";$("rpl").innerHTML=lg||'<p class="mu">هزینه‌ای در این ماه ثبت نشده.</p>'}
+var _r2=render;render=function(){genRec(Y,M);genRec(SEL.y,SEL.m);_r2();renderRec();renderStreak();renderRep()};
+
+/* --- قفل برنامه با رمز --- */
+async function sha(v){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("pl:"+en(v)));return Array.from(new Uint8Array(b)).map(function(x){return("0"+x.toString(16)).slice(-2)}).join("")}
+function lockNow(){if(localStorage.getItem("planner_pin")){$("lv").classList.add("on");$("lp").value=""}}
+$("lu").onclick=async function(){if(await sha($("lp").value)===localStorage.getItem("planner_pin")){$("lv").classList.remove("on")}else $("lmg").textContent="رمز اشتباه است."};
+$("lp").onkeydown=function(e){if(e.key==="Enter")$("lu").onclick()};
+$("pset").onclick=async function(){var v=en($("pin").value);if(!/^\d{4,6}$/.test(v))return toast("رمز باید ۴ تا ۶ رقم باشد.");localStorage.setItem("planner_pin",await sha(v));$("pin").value="";toast("قفل برنامه فعال شد.")};
+$("prm").onclick=function(){localStorage.removeItem("planner_pin");toast("قفل برنامه حذف شد.")};
+var hid0=0;document.addEventListener("visibilitychange",function(){if(document.hidden)hid0=Date.now();else if(hid0&&Date.now()-hid0>30000)lockNow()});
+
+/* --- قالب‌های آماده --- */
+var TPL={st:{n:"دانشجو",h:["مطالعه ۲ ساعت","مرور درس‌های امروز","ورزش","خواب منظم"],g:["پایان فصل‌های این ماه","آماده‌سازی برای آزمون"]},
+ em:{n:"کارمند",h:["ورزش","مطالعه","پیاده‌روی","نوشیدن آب کافی"],g:["انجام پروژه‌های ماه","یادگیری یک مهارت جدید"]},
+ fr:{n:"فریلنسر",h:["کار عمیق ۳ ساعت","پیگیری مشتریان","یادگیری","ورزش"],g:["جذب مشتری جدید","تحویل پروژه‌های ماه"]}};
+$("tps").innerHTML=Object.keys(TPL).map(function(k){return'<option value="'+k+'">'+TPL[k].n+"</option>"}).join("");
+$("tpa").onclick=function(){var t=TPL[$("tps").value],g=DB.goals[Y+"-"+M]=DB.goals[Y+"-"+M]||[];
+ t.h.forEach(function(n){if(!DB.habits.some(function(h){return h.name===n}))DB.habits.push({id:uid(),name:n})});
+ t.g.forEach(function(n){if(!g.some(function(x){return x.name===n}))g.push({id:uid(),name:n,progress:0})});save();render();toast("قالب «"+t.n+"» اعمال شد.")};
+
+/* --- اعلان صبحگاهی و ظاهر --- */
+function brief(k,j){genRec(j.jy,j.jm);var T=(DB.tasks[k]||[]).filter(function(t){return !t.done}).length,R=DB.rem.filter(function(r){return r.date===k&&!r.done}).length,h=holiday(j.jy,j.jm,j.jd);
+ return"امروز "+fa(T)+" برنامه و "+fa(R)+" یادآور داری"+(h?" — "+h:"")+"."}
+async function morning(){if(!LN||!DB.set.mon)return;var t=(DB.set.mt||"07:30").split(":"),L=[],now=new Date();
+ for(var i=0;i<7;i++){var g=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i,+t[0],+t[1]);if(g<=now)continue;
+  var j=d2j(g2d(g.getFullYear(),g.getMonth()+1,g.getDate())),k=key(j.jy,j.jm,j.jd);
+  L.push({id:hid("m"+k),title:"☀️ "+brandName(),body:brief(k,j),channelId:"rem",schedule:{at:g,allowWhileIdle:true}})}
+ if(L.length)try{await LN.schedule({notifications:L})}catch(e){}}
+var _ns=nsync;nsync=async function(){await _ns();await morning()};
+$("mon").checked=!!DB.set.mon;$("mt").value=DB.set.mt||"07:30";$("dk").value=DB.set.dm||"";
+$("mon").onchange=function(){DB.set.mon=$("mon").checked?1:0;save();nsync()};
+$("mt").onchange=function(){DB.set.mt=$("mt").value||"07:30";save();nsync()};
+function applyDark(){document.documentElement.dataset.m=DB.set.dm||""}
+$("dk").onchange=function(){DB.set.dm=$("dk").value;save();applyDark()};applyDark();
+if(DB.set.mon&&DB.set.lastBrief!==stamp()){DB.set.lastBrief=stamp();save();setTimeout(function(){toast("☀️ "+brief(key(t0.jy,t0.jm,t0.jd),{jy:t0.jy,jm:t0.jm,jd:t0.jd}))},900)}
+
+/* --- همگام‌سازی ساده: اتصال از پیش تنظیم‌شده به پروژه شما --- */
+if(SB_URL&&SB_KEY){CL.url=SB_URL;CL.key=SB_KEY;csave();$("cu").value=SB_URL;$("ck").value=SB_KEY;$("cu").style.display="none";$("ck").parentNode.style.display="none";var dtl=C("cu").querySelector("details");if(dtl)dtl.style.display="none"}
+lockNow();
+
+/* ===== نسخه ۶٫۲: جستجوی سراسری، آپدیت‌چکر، پشتیبان تلگرام ===== */
+var APPV="6.4",UPD_URL="",BOT=""; /* UPD_URL: آدرس version.json — BOT: آیدی ربات پشتیبان بدون @ */
+BRAND.ver="۶٫۴";
+function openURL(u){var B=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Browser;if(B)B.open({url:u});else window.open(u,"_blank")}
+function openTG(n){openURL("https://t.me/"+n)}
+
+/* --- جستجوی سراسری --- */
+document.querySelectorAll(".wrap>section")[1].insertAdjacentHTML("beforeend",'<div class="card pgc" data-pg="srch" id="scd"><h3>جستجو 🔍</h3><input id="sq" type="search" placeholder="برنامه، یادداشت، یادآور یا تراکنش..." maxlength="60"><div id="sr"></div></div>');
+PAGES.splice(4,0,"srch");NAVI.splice(4,0,["srch","🔍","جستجو"]);
+$("nav").innerHTML=NAVI.map(function(n){return'<button data-p="'+n[0]+'"><b>'+n[1]+'</b>'+n[2]+'</button>'}).join("");
+function nz(v){return en(String(v||"")).replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/\u200c/g," ").toLowerCase()}
+function dlb(k){var p=k.split("-");return fa(p[2])+" "+MN[p[1]-1]+" "+fa(p[0])}
+function doSearch(){var q=nz($("sq").value.trim()),G={},tot=0;
+ if(!q){$("sr").innerHTML='<p class="mu">عبارت مورد نظر را بنویسید.</p>';return}
+ function add(g,k,pg,txt){if(!k||!txt||nz(txt).indexOf(q)<0)return;(G[g]=G[g]||[]).push({k:k,pg:pg,t:String(txt).slice(0,80)})}
+ Object.keys(DB.tasks).forEach(function(k){DB.tasks[k].forEach(function(t){add("برنامه‌ها",k,"plan",t.title)})});
+ Object.keys(DB.notes||{}).forEach(function(k){add("یادداشت‌ها",k,"note",DB.notes[k])});
+ DB.rem.forEach(function(r){add("یادآورها",r.date,"plan",r.title)});
+ if(PRO)DB.tx.forEach(function(t){add("تراکنش‌ها",t.date,"fin",t.cat+(t.note?" — "+t.note:"")+" — "+fa(t.amt))});
+ var h="";Object.keys(G).forEach(function(g){var a=G[g].sort(function(x,y){return jk(y.k)-jk(x.k)}).slice(0,25);tot+=a.length;
+  h+="<h3>"+g+"</h3>"+a.map(function(r){return'<div class="it" data-k="'+esc(r.k)+'" data-pg="'+r.pg+'" style="cursor:pointer"><span class="nm">'+dlb(r.k)+" — "+esc(r.t)+"</span></div>"}).join("")});
+ $("sr").innerHTML=h||'<p class="mu">نتیجه‌ای پیدا نشد.'+(PRO?"":" (جستجوی تراکنش‌ها مخصوص نسخه حرفه‌ای است.)")+"</p>"}
+var _sq;$("sq").oninput=function(){clearTimeout(_sq);_sq=setTimeout(doSearch,250)};
+$("sr").onclick=function(e){var t=e.target.closest("[data-k]");if(!t)return;var p=t.dataset.k.split("-").map(Number);if(p.length!==3)return;
+ SEL={y:p[0],m:p[1],d:p[2]};Y=p[0];M=p[1];render();goPg(t.dataset.pg)};
+
+/* --- بررسی به‌روزرسانی --- */
+document.body.insertAdjacentHTML("beforeend",'<div id="ub" class="card" style="display:none;position:fixed;top:calc(8px + env(safe-area-inset-top,0px));inset-inline:8px;z-index:40;align-items:center;gap:8px;flex-wrap:wrap"><span id="ut" style="flex:1"></span><button id="ud">دانلود</button><button class="g" id="ul">بعداً</button></div>');
+C("ex").insertAdjacentHTML("beforeend",'<div class="row"><button class="g" id="ubt">🔄 بررسی به‌روزرسانی</button><button class="g" id="tbk">📤 ارسال پشتیبان به تلگرام</button></div><p class="mu" id="uds"></p>');
+function vcmp(a,b){a=String(a).split(".").map(Number);b=String(b).split(".").map(Number);for(var i=0;i<3;i++){var d=(a[i]||0)-(b[i]||0);if(d)return d>0?1:-1}return 0}
+function showUpd(o){var b=$("ub");$("ut").textContent="نسخه "+fa(o.version)+" منتشر شد"+(o.notes?": "+String(o.notes).slice(0,100):"");b.style.display="flex";
+ $("ud").onclick=function(){window.open(o.url,"_blank")};$("ul").onclick=function(){localStorage.setItem("planner_upd",String(o.version));b.style.display="none"}}
+async function chkUpd(man){var m=$("uds");if(!UPD_URL){if(man)m.textContent="آدرس به‌روزرسانی هنوز تنظیم نشده.";return}
+ try{var r=await fetch(UPD_URL+(UPD_URL.indexOf("?")<0?"?":"&")+"t="+Date.now(),{cache:"no-store"}),o=await r.json();
+  if(!o||!o.version||!/^https?:\/\//.test(o.url||"")||vcmp(o.version,APPV)<=0){if(man)m.textContent="نسخه شما ("+fa(APPV)+") به‌روز است.";return}
+  if(!man&&localStorage.getItem("planner_upd")===String(o.version))return;m.textContent="";showUpd(o)}catch(e){if(man)m.textContent="اتصال برقرار نشد."}}
+$("ubt").onclick=function(){chkUpd(true)};
+if(navigator.onLine)setTimeout(function(){chkUpd(false)},2500);
+
+/* --- پشتیبان تلگرام --- */
+$("tbk").onclick=async function(){var nm="planner-backup-"+new Date().toISOString().slice(0,10)+".json",bl=new Blob([JSON.stringify(DB)],{type:"application/json"}),f=new File([bl],nm,{type:"application/json"});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"پشتیبان پلنر"});return}catch(e){if(e.name==="AbortError")return}}
+ var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=nm;document.body.appendChild(a);a.click();a.remove();
+ toast("فایل پشتیبان ذخیره شد؛ حالا در ربات تلگرام بفرستید.");setTimeout(function(){openTG(BOT||TG)},800)};
+
+/* ===== راه‌های خرید: تلگرام و بله ===== */
+var BALE="jacob1574",SELLER=""; /* ← آیدی بله و نام فروشنده را اینجا بنویسید (بدون @) */
+$("lb").style.display="none";
+$("lb").parentNode.insertAdjacentHTML("afterend",'<div id="buy" style="border-top:1px solid var(--bd);margin-top:10px;padding-top:10px"><b>خرید نسخه حرفه‌ای</b><p class="mu">برای خرید، یکی از دکمه‌های زیر را بزنید و پیام «حرفه‌ای» را بفرستید. کد لایسنس همان‌جا برایتان ارسال می‌شود.</p><div class="row" id="byr"></div><p class="mu" id="byi"></p></div>');
+(function(){
+ var st="display:block;flex:1;text-align:center;padding:10px;border-radius:8px;color:#fff;text-decoration:none;font-weight:700",h="",i="";
+ h+='<a id="btg" href="https://t.me/'+TG+'" target="_blank" rel="noopener" style="'+st+';background:#229ed9">تلگرام</a>';
+ i+="تلگرام: <b dir=\"ltr\">@"+TG+"</b>";
+ if(BALE){h+='<a id="bbl" href="https://ble.ir/'+BALE+'" target="_blank" rel="noopener" style="'+st+';background:#1fb58f">بله</a>';i+=" — بله: <b dir=\"ltr\">@"+BALE+"</b>"}
+ $("byr").innerHTML=h;$("byi").innerHTML=(SELLER?"فروشنده: <b>"+esc(SELLER)+"</b><br>":"")+i+"<br>اگر دکمه باز نشد، آیدی را در برنامه جستجو کنید.";
+ ["btg","bbl"].forEach(function(id){var a=$(id);if(!a)return;a.onclick=function(e){
+  var m="حرفه‌ای"+($("ae").value.trim()?"\nایمیل: "+$("ae").value.trim():"");try{navigator.clipboard.writeText(m);toast("متن پیام کپی شد؛ در چت Paste کنید.")}catch(x){}
+  if(window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Browser){e.preventDefault();openURL(a.href)}}})
+})();
+
+/* ===== نسخه ۶٫۳: جدول هفتگی عادت‌ها و زنجیره روزانه ===== */
+var PAL=["#6366f1","#f59e0b","#14b8a6","#a855f7","#38bdf8","#f43f5e","#84cc16","#ec4899"],WK=0,WDN=["ش","ی","د","س","چ","پ","ج"];
+C("hb").insertAdjacentHTML("beforebegin",
+'<div class="card pgc" data-pg="goal" id="chn"><div style="display:flex;align-items:center;gap:12px"><div style="font-size:2.6rem">🔥</div><div style="flex:1"><div class="mu">زنجیره روزانه</div><b id="chv" style="font-size:1.7rem"></b><div class="mu" id="chb"></div></div></div><div id="chd" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px"></div></div>'+
+'<div class="card pgc" data-pg="goal" id="wk"><h3>جدول هفتگی عادت‌ها</h3><div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px"><button class="g" id="wp">قبل</button><div style="text-align:center"><b id="wl2"></b><br><a id="wt" class="mu" style="cursor:pointer;text-decoration:underline">امروز</a></div><button class="g" id="wn2">بعد</button></div><div class="wg" id="wgr"></div><p class="mu" id="wem"></p></div>');
+function anyDone(j){var c=DB.hc[(function(d){return key(d.jy,d.jm,d.jd)})(d2j(j))]||{};return DB.habits.some(function(h){return c[h.id]})}
+function hmeta(h){if(h.c==null){h.c=DB.habits.indexOf(h)%PAL.length;h._n=1}var m=String(h.name).match(/^(\p{Extended_Pictographic}\uFE0F?)\s*/u);return{ic:m?m[1]:"✨",nm:m?h.name.slice(m[0].length):h.name,col:PAL[h.c%PAL.length]}}
+function renderWk(){
+ var tj=j2d(t0.jy,t0.jm,t0.jd),cur=0,best=0,run=0,j=tj,i;
+ if(!anyDone(j))j--;while(anyDone(j)){cur++;j--}
+ for(i=364;i>=0;i--){if(anyDone(tj-i)){run++;if(run>best)best=run}else run=0}
+ $("chv").textContent=fa(cur)+" روز"+(cur>=100?" 🏆":cur>=30?" 🏅":cur>=7?" ⭐":"");
+ $("chb").textContent=cur?"ادامه بده، زنجیره‌ات نشکنه! · بهترین: "+fa(best)+" روز":"امروز یک عادت انجام بده تا زنجیره شروع شود.";
+ var dd="";for(i=6;i>=0;i--){var d=d2j(tj-i);dd+='<div class="cd'+(anyDone(tj-i)?" on":"")+'">'+fa(d.jd)+"</div>"}$("chd").innerHTML=dd;
+ var st=tj-wday(t0.jy,t0.jm,t0.jd)+WK*7,a=d2j(st),b=d2j(st+6),ch=0;
+ $("wl2").textContent=fa(a.jd)+" "+MN[a.jm-1]+" — "+fa(b.jd)+" "+MN[b.jm-1];
+ var h='<div></div>';for(i=0;i<7;i++){var x=d2j(st+i);h+='<div class="wd'+(st+i===tj?" t":"")+'">'+WDN[i]+"<b>"+fa(x.jd)+"</b></div>"}
+ DB.habits.forEach(function(hb){var m=hmeta(hb);if(hb._n){delete hb._n;ch=1}var n=streak(hb.id);
+  h+='<div class="wn"><i>'+m.ic+'</i><em><span>'+esc(m.nm)+"</span>"+(n?"<small>🔥 "+fa(n)+" روز</small>":"")+"</em></div>";
+  for(i=0;i<7;i++){var y=d2j(st+i),k=key(y.jy,y.jm,y.jd),on=(DB.hc[k]||{})[hb.id];
+   h+='<button class="wc'+(on?" on":"")+(st+i>tj?" fu":"")+'" data-wh="'+hb.id+'" data-wk="'+k+'" style="'+(on?"background:"+m.col:"")+'">'+(on?"✓":"")+"</button>"}});
+ if(ch)save();
+ $("wgr").innerHTML=h;$("wem").textContent=DB.habits.length?"":"هنوز عادتی ندارید؛ از کارت «عادت‌ها» (پایین‌تر) اضافه کنید یا قالب آماده بزنید."}
+$("wgr").onclick=function(e){var b=e.target.closest("[data-wh]");if(!b)return;var k=b.dataset.wk,c=DB.hc[k]=DB.hc[k]||{},id=b.dataset.wh;
+ if(c[id])delete c[id];else c[id]=1;if(!Object.keys(c).length)delete DB.hc[k];save();render()};
+$("wp").onclick=function(){WK--;renderWk()};$("wn2").onclick=function(){WK++;renderWk()};$("wt").onclick=function(){WK=0;renderWk()};
+var _r3=render;render=function(){_r3();renderWk()};
+/* ===== نسخه ۶٫۴: همگام‌سازی دقیق (ویرایش و حذف) + اصلاح ورود/ثبت‌نام ===== */
+var SM={ts:{},sn:{},init:0};
+try{var _sm=JSON.parse(localStorage.getItem("planner_syncmeta")||"null");if(_sm&&_sm.ts&&_sm.sn)SM=_sm}catch(e){}
+function smsave(){try{localStorage.setItem("planner_syncmeta",JSON.stringify(SM))}catch(e){}}
+function hs(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return h+":"+s.length}
+function clone(v){return JSON.parse(JSON.stringify(v))}
+var COLL=["rem","habits","tx","rec"],NEST=["tasks","goals"];
+function okId(x){return x&&typeof x==="object"&&!Array.isArray(x)&&typeof x.id==="string"&&/^[\w-]{1,40}$/.test(x.id)}
+function plain(o){return o&&typeof o==="object"&&!Array.isArray(o)}
+function flatOf(D){var m={};
+ COLL.forEach(function(n){(Array.isArray(D[n])?D[n]:[]).forEach(function(x){if(okId(x))m[n+"|"+x.id]=x})});
+ NEST.forEach(function(n){var s=D[n];if(!plain(s))return;Object.keys(s).forEach(function(k){(Array.isArray(s[k])?s[k]:[]).forEach(function(x){if(okId(x))m[n+"|"+k+"|"+x.id]=x})})});
+ if(plain(D.hc))Object.keys(D.hc).forEach(function(d){var c=D.hc[d];if(plain(c))Object.keys(c).forEach(function(h){if(c[h])m["hc|"+d+"|"+h]=1})});
+ if(plain(D.budget))Object.keys(D.budget).forEach(function(k){if(isFinite(D.budget[k])&&D.budget[k]>0)m["budget|"+k]=D.budget[k]});
+ if(plain(D.notes))Object.keys(D.notes).forEach(function(k){if(typeof D.notes[k]==="string"&&D.notes[k].trim())m["notes|"+k]=D.notes[k]});
+ return m}
+function finOff(k){return !CL.fin&&(k.indexOf("tx|")===0||k.indexOf("budget|")===0)}
+/* ثبت تغییرات: هر مورد جدید/ویرایش‌شده زمان می‌گیرد، هر مورد حذف‌شده «سنگ‌قبر» */
+function track(){var cur=flatOf(DB),now=Date.now(),first=!SM.init,t=first?1:now,ch=0;
+ Object.keys(cur).forEach(function(k){var h=hs(JSON.stringify(cur[k]));if(SM.sn[k]!==h){SM.sn[k]=h;SM.ts[k]={t:t};ch=1}});
+ Object.keys(SM.sn).forEach(function(k){if(!(k in cur)){delete SM.sn[k];SM.ts[k]={t:now,d:1};ch=1}});
+ var old=now-90*864e5;Object.keys(SM.ts).forEach(function(k){if(SM.ts[k].d&&SM.ts[k].t<old){delete SM.ts[k];ch=1}});
+ if(first){SM.init=1;ch=1}
+ if(ch)smsave()}
+var DATE_RE=/^\d{4}-\d{1,2}-\d{1,2}$/;
+function validVal(k,v){var n=k.split("|")[0];
+ if(n==="tx")return(v.type==="in"||v.type==="out")&&DATE_RE.test(v.date)&&isFinite(v.amt)&&v.amt>0;
+ if(n==="rem")return typeof v.title==="string"&&DATE_RE.test(v.date)&&/^\d{1,2}:\d{2}$/.test(v.time);
+ if(n==="tasks"||n==="goals"||n==="habits"||n==="rec")return true;
+ return true}
+function idx(a,id){for(var i=0;i<a.length;i++)if(a[i]&&a[i].id===id)return i;return -1}
+function putv(k,v){var p=k.split("|"),n=p[0],a,i;
+ if(v!==null&&typeof v==="object"&&!validVal(k,v))return false;
+ if(COLL.indexOf(n)>=0){a=DB[n]=Array.isArray(DB[n])?DB[n]:[];i=idx(a,p[1]);
+  if(v===null){if(i>=0)a.splice(i,1);return true}
+  v=clone(v);if(i>=0)a[i]=v;else a.push(v);return true}
+ if(NEST.indexOf(n)>=0){var o=DB[n]=plain(DB[n])?DB[n]:{};a=o[p[1]]=Array.isArray(o[p[1]])?o[p[1]]:[];i=idx(a,p[2]);
+  if(v===null){if(i>=0)a.splice(i,1);if(!a.length)delete o[p[1]];return true}
+  if(n==="tasks"&&v.rid&&a.some(function(x){return x&&x.rid===v.rid&&x.id!==v.id})){if(!a.length)delete o[p[1]];return false}
+  v=clone(v);if(i>=0)a[i]=v;else a.push(v);return true}
+ if(n==="hc"){var c=DB.hc=plain(DB.hc)?DB.hc:{};
+  if(v===null){if(c[p[1]]){delete c[p[1]][p[2]];if(!Object.keys(c[p[1]]).length)delete c[p[1]]}return true}
+  (c[p[1]]=plain(c[p[1]])?c[p[1]]:{})[p[2]]=1;return true}
+ if(n==="budget"){DB.budget=plain(DB.budget)?DB.budget:{};if(v===null)delete DB.budget[p[1]];else DB.budget[p[1]]=Math.round(Number(v));return true}
+ if(n==="notes"){DB.notes=plain(DB.notes)?DB.notes:{};if(v===null)delete DB.notes[p[1]];else DB.notes[p[1]]=String(v).slice(0,5000);return true}
+ return false}
+/* ادغام داده ابری: جدیدترین نسخه هر مورد برنده است؛ حذف جدیدتر از ویرایش، مورد را حذف می‌کند */
+function mergeCloud(p){
+ track();
+ var v2=plain(p)&&p.v===2,rd=v2?p.data:p,rm=v2&&plain(p.meta)?p.meta:{},st={add:0,upd:0,del:0};
+ if(!plain(rd))rd={};
+ var R=flatOf(rd),L=flatOf(DB),M=SM.ts,keys={};
+ [R,rm,M].forEach(function(o){Object.keys(o).forEach(function(k){keys[k]=1})});
+ Object.keys(keys).forEach(function(k){
+  if(finOff(k))return;
+  var rdel=!!(rm[k]&&rm[k].d),rlive=(k in R)&&!rdel,rt=rm[k]?(+rm[k].t||0):0,
+      ll=(k in L),lt=M[k]?(+M[k].t||0):0,ldel=!ll&&!!(M[k]&&M[k].d);
+  if(rdel){
+   if(ll){if(lt<=rt){putv(k,null);delete SM.sn[k];M[k]={t:rt,d:1};st.del++}}
+   else M[k]={t:Math.max(rt,ldel?lt:0),d:1};
+  }else if(rlive){
+   if(ll){if(rt>lt&&putv(k,R[k])){SM.sn[k]=hs(JSON.stringify(R[k]));M[k]={t:rt};st.upd++}}
+   else if(ldel&&lt>=rt){}
+   else if(putv(k,R[k])){SM.sn[k]=hs(JSON.stringify(R[k]));M[k]={t:rt};st.add++}
+  }
+ });
+ if(plain(rd.hol))Object.keys(rd.hol).forEach(function(h){if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(h)&&typeof rd.hol[h]==="string"&&!(DB.hol&&DB.hol[h])){DB.hol=DB.hol||{};DB.hol[h]=rd.hol[h].slice(0,80)}});
+ if(rd.cur&&typeof rd.cur==="string"&&(!DB.cur||DB.cur==="تومان"))DB.cur=rd.cur.slice(0,12);
+ smsave();return st}
+function metaOut(){var m={};Object.keys(SM.ts).forEach(function(k){if(!finOff(k))m[k]=SM.ts[k]});return m}
+function dataOut(){var P=Object.assign({},DB);delete P.set;if(!CL.fin){delete P.tx;delete P.budget}return P}
+function enc(s){return encodeURIComponent(s)}
+async function dbErr(r){var o={};try{o=await r.json()}catch(e){}var c=o.code||"",m=o.message||"";
+ if(r.status===404||c==="PGRST205"||c==="42P01")return "جدول planner_data ساخته نشده؛ فایل supabase_setup.sql را یک بار در SQL Editor اجرا کنید.";
+ if(r.status===401||c==="PGRST301"||c==="PGRST303")return "نشست منقضی شده؛ دوباره وارد شوید.";
+ if(r.status===403||c==="42501")return "مجوز جدول (RLS) درست نیست؛ فایل supabase_setup.sql را دوباره اجرا کنید.";
+ return m||("خطای سرور ("+r.status+")")}
+/* همگام‌سازی: خواندن ← ادغام ← نوشتن با قفل خوش‌بینانه (updated_at) تا دو دستگاه همدیگر را بازنویسی نکنند */
+async function sync(){
+ cfg();if(!CL.ses||!CL.ses.user)throw Error("ابتدا وارد شوید.");
+ var id=CL.ses.user.id,base="/rest/v1/planner_data",st={add:0,upd:0,del:0};
+ if(CL.last&&CL.last!==id&&!confirm("این دستگاه قبلاً با حساب دیگری همگام شده بود. داده‌های فعلی دستگاه به این حساب هم اضافه شود؟"))throw Error("همگام‌سازی لغو شد.");
+ for(var tr=0;tr<4;tr++){
+  var r=await sb(base+"?user_id=eq."+enc(id)+"&select=payload,updated_at");
+  if(!r.ok)throw Error(await dbErr(r));
+  var rows=await r.json(),row=rows&&rows[0]||null,s;
+  if(row){s=mergeCloud(row.payload);st.add+=s.add;st.upd+=s.upd;st.del+=s.del}else track();
+  var pl={v:2,data:dataOut(),meta:metaOut()},now=new Date().toISOString(),u,ok=false;
+  if(row){
+   u=await sb(base+"?user_id=eq."+enc(id)+"&updated_at=eq."+enc(row.updated_at),{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({payload:pl,updated_at:now})});
+   if(!u.ok)throw Error(await dbErr(u));
+   var j=await u.json();ok=Array.isArray(j)&&j.length>0;
+  }else{
+   u=await sb(base,{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({user_id:id,payload:pl,updated_at:now})});
+   if(u.ok)ok=true;else if(u.status!==409)throw Error(await dbErr(u));
+  }
+  if(ok){CL.last=id;csave();save();render();try{nsync()}catch(e){}
+   cs("همگام‌سازی انجام شد: "+fa(new Date().toTimeString().slice(0,5))+(st.add+st.upd+st.del?" — از ابر: "+fa(st.add)+" جدید، "+fa(st.upd)+" ویرایش، "+fa(st.del)+" حذف":" — تغییری از ابر نبود")+".");return}
+ }
+ throw Error("هم‌زمان دستگاه دیگری هم همگام می‌شد؛ یک بار دیگر «همگام‌سازی» را بزنید.")}
+/* ورود و ثبت‌نام */
+var AE={invalid_credentials:"ایمیل یا رمز عبور اشتباه است.",email_not_confirmed:"ایمیل هنوز تأیید نشده؛ لینک تأیید را در ایمیلتان باز کنید.",user_already_exists:"این ایمیل قبلاً ثبت شده؛ «ورود» را بزنید.",weak_password:"رمز عبور ضعیف است؛ حداقل ۶ نویسه و بهتر است ترکیب حرف و عدد باشد.",over_email_send_rate_limit:"درخواست ایمیل زیاد بود؛ چند دقیقه بعد دوباره امتحان کنید.",over_request_rate_limit:"درخواست‌ها زیاد بود؛ کمی صبر کنید.",signup_disabled:"ثبت‌نام در این پروژه غیرفعال است.",email_address_invalid:"آدرس ایمیل پذیرفته نشد.",validation_failed:"ایمیل یا رمز عبور معتبر نیست."};
+function aerr(o,s){var c=o&&(o.error_code||o.code)||"",m=String(o&&(o.msg||o.message||o.error_description)||"");
+ if(AE[c])return AE[c];
+ if(/invalid login/i.test(m))return AE.invalid_credentials;if(/not confirmed/i.test(m))return AE.email_not_confirmed;
+ if(/already registered/i.test(m))return AE.user_already_exists;if(/password should be/i.test(m))return AE.weak_password;
+ if(/api key|apikey/i.test(m)||s===401)return "کلید پروژه Supabase پذیرفته نشد.";
+ return m||("ورود/ثبت‌نام ناموفق بود (کد "+s+").")}
+async function auth(up){
+ cfg();var e=$("ce").value.trim().toLowerCase(),p=$("cp").value;
+ if(!EM.test(e))throw Error("ایمیل معتبر نیست.");if(!p)throw Error("رمز عبور را وارد کنید.");
+ if(up&&p.length<6)throw Error("رمز عبور حداقل ۶ نویسه باشد.");
+ var r=await sb(up?"/auth/v1/signup":"/auth/v1/token?grant_type=password",{method:"POST",noauth:1,body:JSON.stringify({email:e,password:p})});
+ var o={};try{o=await r.json()}catch(x){}
+ if(!r.ok)throw Error(aerr(o,r.status));
+ var us=o.user||o;if(up&&!o.access_token&&Array.isArray(us.identities)&&!us.identities.length)throw Error(AE.user_already_exists);
+ $("cp").value="";DB.email=e;save();if($("em"))$("em").value=e;
+ if(o.access_token&&o.user){CL.ses=o;csave();cs("وارد شدید: "+e+" — برای انتقال داده‌ها «همگام‌سازی» را بزنید.")}
+ else cs(up?"ثبت‌نام انجام شد. ایمیل تأیید ارسال شد؛ بعد از تأیید، «ورود» را بزنید.":"ورود ناموفق بود؛ دوباره امتحان کنید.")}
+function run(f){cs("در حال انجام...");f().catch(function(e){var m=e&&e.message||"";
+ if(e instanceof TypeError||/failed to fetch|networkerror|load failed/i.test(m))m="اتصال برقرار نشد؛ اینترنت و آدرس پروژه را بررسی کنید.";
+ cs(m||"خطای ناشناخته")})}
+$("cout").onclick=function(){var s=CL.ses;CL.ses=null;csave();cs("از حساب ابری خارج شدید.");
+ if(s&&s.access_token&&navigator.onLine)fetch(CL.url+"/auth/v1/logout?scope=local",{method:"POST",headers:{apikey:CL.key,Authorization:"Bearer "+s.access_token}}).catch(function(){})};
+var _sv64=save;save=function(){_sv64();try{track()}catch(e){}};
+try{track()}catch(e){}
+
+/* --- شروع --- */
+setEmail(DB.email||"");checkLic();render();goPg("cal");
+if(!DB.set.askedEmail&&!DB.email)setTimeout(function(){$("ob").classList.add("on")},400);
 </script>
 </body>
 </html>
