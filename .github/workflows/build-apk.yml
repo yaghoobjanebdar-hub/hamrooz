@@ -42,7 +42,7 @@ jobs:
         
       - name: Set version and permissions
         run: |
-          sed -i 's/versionCode [0-9]*/versionCode 101/; s/versionName "[^"]*"/versionName "1.01"/' android/app/build.gradle
+          sed -i 's/versionCode [0-9]*/versionCode 102/; s/versionName "[^"]*"/versionName "1.02"/' android/app/build.gradle
           grep -E "versionCode|versionName" android/app/build.gradle
           python3 - <<'PY'
           p = "android/app/src/main/AndroidManifest.xml"
