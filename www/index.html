@@ -196,6 +196,7 @@ textarea{width:100%;background:var(--bg);border:1px solid var(--bd);border-radiu
    <input id="ce" type="email" placeholder="ایمیل" dir="ltr">
    <div class="row"><input id="cp" type="password" placeholder="رمز عبور" dir="ltr" autocomplete="current-password"></div>
    <div class="row"><button id="cin">ورود</button><button class="g" id="cup">ثبت‌نام</button><button class="g" id="cout">خروج</button></div>
+   <div id="cvr" style="display:none"><p class="mu">کد تأیید به ایمیل شما ارسال شد. کد را وارد کنید:</p><div class="row"><input id="cc" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="کد تأیید" dir="ltr"></div><div class="row"><button id="cvf">تأیید کد</button><button class="g" id="crs">ارسال دوباره کد</button></div></div>
    <label class="mu"><input type="checkbox" id="cf" style="width:auto"> شامل اطلاعات مالی در همگام‌سازی</label>
    <button id="csy">همگام‌سازی</button>
    <p class="mu" id="cst"></p>
@@ -825,8 +826,8 @@ if(SB_URL&&SB_KEY){CL.url=SB_URL;CL.key=SB_KEY;csave();$("cu").value=SB_URL;$("c
 lockNow();
 
 /* ===== نسخه ۶٫۲: جستجوی سراسری، آپدیت‌چکر، پشتیبان تلگرام ===== */
-var APPV="1.01",UPD_URL="",BOT=""; /* UPD_URL: آدرس version.json — BOT: آیدی ربات پشتیبان بدون @ */
-BRAND.ver="۱٫۰۱";
+var APPV="1.02",UPD_URL="",BOT=""; /* UPD_URL: آدرس version.json — BOT: آیدی ربات پشتیبان بدون @ */
+BRAND.ver="۱٫۰۲";
 function openURL(u){var B=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Browser;if(B)B.open({url:u});else window.open(u,"_blank")}
 function openTG(n){openURL("https://t.me/"+n)}
 
@@ -1013,7 +1014,7 @@ async function sync(){
  }
  throw Error("هم‌زمان دستگاه دیگری هم همگام می‌شد؛ یک بار دیگر «همگام‌سازی» را بزنید.")}
 /* ورود و ثبت‌نام */
-var AE={invalid_credentials:"ایمیل یا رمز عبور اشتباه است.",email_not_confirmed:"ایمیل هنوز تأیید نشده؛ لینک تأیید را در ایمیلتان باز کنید.",user_already_exists:"این ایمیل قبلاً ثبت شده؛ «ورود» را بزنید.",weak_password:"رمز عبور ضعیف است؛ حداقل ۶ نویسه و بهتر است ترکیب حرف و عدد باشد.",over_email_send_rate_limit:"درخواست ایمیل زیاد بود؛ چند دقیقه بعد دوباره امتحان کنید.",over_request_rate_limit:"درخواست‌ها زیاد بود؛ کمی صبر کنید.",signup_disabled:"ثبت‌نام در این پروژه غیرفعال است.",email_address_invalid:"آدرس ایمیل پذیرفته نشد.",validation_failed:"ایمیل یا رمز عبور معتبر نیست."};
+var AE={invalid_credentials:"ایمیل یا رمز عبور اشتباه است.",email_not_confirmed:"ایمیل هنوز تأیید نشده؛ کد تأیید را وارد کنید یا «ارسال دوباره کد» را بزنید.",user_already_exists:"این ایمیل قبلاً ثبت شده؛ «ورود» را بزنید.",weak_password:"رمز عبور ضعیف است؛ حداقل ۶ نویسه و بهتر است ترکیب حرف و عدد باشد.",over_email_send_rate_limit:"درخواست ایمیل زیاد بود؛ چند دقیقه بعد دوباره امتحان کنید.",over_request_rate_limit:"درخواست‌ها زیاد بود؛ کمی صبر کنید.",signup_disabled:"ثبت‌نام در این پروژه غیرفعال است.",email_address_invalid:"آدرس ایمیل پذیرفته نشد.",validation_failed:"ایمیل یا رمز عبور معتبر نیست."};
 function aerr(o,s){var c=o&&(o.error_code||o.code)||"",m=String(o&&(o.msg||o.message||o.error_description)||"");
  if(AE[c])return AE[c];
  if(/invalid login/i.test(m))return AE.invalid_credentials;if(/not confirmed/i.test(m))return AE.email_not_confirmed;
@@ -1026,14 +1027,32 @@ async function auth(up){
  if(up&&p.length<6)throw Error("رمز عبور حداقل ۶ نویسه باشد.");
  var r=await sb(up?"/auth/v1/signup":"/auth/v1/token?grant_type=password",{method:"POST",noauth:1,body:JSON.stringify({email:e,password:p})});
  var o={};try{o=await r.json()}catch(x){}
- if(!r.ok)throw Error(aerr(o,r.status));
+ if(!r.ok){if(!up&&(o.error_code||o.code)==="email_not_confirmed"){CL.pend=e;csave();cvshow()}throw Error(aerr(o,r.status))}
  var us=o.user||o;if(up&&!o.access_token&&Array.isArray(us.identities)&&!us.identities.length)throw Error(AE.user_already_exists);
  $("cp").value="";DB.email=e;save();if($("em"))$("em").value=e;
- if(o.access_token&&o.user){CL.ses=o;csave();cs("وارد شدید: "+e+" — برای انتقال داده‌ها «همگام‌سازی» را بزنید.")}
- else cs(up?"ثبت‌نام انجام شد. ایمیل تأیید ارسال شد؛ بعد از تأیید، «ورود» را بزنید.":"ورود ناموفق بود؛ دوباره امتحان کنید.")}
+ if(o.access_token&&o.user){CL.ses=o;CL.pend="";csave();cvshow();cs("وارد شدید: "+e+" — برای انتقال داده‌ها «همگام‌سازی» را بزنید.")}
+ else if(up){CL.pend=e;csave();cvshow();cs("ثبت‌نام انجام شد. کد تأیید به ایمیل ارسال شد؛ کد را وارد کنید.")}else cs("ورود ناموفق بود؛ دوباره امتحان کنید.")}
 function run(f){cs("در حال انجام...");f().catch(function(e){var m=e&&e.message||"";
  if(e instanceof TypeError||/failed to fetch|networkerror|load failed/i.test(m))m="اتصال برقرار نشد؛ اینترنت و آدرس پروژه را بررسی کنید.";
  cs(m||"خطای ناشناخته")})}
+AE.otp_expired="کد اشتباه است یا منقضی شده؛ «ارسال دوباره کد» را بزنید.";
+function cvshow(){var e=$("cvr");if(e)e.style.display=CL.pend?"block":"none"}
+async function vfy(){
+ cfg();var e=CL.pend||$("ce").value.trim().toLowerCase(),c=$("cc").value.replace(/\D/g,"");
+ if(!EM.test(e))throw Error("ابتدا ایمیل را وارد کنید.");if(!/^\d{6,10}$/.test(c))throw Error("کد را کامل وارد کنید.");
+ var r=await sb("/auth/v1/verify",{method:"POST",noauth:1,body:JSON.stringify({type:"signup",email:e,token:c})});
+ var o={};try{o=await r.json()}catch(x){}
+ if(!r.ok){var m=String(o.msg||o.message||"");throw Error(/expired|invalid/i.test(m)||o.error_code==="otp_expired"?AE.otp_expired:aerr(o,r.status))}
+ if(!o.access_token||!o.user)throw Error("تأیید انجام شد؛ حالا «ورود» را بزنید.");
+ CL.ses=o;CL.pend="";csave();$("cc").value="";cvshow();DB.email=e;save();
+ cs("ایمیل تأیید شد و وارد شدید: "+e+" — برای انتقال داده‌ها «همگام‌سازی» را بزنید.")}
+async function rsd(){
+ cfg();var e=CL.pend||$("ce").value.trim().toLowerCase();if(!EM.test(e))throw Error("ایمیل را وارد کنید.");
+ var r=await sb("/auth/v1/resend",{method:"POST",noauth:1,body:JSON.stringify({type:"signup",email:e})});
+ var o={};try{o=await r.json()}catch(x){}
+ if(!r.ok)throw Error(aerr(o,r.status));
+ CL.pend=e;csave();cvshow();cs("کد جدید ارسال شد؛ تا ارسال بعدی حدود یک دقیقه صبر کنید.")}
+$("cvf").onclick=function(){run(vfy)};$("crs").onclick=function(){run(rsd)};cvshow();
 $("cout").onclick=function(){var s=CL.ses;CL.ses=null;csave();cs("از حساب ابری خارج شدید.");
  if(s&&s.access_token&&navigator.onLine)fetch(CL.url+"/auth/v1/logout?scope=local",{method:"POST",headers:{apikey:CL.key,Authorization:"Bearer "+s.access_token}}).catch(function(){})};
 var _sv64=save;save=function(){_sv64();try{track()}catch(e){}};
