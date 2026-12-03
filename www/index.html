@@ -196,7 +196,6 @@ textarea{width:100%;background:var(--bg);border:1px solid var(--bd);border-radiu
    <input id="ce" type="email" placeholder="ایمیل" dir="ltr">
    <div class="row"><input id="cp" type="password" placeholder="رمز عبور" dir="ltr" autocomplete="current-password"></div>
    <div class="row"><button id="cin">ورود</button><button class="g" id="cup">ثبت‌نام</button><button class="g" id="cout">خروج</button></div>
-   <div id="cvr" style="display:none"><p class="mu">کد تأیید به ایمیل شما ارسال شد. کد را وارد کنید:</p><div class="row"><input id="cc" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="کد تأیید" dir="ltr"></div><div class="row"><button id="cvf">تأیید کد</button><button class="g" id="crs">ارسال دوباره کد</button></div></div>
    <label class="mu"><input type="checkbox" id="cf" style="width:auto"> شامل اطلاعات مالی در همگام‌سازی</label>
    <button id="csy">همگام‌سازی</button>
    <p class="mu" id="cst"></p>
@@ -709,7 +708,7 @@ function setPro(v,o){PRO=v;PROC.forEach(function(c){c.classList.toggle("locked",
  $("ap").textContent=v?"نسخه حرفه‌ای فعال است"+(o&&o.x?" تا "+new Date(o.x).toLocaleDateString("fa-IR"):" (دائمی)")+".":"شما از نسخه رایگان استفاده می‌کنید. برای باز شدن مالی، چاپ و PDF، ابر، شخصی‌سازی و اتصال برنامه به هدف، لایسنس حرفه‌ای فعال کنید."}
 $("ae").onchange=function(){var e=$("ae").value.trim();if(!EM.test(e))return toast("ایمیل معتبر نیست.");setEmail(e);if(PRO&&!JSON.parse(localStorage.getItem("planner_lic")||"{}").e)return;checkLic()};
 $("la").onclick=async function(){var e=$("ae").value.trim();if(!EM.test(e))return $("lm").textContent="ابتدا ایمیل معتبر ثبت کنید.";
- try{var k=$("lk").value.trim(),o=await verifyLic(k,e);setEmail(e);localStorage.setItem("planner_lic",JSON.stringify({k:k,e:e}));setPro(true,o);$("lm").textContent="";$("lk").value="";toast("نسخه حرفه‌ای فعال شد 🎉")}catch(x){$("lm").textContent=x.message}};
+ try{var k=$("lk").value.trim(),o=await verifyLic(k,e);setEmail(e);localStorage.setItem("planner_lic",JSON.stringify({k:k,e:e}));setPro(true,o);$("lm").textContent="";$("lk").value="";toast("پلن "+PLAN_FA[PLAN]+" فعال شد 🎉")}catch(x){$("lm").textContent=x.message}};
 $("lb").onclick=function(){var e=$("ae").value.trim(),u=BUY_URL+(BUY_URL.indexOf("?")<0?"?":"&")+"email="+encodeURIComponent(e),B=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Browser;if(B)B.open({url:u});else window.open(u,"_blank")};
 async function checkLic(){try{var s=JSON.parse(localStorage.getItem("planner_lic")||"null");if(!s)return setPro(false);setPro(true,await verifyLic(s.k,DB.email||s.e))}catch(e){setPro(false);$("lm").textContent=e.message}}
 $("oy").onclick=function(){var e=$("oe").value.trim();if(!EM.test(e))return toast("ایمیل معتبر نیست.");setEmail(e);DB.set.askedEmail=1;save();$("ob").classList.remove("on");checkLic()};
@@ -751,7 +750,7 @@ $("lm").insertAdjacentHTML("afterend",'<p class="mu">بعد از پرداخت، 
 
 /* --- برنامه‌های تکرارشونده --- */
 var RT={d:"هر روز",w:"هر هفته",m:"هر ماه"};
-function genRec(y,m){DB.rec=DB.rec||[];if(!PRO||!DB.rec.length)return;var n=mLen(y,m),ch=0;
+function genRec(y,m){DB.rec=DB.rec||[];if(!can("recur")||!DB.rec.length)return;var n=mLen(y,m),ch=0;
  DB.rec.forEach(function(r){for(var d=1;d<=n;d++){var k=key(y,m,d);if(jk(k)<r.s||(r.skip||[]).indexOf(k)>=0)continue;
   if(!(r.t==="d"||(r.t==="w"&&wday(y,m,d)===r.w)||(r.t==="m"&&d===Math.min(r.md,n))))continue;
   var a=DB.tasks[k]=DB.tasks[k]||[];if(a.some(function(x){return x.rid===r.id}))continue;
@@ -843,10 +842,10 @@ function doSearch(){var q=nz($("sq").value.trim()),G={},tot=0;
  Object.keys(DB.tasks).forEach(function(k){DB.tasks[k].forEach(function(t){add("برنامه‌ها",k,"plan",t.title)})});
  Object.keys(DB.notes||{}).forEach(function(k){add("یادداشت‌ها",k,"note",DB.notes[k])});
  DB.rem.forEach(function(r){add("یادآورها",r.date,"plan",r.title)});
- if(PRO)DB.tx.forEach(function(t){add("تراکنش‌ها",t.date,"fin",t.cat+(t.note?" — "+t.note:"")+" — "+fa(t.amt))});
+ if(can("finance"))DB.tx.forEach(function(t){add("تراکنش‌ها",t.date,"fin",t.cat+(t.note?" — "+t.note:"")+" — "+fa(t.amt))});
  var h="";Object.keys(G).forEach(function(g){var a=G[g].sort(function(x,y){return jk(y.k)-jk(x.k)}).slice(0,25);tot+=a.length;
   h+="<h3>"+g+"</h3>"+a.map(function(r){return'<div class="it" data-k="'+esc(r.k)+'" data-pg="'+r.pg+'" style="cursor:pointer"><span class="nm">'+dlb(r.k)+" — "+esc(r.t)+"</span></div>"}).join("")});
- $("sr").innerHTML=h||'<p class="mu">نتیجه‌ای پیدا نشد.'+(PRO?"":" (جستجوی تراکنش‌ها مخصوص نسخه حرفه‌ای است.)")+"</p>"}
+ $("sr").innerHTML=h||'<p class="mu">نتیجه‌ای پیدا نشد.'+(can("finance")?"":" (جستجوی تراکنش‌ها نیاز به ماژول مالی دارد.)")+"</p>"}
 var _sq;$("sq").oninput=function(){clearTimeout(_sq);_sq=setTimeout(doSearch,250)};
 $("sr").onclick=function(e){var t=e.target.closest("[data-k]");if(!t)return;var p=t.dataset.k.split("-").map(Number);if(p.length!==3)return;
  SEL={y:p[0],m:p[1],d:p[2]};Y=p[0];M=p[1];render();goPg(t.dataset.pg)};
@@ -1014,7 +1013,7 @@ async function sync(){
  }
  throw Error("هم‌زمان دستگاه دیگری هم همگام می‌شد؛ یک بار دیگر «همگام‌سازی» را بزنید.")}
 /* ورود و ثبت‌نام */
-var AE={invalid_credentials:"ایمیل یا رمز عبور اشتباه است.",email_not_confirmed:"ایمیل هنوز تأیید نشده؛ کد تأیید را وارد کنید یا «ارسال دوباره کد» را بزنید.",user_already_exists:"این ایمیل قبلاً ثبت شده؛ «ورود» را بزنید.",weak_password:"رمز عبور ضعیف است؛ حداقل ۶ نویسه و بهتر است ترکیب حرف و عدد باشد.",over_email_send_rate_limit:"درخواست ایمیل زیاد بود؛ چند دقیقه بعد دوباره امتحان کنید.",over_request_rate_limit:"درخواست‌ها زیاد بود؛ کمی صبر کنید.",signup_disabled:"ثبت‌نام در این پروژه غیرفعال است.",email_address_invalid:"آدرس ایمیل پذیرفته نشد.",validation_failed:"ایمیل یا رمز عبور معتبر نیست."};
+var AE={invalid_credentials:"ایمیل یا رمز عبور اشتباه است.",email_not_confirmed:"ایمیل هنوز تأیید نشده؛ لینک تأیید را در ایمیلتان باز کنید.",user_already_exists:"این ایمیل قبلاً ثبت شده؛ «ورود» را بزنید.",weak_password:"رمز عبور ضعیف است؛ حداقل ۶ نویسه و بهتر است ترکیب حرف و عدد باشد.",over_email_send_rate_limit:"درخواست ایمیل زیاد بود؛ چند دقیقه بعد دوباره امتحان کنید.",over_request_rate_limit:"درخواست‌ها زیاد بود؛ کمی صبر کنید.",signup_disabled:"ثبت‌نام در این پروژه غیرفعال است.",email_address_invalid:"آدرس ایمیل پذیرفته نشد.",validation_failed:"ایمیل یا رمز عبور معتبر نیست."};
 function aerr(o,s){var c=o&&(o.error_code||o.code)||"",m=String(o&&(o.msg||o.message||o.error_description)||"");
  if(AE[c])return AE[c];
  if(/invalid login/i.test(m))return AE.invalid_credentials;if(/not confirmed/i.test(m))return AE.email_not_confirmed;
@@ -1027,36 +1026,73 @@ async function auth(up){
  if(up&&p.length<6)throw Error("رمز عبور حداقل ۶ نویسه باشد.");
  var r=await sb(up?"/auth/v1/signup":"/auth/v1/token?grant_type=password",{method:"POST",noauth:1,body:JSON.stringify({email:e,password:p})});
  var o={};try{o=await r.json()}catch(x){}
- if(!r.ok){if(!up&&(o.error_code||o.code)==="email_not_confirmed"){CL.pend=e;csave();cvshow()}throw Error(aerr(o,r.status))}
+ if(!r.ok)throw Error(aerr(o,r.status));
  var us=o.user||o;if(up&&!o.access_token&&Array.isArray(us.identities)&&!us.identities.length)throw Error(AE.user_already_exists);
  $("cp").value="";DB.email=e;save();if($("em"))$("em").value=e;
- if(o.access_token&&o.user){CL.ses=o;CL.pend="";csave();cvshow();cs("وارد شدید: "+e+" — برای انتقال داده‌ها «همگام‌سازی» را بزنید.")}
- else if(up){CL.pend=e;csave();cvshow();cs("ثبت‌نام انجام شد. کد تأیید به ایمیل ارسال شد؛ کد را وارد کنید.")}else cs("ورود ناموفق بود؛ دوباره امتحان کنید.")}
+ if(o.access_token&&o.user){CL.ses=o;csave();cs("وارد شدید: "+e+" — برای انتقال داده‌ها «همگام‌سازی» را بزنید.")}
+ else cs(up?"ثبت‌نام انجام شد. اگر ایمیل تأیید آمد، لینکش را باز کنید و بعد «ورود» را بزنید.":"ورود ناموفق بود؛ دوباره امتحان کنید.")}
 function run(f){cs("در حال انجام...");f().catch(function(e){var m=e&&e.message||"";
  if(e instanceof TypeError||/failed to fetch|networkerror|load failed/i.test(m))m="اتصال برقرار نشد؛ اینترنت و آدرس پروژه را بررسی کنید.";
  cs(m||"خطای ناشناخته")})}
-AE.otp_expired="کد اشتباه است یا منقضی شده؛ «ارسال دوباره کد» را بزنید.";
-function cvshow(){var e=$("cvr");if(e)e.style.display=CL.pend?"block":"none"}
-async function vfy(){
- cfg();var e=CL.pend||$("ce").value.trim().toLowerCase(),c=$("cc").value.replace(/\D/g,"");
- if(!EM.test(e))throw Error("ابتدا ایمیل را وارد کنید.");if(!/^\d{6,10}$/.test(c))throw Error("کد را کامل وارد کنید.");
- var r=await sb("/auth/v1/verify",{method:"POST",noauth:1,body:JSON.stringify({type:"signup",email:e,token:c})});
- var o={};try{o=await r.json()}catch(x){}
- if(!r.ok){var m=String(o.msg||o.message||"");throw Error(/expired|invalid/i.test(m)||o.error_code==="otp_expired"?AE.otp_expired:aerr(o,r.status))}
- if(!o.access_token||!o.user)throw Error("تأیید انجام شد؛ حالا «ورود» را بزنید.");
- CL.ses=o;CL.pend="";csave();$("cc").value="";cvshow();DB.email=e;save();
- cs("ایمیل تأیید شد و وارد شدید: "+e+" — برای انتقال داده‌ها «همگام‌سازی» را بزنید.")}
-async function rsd(){
- cfg();var e=CL.pend||$("ce").value.trim().toLowerCase();if(!EM.test(e))throw Error("ایمیل را وارد کنید.");
- var r=await sb("/auth/v1/resend",{method:"POST",noauth:1,body:JSON.stringify({type:"signup",email:e})});
- var o={};try{o=await r.json()}catch(x){}
- if(!r.ok)throw Error(aerr(o,r.status));
- CL.pend=e;csave();cvshow();cs("کد جدید ارسال شد؛ تا ارسال بعدی حدود یک دقیقه صبر کنید.")}
-$("cvf").onclick=function(){run(vfy)};$("crs").onclick=function(){run(rsd)};cvshow();
 $("cout").onclick=function(){var s=CL.ses;CL.ses=null;csave();cs("از حساب ابری خارج شدید.");
  if(s&&s.access_token&&navigator.onLine)fetch(CL.url+"/auth/v1/logout?scope=local",{method:"POST",headers:{apikey:CL.key,Authorization:"Bearer "+s.access_token}}).catch(function(){})};
 var _sv64=save;save=function(){_sv64();try{track()}catch(e){}};
 try{track()}catch(e){}
+
+/* ===== نسخه ۱٫۰۲: سیستم پلن (رایگان / پایه / حرفه‌ای / تجاری) ===== */
+/* پلن داخل خود کد لایسنس امضاشده است (فیلد p). برای قفل هر ماژول فقط جدول MODS را ویرایش کنید. */
+var PLANS=["free","basic","pro","business"],PLAN_FA={free:"رایگان",basic:"پایه",pro:"حرفه‌ای",business:"تجاری"},PLAN="free",XMOD=[];
+var MODS={
+ finance:{n:"مالی (هزینه، درآمد، بودجه)",min:"pro"},
+ recur:{n:"برنامه تکرارشونده",min:"pro"},
+ report:{n:"گزارش و نمودار",min:"pro"},
+ goallink:{n:"اتصال برنامه به هدف",min:"pro"},
+ print:{n:"چاپ و PDF",min:"pro"},
+ brand:{n:"شخصی‌سازی",min:"pro"},
+ cloud:{n:"اتصال ابری",min:"pro"},
+ applock:{n:"قفل برنامه",min:"pro"},
+ templates:{n:"قالب آماده",min:"pro"}
+};
+var MCARDS={finance:[C("fl"),$("sm").closest(".card")],recur:[$("rc")],report:[$("rp")],print:[C("ptp")],brand:[C("stb")],cloud:[C("cu")],applock:[$("plk")],templates:[$("tpc")]};
+function rank(p){var i=PLANS.indexOf(p);return i<0?0:i}
+function can(m){var d=MODS[m];if(!d){try{console.warn("ماژول ناشناخته: "+m)}catch(e){}return false}return rank(PLAN)>=rank(d.min)||XMOD.indexOf(m)>=0}
+function pname(p){return PLAN_FA[p]||p}
+function paint(){Object.keys(MCARDS).forEach(function(m){var ok=can(m);MCARDS[m].forEach(function(c){c.classList.toggle("locked",!ok)})});$("tg").style.display=can("goallink")?"":"none"}
+function lockCards(){
+ document.querySelectorAll(".lko").forEach(function(e){e.remove()});
+ Object.keys(MCARDS).forEach(function(m){var d=MODS[m];if(!d)return;MCARDS[m].forEach(function(c){
+  c.dataset.mod=m;
+  c.insertAdjacentHTML("beforeend",'<div class="lko"><span>🔒 مخصوص پلن '+pname(d.min)+(d.min==="business"?"":" و بالاتر")+'</span><button data-up="1">ارتقا</button></div>')})})}
+function planInfo(){var out=[],lk=[];
+ ["basic","pro","business"].forEach(function(pl){var n=Object.keys(MODS).filter(function(m){return MODS[m].min===pl&&!can(m)}).map(function(m){return MODS[m].n});if(n.length)out.push("پلن "+pname(pl)+": "+n.join("، "))});
+ return out.length?"برای باز شدن — "+out.join(" | "):""}
+function setPro(v,o){
+ PLAN=v&&o&&PLANS.indexOf(o.p)>0?o.p:(v?"pro":"free");PRO=PLAN!=="free";
+ XMOD=v&&o&&Array.isArray(o.m)?o.m.filter(function(m){return MODS[m]}):[];
+ paint();
+ $("pb").textContent=PRO?pname(PLAN)+" ✦":"رایگان";$("pb").className="badge"+(PRO?" p":"");
+ $("ap").textContent=(PRO?"پلن "+pname(PLAN)+" فعال است"+(o&&o.x?" تا "+new Date(o.x).toLocaleDateString("fa-IR"):" (دائمی)")+". ":"شما از نسخه رایگان استفاده می‌کنید. ")+planInfo()}
+async function verifyLic(k,email){
+ var p=String(k).trim().split(".");if(p.length!==2)throw Error("کد لایسنس نامعتبر است.");
+ if(!(window.crypto&&crypto.subtle))throw Error("تأیید لایسنس در این محیط ممکن نیست (نیاز به https).");
+ var key=await crypto.subtle.importKey("jwk",PUB,{name:"ECDSA",namedCurve:"P-256"},false,["verify"]);
+ var ok=await crypto.subtle.verify({name:"ECDSA",hash:"SHA-256"},key,b64u(p[1]),new TextEncoder().encode(p[0]));
+ if(!ok)throw Error("کد لایسنس نامعتبر است.");
+ var o=JSON.parse(new TextDecoder().decode(b64u(p[0])));
+ if(PLANS.indexOf(o.p)<1)throw Error("کد لایسنس نامعتبر است.");
+ if(String(o.e).toLowerCase()!==String(email).toLowerCase())throw Error("این کد برای ایمیل دیگری صادر شده است.");
+ if(o.x&&o.x<Date.now())throw Error("اعتبار این لایسنس تمام شده است.");
+ return o}
+/* خرید: انتخاب پلن و پیام آماده */
+$("byr").insertAdjacentHTML("beforebegin",'<select id="pls"><option value="basic">پلن پایه</option><option value="pro" selected>پلن حرفه‌ای</option><option value="business">پلن تجاری</option></select>');
+$("buy").querySelector("b").textContent="خرید لایسنس";
+$("buy").querySelector("p").textContent="پلن را انتخاب کنید و یکی از دکمه‌های زیر را بزنید؛ پیام آماده کپی می‌شود. کد لایسنس همان‌جا برایتان ارسال می‌شود.";
+function buyMsg(){var e=$("ae").value.trim();return "سلام، می‌خواهم پلن "+pname($("pls").value)+" پلنر را بگیرم."+(e?"\nایمیل من: "+e:"")}
+$("lb").onclick=function(){try{navigator.clipboard.writeText(buyMsg());toast("متن پیام کپی شد؛ در تلگرام Paste کنید.")}catch(x){}openURL("https://t.me/"+TG)};
+["btg","bbl"].forEach(function(id){var a=$(id);if(!a)return;a.onclick=function(e){
+ try{navigator.clipboard.writeText(buyMsg());toast("متن پیام کپی شد؛ در چت Paste کنید.")}catch(x){}
+ if(window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Browser){e.preventDefault();openURL(a.href)}}});
+lockCards();setPro(false);
 
 /* --- شروع --- */
 setEmail(DB.email||"");checkLic();render();goPg("cal");
