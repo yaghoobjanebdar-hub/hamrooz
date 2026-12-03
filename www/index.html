@@ -825,8 +825,8 @@ if(SB_URL&&SB_KEY){CL.url=SB_URL;CL.key=SB_KEY;csave();$("cu").value=SB_URL;$("c
 lockNow();
 
 /* ===== نسخه ۶٫۲: جستجوی سراسری، آپدیت‌چکر، پشتیبان تلگرام ===== */
-var APPV="6.4",UPD_URL="",BOT=""; /* UPD_URL: آدرس version.json — BOT: آیدی ربات پشتیبان بدون @ */
-BRAND.ver="۶٫۴";
+var APPV="1.01",UPD_URL="",BOT=""; /* UPD_URL: آدرس version.json — BOT: آیدی ربات پشتیبان بدون @ */
+BRAND.ver="۱٫۰۱";
 function openURL(u){var B=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Browser;if(B)B.open({url:u});else window.open(u,"_blank")}
 function openTG(n){openURL("https://t.me/"+n)}
 
@@ -861,6 +861,7 @@ async function chkUpd(man){var m=$("uds");if(!UPD_URL){if(man)m.textContent="آ�
   if(!o||!o.version||!/^https?:\/\//.test(o.url||"")||vcmp(o.version,APPV)<=0){if(man)m.textContent="نسخه شما ("+fa(APPV)+") به‌روز است.";return}
   if(!man&&localStorage.getItem("planner_upd")===String(o.version))return;m.textContent="";showUpd(o)}catch(e){if(man)m.textContent="اتصال برقرار نشد."}}
 $("ubt").onclick=function(){chkUpd(true)};
+if(!UPD_URL){$("ubt").style.display="none";$("uds").style.display="none"}
 if(navigator.onLine)setTimeout(function(){chkUpd(false)},2500);
 
 /* --- پشتیبان تلگرام --- */
