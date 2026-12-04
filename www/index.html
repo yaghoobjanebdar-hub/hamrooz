@@ -1054,6 +1054,109 @@ var MODS={
  templates:{n:"قالب آماده",min:"pro"}
 };
 var MCARDS={finance:[C("fl"),$("sm").closest(".card")],recur:[$("rc")],report:[$("rp")],print:[C("ptp")],brand:[C("stb")],cloud:[C("cu")],applock:[$("plk")],templates:[$("tpc")]};
+
+/* ===== نسخه ۱٫۰۲: مناسبت‌ها، حال‌وهوا، چک‌لیست، تایمر تمرکز، چک/قسط/بدهی/طلب، پس‌انداز، مرور هفتگی، راهنما ===== */
+delete MODS.cloud;delete MCARDS.cloud;C("cu").style.display="none"; /* اتصال ابری فعلاً حذف شد */
+MODS.debts={n:"چک، قسط، بدهی و طلب",min:"pro"};MODS.savings={n:"هدف پس‌انداز",min:"pro"};
+document.querySelectorAll(".wrap>section")[1].insertAdjacentHTML("beforeend",
+'<div class="card" id="occ"><h3>مناسبت‌ها و تولدها 🎂</h3><input id="onm" placeholder="نام (مثلاً تولد مریم)" maxlength="40"><div class="row"><input id="oda" type="number" min="1" max="31" placeholder="روز" style="max-width:80px"><select id="omo"></select><select id="oty"><option value="b">🎂 تولد</option><option value="a">💍 سالگرد</option><option value="o">⭐ مناسبت</option></select></div><button id="oad">افزودن</button><div id="olst"></div></div>'+
+'<div class="card" id="ckc"><h3>چک‌لیست روز ✅</h3><div class="row"><input id="cki" placeholder="کار کوچک..." maxlength="80"><button id="cad">+</button></div><div id="clst"></div></div>'+
+'<div class="card" id="fcc"><h3>تایمر تمرکز ⏱</h3><div style="text-align:center"><b id="ftm" style="font-size:2.2rem"></b></div><div class="row"><select id="fdu"><option>15</option><option selected>25</option><option>45</option><option>60</option></select><button id="fgo">شروع</button></div><p class="mu" id="fcn"></p></div>'+
+'<div class="card" id="dbc"><h3>چک، قسط، بدهی و طلب 🧾</h3><div class="row"><select id="dkd"><option value="owe">بدهی من</option><option value="recv">طلب من</option><option value="chk">چک (پرداختی)</option><option value="ins">قسط</option></select><input id="dwh" placeholder="نام شخص یا عنوان" maxlength="40"></div><div class="row"><input id="dam" inputmode="numeric" placeholder="مبلغ"><input id="dmn" type="number" min="1" max="24" value="1" style="max-width:70px" title="تعداد ماه"></div><label class="mu"><input type="checkbox" id="dnd" style="width:auto"> بدون سررسید</label><button id="dad">افزودن</button><p class="mu">سررسید = روز انتخاب‌شده در نوار بالا. برای چک و قسط، تعداد ماه را بزنید تا هر ماه یک مورد ساخته شود. یادآور ساعت ۹ صبح هم ثبت می‌شود.</p><p id="dsu"></p><div id="dls"></div></div>'+
+'<div class="card" id="svc"><h3>هدف پس‌انداز 🏦</h3><div class="row"><input id="snm" placeholder="هدف (مثلاً سفر)" maxlength="40"><input id="stg" inputmode="numeric" placeholder="مبلغ هدف"></div><button id="sad">افزودن</button><div id="sls"></div></div>'+
+'<div class="card" id="hlp"></div>');
+[["occ","cal"],["ckc","plan"],["fcc","plan"],["dbc","fin"],["svc","fin"],["hlp","set"]].forEach(function(a){var c=$(a[0]);c.classList.add("pgc");c.dataset.pg=a[1]});
+MCARDS.debts=[$("dbc")];MCARDS.savings=[$("svc")];
+$("rpm").insertAdjacentHTML("afterend",'<h3>مرور هفتگی</h3><p id="wrv" class="mu"></p>');
+function num(v){return Number(en(String(v)).replace(/[,٬\s]/g,""))}
+function todayN(){return j2d(t0.jy,t0.jm,t0.jd)}
+
+/* مناسبت‌ها */
+var OT={b:"🎂",a:"💍",o:"⭐"};
+$("omo").innerHTML=MN.map(function(n,i){return'<option value="'+(i+1)+'">'+n+"</option>"}).join("");
+function nextOcc(o){var y=t0.jy,j=j2d(y,o.m,Math.min(o.d,mLen(y,o.m)));if(j<todayN()){y++;j=j2d(y,o.m,Math.min(o.d,mLen(y,o.m)))}return j-todayN()}
+function renderOcc(){var a=(DB.occ||[]).map(function(o){return{o:o,n:nextOcc(o)}}).sort(function(x,y){return x.n-y.n});
+ $("olst").innerHTML=a.length?a.map(function(x){var o=x.o;return'<div class="it"><span class="nm">'+OT[o.t]+" "+esc(o.name)+" — "+fa(o.d)+" "+MN[o.m-1]+"</span><b>"+(x.n===0?"امروز 🎉":x.n===1?"فردا":fa(x.n)+" روز دیگر")+'</b><button class="g" data-xo="'+o.id+'">×</button></div>'}).join(""):'<p class="mu">هنوز مناسبتی ثبت نکرده‌اید.</p>'}
+$("oad").onclick=function(){var n=$("onm").value.trim(),d=+en($("oda").value),m=+$("omo").value;if(!n||!(d>=1&&d<=(m<=6?31:30)))return toast("نام و روز معتبر را وارد کنید.");
+ DB.occ=DB.occ||[];DB.occ.push({id:uid(),name:n,m:m,d:d,t:$("oty").value});$("onm").value=$("oda").value="";save();render()};
+$("olst").onclick=function(e){var x=e.target.dataset.xo;if(!x)return;DB.occ=DB.occ.filter(function(o){return o.id!==x});save();render()};
+var _bf=brief;brief=function(k,j){var s=_bf(k,j),t=(DB.occ||[]).filter(function(o){return o.m===j.jm&&o.d===j.jd});return t.length?s+" "+t.map(function(o){return OT[o.t]+" "+o.name}).join("، "):s};
+
+/* حال‌وهوا */
+var MJ=["😞","😕","😐","🙂","😄"];
+$("dsx").insertAdjacentHTML("afterend",'<div id="mdr" style="display:flex;gap:6px;margin:8px 0">'+MJ.map(function(e,i){return'<button class="g" data-mv="'+(i+1)+'" style="flex:1;font-size:1.3rem;padding:6px 0">'+e+"</button>"}).join("")+'</div><p class="mu" id="mdt"></p>');
+$("mdr").onclick=function(e){var v=+e.target.dataset.mv;if(!v)return;var k=key(SEL.y,SEL.m,SEL.d);DB.mood=DB.mood||{};if(DB.mood[k]===v)delete DB.mood[k];else DB.mood[k]=v;save();render()};
+function renderMood(){var k=key(SEL.y,SEL.m,SEL.d),m=DB.mood||{},v=m[k],p=SEL.y+"-"+SEL.m+"-",s=0,n=0;
+ Object.keys(m).forEach(function(x){if(x.indexOf(p)===0){s+=m[x];n++}});
+ [].forEach.call($("mdr").children,function(b){b.style.opacity=!v||+b.dataset.mv===v?1:.35;b.style.background=+b.dataset.mv===v?"var(--ac)":""});
+ $("mdt").textContent=n?"میانگین حال‌وهوا در "+MN[SEL.m-1]+": "+MJ[Math.round(s/n)-1]+" ("+fa(n)+" روز ثبت‌شده)":"حال‌وهوای این روز چطور بود؟"}
+
+/* چک‌لیست روز */
+function renderCl(){var a=(DB.cl||{})[key(SEL.y,SEL.m,SEL.d)]||[];
+ $("clst").innerHTML=a.length?a.map(function(x){return'<div class="it"><label class="nm"><input type="checkbox" style="width:auto" data-ck="'+x.id+'"'+(x.d?" checked":"")+"> "+(x.d?"<s>"+esc(x.t)+"</s>":esc(x.t))+'</label><button class="g" data-xc="'+x.id+'">×</button></div>'}).join(""):'<p class="mu">چک‌لیستی برای این روز نیست.</p>'}
+$("cad").onclick=function(){var t=$("cki").value.trim();if(!t)return;var k=key(SEL.y,SEL.m,SEL.d);DB.cl=DB.cl||{};(DB.cl[k]=DB.cl[k]||[]).push({id:uid(),t:t,d:0});$("cki").value="";save();render()};
+$("clst").onclick=function(e){var k=key(SEL.y,SEL.m,SEL.d),a=(DB.cl||{})[k]||[],x=e.target.dataset.xc;if(x){DB.cl[k]=a.filter(function(i){return i.id!==x});if(!DB.cl[k].length)delete DB.cl[k];save();render()}};
+$("clst").onchange=function(e){var k=key(SEL.y,SEL.m,SEL.d),id=e.target.dataset.ck;((DB.cl||{})[k]||[]).forEach(function(i){if(i.id===id)i.d=e.target.checked?1:0});save();render()};
+
+/* تایمر تمرکز */
+var FT=null,FTI=0;
+function schedFocus(){if(LN&&FT)LN.schedule({notifications:[{id:777001,title:"⏱ تمرکز تمام شد",body:"یک استراحت کوتاه بگیر 👏",channelId:"rem",schedule:{at:new Date(FT.end),allowWhileIdle:true}}]}).catch(function(){})}
+function ftick(){if(!FT)return;var r=FT.end-Date.now();
+ if(r<=0){var k=key(t0.jy,t0.jm,t0.jd);DB.focus=DB.focus||{};DB.focus[k]=(DB.focus[k]||0)+1;FT=null;clearInterval(FTI);save();$("fgo").textContent="شروع";toast("⏱ زمان تمرکز تمام شد؛ استراحت کن!");try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}fshow();renderFocus();return}
+ var s=Math.ceil(r/1000);$("ftm").textContent=fa(("0"+Math.floor(s/60)).slice(-2)+":"+("0"+s%60).slice(-2))}
+function fshow(){if(!FT)$("ftm").textContent=fa(("0"+$("fdu").value).slice(-2))+":"+fa("00")}
+function renderFocus(){$("fcn").textContent="جلسه‌های تمرکز امروز: "+fa((DB.focus||{})[key(t0.jy,t0.jm,t0.jd)]||0)}
+$("fdu").onchange=fshow;fshow();
+$("fgo").onclick=function(){if(FT){FT=null;clearInterval(FTI);if(LN)LN.cancel({notifications:[{id:777001}]}).catch(function(){});$("fgo").textContent="شروع";fshow();return}
+ FT={end:Date.now()+(+$("fdu").value)*60000};schedFocus();FTI=setInterval(ftick,500);ftick();$("fgo").textContent="توقف"};
+var _nsF=nsync;nsync=async function(){await _nsF();schedFocus()};
+
+/* چک، قسط، بدهی و طلب */
+var DK={owe:"🔻 بدهی من",recv:"🔺 طلب من",chk:"🧾 چک",ins:"💳 قسط"};
+function addM(y,m,d,i){var mm=m+i,yy=y+Math.floor((mm-1)/12);mm=(mm-1)%12+1;return[yy,mm,Math.min(d,mLen(yy,mm))]}
+$("dad").onclick=function(){var w=$("dwh").value.trim(),a=Math.round(num($("dam").value)),kd=$("dkd").value,nd=$("dnd").checked&&(kd==="owe"||kd==="recv");
+ if(!w||!(a>0))return toast("نام و مبلغ معتبر را وارد کنید.");var n=(kd==="chk"||kd==="ins")?Math.max(1,Math.min(24,Math.round(+$("dmn").value)||1)):1;DB.debt=DB.debt||[];
+ for(var i=0;i<n;i++){var x=addM(SEL.y,SEL.m,SEL.d,i),due=nd?"":key(x[0],x[1],x[2]);DB.debt.push({id:uid(),kind:kd,who:w,amt:a,due:due,paid:0,idx:i+1,of:n});
+  if(due){var r={id:uid(),title:DK[kd].slice(3)+": "+w+" — "+money(a),date:due,time:"09:00",done:false,notified:false};if(dueDate(r)>new Date())DB.rem.push(r)}}
+ $("dwh").value=$("dam").value="";save();render();toast("ثبت شد.")};
+function renderDebt(){var D=(DB.debt||[]).slice().sort(function(a,b){return a.paid-b.paid||(a.due?jk(a.due):9e9)-(b.due?jk(b.due):9e9)}),o=0,r=0,u=DB.cur||"تومان";
+ $("dls").innerHTML=D.length?D.map(function(x){if(!x.paid){if(x.kind==="recv")r+=x.amt;else o+=x.amt}
+  var dd=x.due?jk(x.due)-todayN():null,lb=x.paid?"✅ پرداخت/تسویه شد":dd===null?"بدون سررسید":dd<0?'<span style="color:var(--red)">'+fa(-dd)+" روز گذشته</span>":dd===0?"امروز":fa(dd)+" روز مانده";
+  return'<div class="it" style="opacity:'+(x.paid?.55:1)+'"><span class="nm">'+DK[x.kind]+" · "+esc(x.who)+(x.of>1?" ("+fa(x.idx)+" از "+fa(x.of)+")":"")+"<br><small class=\"mu\">"+money(x.amt)+" "+esc(u)+(x.due?" · "+dlb(x.due):"")+" · "+lb+'</small></span><button class="g" data-dp="'+x.id+'">'+(x.paid?"↩":"✓")+'</button><button class="g" data-xd="'+x.id+'">×</button></div>'}).join(""):'<p class="mu">موردی ثبت نشده.</p>';
+ $("dsu").innerHTML=D.length?"جمع تعهدات پرداخت‌نشده: <b>"+money(o)+"</b> · جمع طلب‌های وصول‌نشده: <b>"+money(r)+"</b> "+esc(u):""}
+$("dls").onclick=function(e){var p=e.target.dataset.dp,x=e.target.dataset.xd;if(!p&&!x)return;
+ if(p)DB.debt.forEach(function(i){if(i.id===p)i.paid=i.paid?0:1});else DB.debt=DB.debt.filter(function(i){return i.id!==x});save();render()};
+
+/* پس‌انداز */
+$("sad").onclick=function(){var n=$("snm").value.trim(),t=Math.round(num($("stg").value));if(!n||!(t>0))return toast("نام و مبلغ هدف را وارد کنید.");
+ DB.sav=DB.sav||[];DB.sav.push({id:uid(),name:n,target:t,saved:0});$("snm").value=$("stg").value="";save();render()};
+function renderSav(){var u=DB.cur||"تومان";$("sls").innerHTML=(DB.sav||[]).map(function(x){var p=Math.min(100,Math.round(x.saved/x.target*100));
+ return'<div style="margin:10px 0"><div class="it"><span class="nm">'+esc(x.name)+" — "+money(x.saved)+" از "+money(x.target)+" "+esc(u)+'</span><button class="g" data-sa="'+x.id+'">+ واریز</button><button class="g" data-xs="'+x.id+'">×</button></div><div style="height:10px;border-radius:99px;background:var(--bd);overflow:hidden"><i style="display:block;height:100%;width:'+p+'%;background:linear-gradient(90deg,#14b8a6,#f59e0b)"></i></div><small class="mu">'+fa(p)+"٪"+(p>=100?" 🎉 به هدف رسیدی!":"")+"</small></div>"}).join("")||'<p class="mu">هنوز هدفی ندارید.</p>'}
+$("sls").onclick=function(e){var a=e.target.dataset.sa,x=e.target.dataset.xs;
+ if(a){var v=Math.round(num(prompt("مبلغ واریز؟")||""));if(v>0){DB.sav.forEach(function(i){if(i.id===a)i.saved+=v});save();render()}}
+ else if(x&&confirm("این هدف حذف شود؟")){DB.sav=DB.sav.filter(function(i){return i.id!==x});save();render()}};
+
+/* مرور هفتگی */
+function renderRev(){var tj=todayN(),T=0,Dn=0,H=0,ms=0,mn=0,sp=0,i;
+ for(i=0;i<7;i++){var d=d2j(tj-i),k=key(d.jy,d.jm,d.jd);(DB.tasks[k]||[]).forEach(function(t){T++;if(t.done)Dn++});H+=Object.keys(DB.hc[k]||{}).length;if((DB.mood||{})[k]){ms+=DB.mood[k];mn++}
+  DB.tx.forEach(function(t){if(t.date===k&&t.type==="out")sp+=t.amt})}
+ $("wrv").textContent="۷ روز اخیر: "+fa(Dn)+" از "+fa(T)+" برنامه انجام شد"+(T?" ("+fa(Math.round(Dn/T*100))+"٪)":"")+" · "+fa(H)+" عادت انجام شد"+(mn?" · میانگین حال‌وهوا "+MJ[Math.round(ms/mn)-1]:"")+(sp?" · هزینه: "+money(sp)+" "+(DB.cur||"تومان"):"")+"."}
+
+/* راهنما */
+function renderHelp(){var h='<h3>راهنمای امکانات</h3><p><b>🆓 نسخه رایگان</b></p><ul style="padding-inline-start:18px;margin:4px 0"><li>تقویم شمسی با مناسبت‌ها و برنامه‌های هر روز</li><li>یادآور با اعلان روی صفحه قفل (نسخه اندروید)</li><li>یادداشت روزانه و جستجوی سراسری</li><li>عادت‌ها با جدول هفتگی و زنجیره روزانه</li><li>اهداف ماهانه</li><li>مناسبت‌ها و تولدها با شمارش معکوس</li><li>ثبت حال‌وهوای روز</li><li>چک‌لیست روز و تایمر تمرکز</li><li>خلاصه صبحگاهی، حالت تیره، پشتیبان‌گیری</li></ul>';
+ ["basic","pro","business"].forEach(function(pl){var m=Object.keys(MODS).filter(function(k){return MODS[k].min===pl});if(m.length)h+="<p><b>✦ پلن "+pname(pl)+"</b></p><ul style=\"padding-inline-start:18px;margin:4px 0\">"+m.map(function(k){return"<li>"+MODS[k].n+(can(k)?" ✅":"")+"</li>"}).join("")+"</ul>"});
+ h+='<p class="mu">پلن‌های بالاتر شامل امکانات پلن‌های پایین‌تر هم هستند. برای خرید یا فعال‌سازی به «تنظیمات > حساب و لایسنس» بروید.</p><p><b>نکته‌های استفاده</b></p><ul style="padding-inline-start:18px;margin:4px 0"><li>با کشیدن انگشت به چپ و راست بین صفحه‌ها جابه‌جا شوید.</li><li>برای تغییر روز، از نوار بالای صفحه‌های برنامه، یادداشت و مالی استفاده کنید.</li><li>اطلاعات فقط روی گوشی شماست؛ مرتب از بخش «پشتیبان» فایل بگیرید.</li></ul>';
+ $("hlp").innerHTML=h}
+
+/* ادغام داده‌های جدید هنگام بازیابی پشتیبان */
+var _mg3=merge;merge=function(o){_mg3(o);if(!o||typeof o!=="object")return;var re=/^[\w-]{1,40}$/,dr=/^\d{4}-\d{1,2}-\d{1,2}$/;
+ function ad(n,f){DB[n]=DB[n]||[];(Array.isArray(o[n])?o[n]:[]).forEach(function(x){if(x&&re.test(x.id)&&!DB[n].some(function(c){return c.id===x.id})){var y=f(x);if(y)DB[n].push(y)}})}
+ ad("occ",function(x){return x.m>=1&&x.m<=12&&x.d>=1&&x.d<=31&&OT[x.t]?{id:x.id,name:String(x.name||"").slice(0,40),m:+x.m,d:+x.d,t:x.t}:0});
+ ad("debt",function(x){return DK[x.kind]&&x.amt>0?{id:x.id,kind:x.kind,who:String(x.who||"").slice(0,40),amt:Math.round(+x.amt),due:dr.test(x.due)?x.due:"",paid:x.paid?1:0,idx:+x.idx||1,of:+x.of||1}:0});
+ ad("sav",function(x){return x.target>0?{id:x.id,name:String(x.name||"").slice(0,40),target:Math.round(+x.target),saved:Math.max(0,Math.round(+x.saved||0))}:0});
+ [["mood",function(v){return v>=1&&v<=5?+v:0}],["focus",function(v){return v>0?Math.min(99,+v):0}]].forEach(function(p){var src=o[p[0]];if(src&&typeof src==="object"){DB[p[0]]=DB[p[0]]||{};Object.keys(src).forEach(function(k){var v=p[1](src[k]);if(dr.test(k)&&v&&!DB[p[0]][k])DB[p[0]][k]=v})}});
+ if(o.cl&&typeof o.cl==="object"){DB.cl=DB.cl||{};Object.keys(o.cl).forEach(function(k){if(dr.test(k)&&Array.isArray(o.cl[k])&&!DB.cl[k])DB.cl[k]=o.cl[k].filter(function(x){return x&&re.test(x.id)}).map(function(x){return{id:x.id,t:String(x.t||"").slice(0,80),d:x.d?1:0}})})}};
+var _r5=render;render=function(){_r5();renderOcc();renderMood();renderCl();renderFocus();renderDebt();renderSav();renderRev();renderHelp()};
 function rank(p){var i=PLANS.indexOf(p);return i<0?0:i}
 function can(m){var d=MODS[m];if(!d){try{console.warn("ماژول ناشناخته: "+m)}catch(e){}return false}return rank(PLAN)>=rank(d.min)||XMOD.indexOf(m)>=0}
 function pname(p){return PLAN_FA[p]||p}
