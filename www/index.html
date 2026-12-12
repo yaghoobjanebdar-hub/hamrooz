@@ -48,7 +48,7 @@ input,select{background:var(--bg);border:1px solid var(--bd);border-radius:8px;p
 ul.mu{padding-inline-start:18px;margin:6px 0}details summary{cursor:pointer;margin:6px 0}
 
 .wrap{display:block!important;max-width:620px;padding:12px 12px calc(90px + env(safe-area-inset-bottom))}
-.wrap>section{display:contents!important}
+.wrap>section:not(.card){display:contents!important}
 .pgc{display:none;margin-bottom:12px}.pgc.on{display:block;animation:pin .28s ease}
 @keyframes pin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 #nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);z-index:10}
@@ -74,6 +74,7 @@ textarea{width:100%;background:var(--bg);border:1px solid var(--bd);border-radiu
 .wc{aspect-ratio:1;width:100%;min-width:0;padding:0;border-radius:10px;border:1.5px solid #35416f;background:transparent;color:#fff;font-size:1rem;display:flex;align-items:center;justify-content:center}
 .wc.on{border-color:transparent;box-shadow:0 3px 10px rgba(0,0,0,.35)}.wc.fu{opacity:.22;pointer-events:none}
 .cd{width:100%;aspect-ratio:1;border-radius:50%;border:1.5px solid #35416f;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:#9aa6c8}.cd.on{background:linear-gradient(135deg,#f59e0b,#ef4444);border-color:transparent;color:#fff}
+.box{padding:8px 10px;border-radius:10px;background:rgba(20,184,166,.12);border:1px solid rgba(20,184,166,.3)}
 </style>
 <style id="pgs"></style>
 </head>
@@ -825,8 +826,8 @@ if(SB_URL&&SB_KEY){CL.url=SB_URL;CL.key=SB_KEY;csave();$("cu").value=SB_URL;$("c
 lockNow();
 
 /* ===== نسخه ۶٫۲: جستجوی سراسری، آپدیت‌چکر، پشتیبان تلگرام ===== */
-var APPV="1.02",UPD_URL="",BOT=""; /* UPD_URL: آدرس version.json — BOT: آیدی ربات پشتیبان بدون @ */
-BRAND.ver="۱٫۰۲";
+var APPV="1.04",UPD_URL="",BOT=""; /* UPD_URL: آدرس version.json — BOT: آیدی ربات پشتیبان بدون @ */
+BRAND.ver="۱٫۰۴";
 function openURL(u){var B=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Browser;if(B)B.open({url:u});else window.open(u,"_blank")}
 function openTG(n){openURL("https://t.me/"+n)}
 
@@ -1102,13 +1103,13 @@ $("clst").onchange=function(e){var k=key(SEL.y,SEL.m,SEL.d),id=e.target.dataset.
 var FT=null,FTI=0;
 function schedFocus(){if(LN&&FT)LN.schedule({notifications:[{id:777001,title:"⏱ تمرکز تمام شد",body:"یک استراحت کوتاه بگیر 👏",channelId:"rem",schedule:{at:new Date(FT.end),allowWhileIdle:true}}]}).catch(function(){})}
 function ftick(){if(!FT)return;var r=FT.end-Date.now();
- if(r<=0){var k=key(t0.jy,t0.jm,t0.jd);DB.focus=DB.focus||{};DB.focus[k]=(DB.focus[k]||0)+1;FT=null;clearInterval(FTI);save();$("fgo").textContent="شروع";toast("⏱ زمان تمرکز تمام شد؛ استراحت کن!");try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}fshow();renderFocus();return}
+ if(r<=0){var k=key(t0.jy,t0.jm,t0.jd);DB.focus=DB.focus||{};DB.focus[k]=(DB.focus[k]||0)+1;DB.fmin=DB.fmin||{};DB.fmin[k]=(DB.fmin[k]||0)+FT.dur;FT=null;clearInterval(FTI);save();$("fgo").textContent="شروع";toast("⏱ زمان تمرکز تمام شد؛ استراحت کن!");try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}fshow();renderFocus();return}
  var s=Math.ceil(r/1000);$("ftm").textContent=fa(("0"+Math.floor(s/60)).slice(-2)+":"+("0"+s%60).slice(-2))}
 function fshow(){if(!FT)$("ftm").textContent=fa(("0"+$("fdu").value).slice(-2))+":"+fa("00")}
 function renderFocus(){$("fcn").textContent="جلسه‌های تمرکز امروز: "+fa((DB.focus||{})[key(t0.jy,t0.jm,t0.jd)]||0)}
 $("fdu").onchange=fshow;fshow();
 $("fgo").onclick=function(){if(FT){FT=null;clearInterval(FTI);if(LN)LN.cancel({notifications:[{id:777001}]}).catch(function(){});$("fgo").textContent="شروع";fshow();return}
- FT={end:Date.now()+(+$("fdu").value)*60000};schedFocus();FTI=setInterval(ftick,500);ftick();$("fgo").textContent="توقف"};
+ FT={dur:+$("fdu").value,end:Date.now()+(+$("fdu").value)*60000};schedFocus();FTI=setInterval(ftick,500);ftick();$("fgo").textContent="توقف"};
 var _nsF=nsync;nsync=async function(){await _nsF();schedFocus()};
 
 /* چک، قسط، بدهی و طلب */
@@ -1143,7 +1144,7 @@ function renderRev(){var tj=todayN(),T=0,Dn=0,H=0,ms=0,mn=0,sp=0,i;
  $("wrv").textContent="۷ روز اخیر: "+fa(Dn)+" از "+fa(T)+" برنامه انجام شد"+(T?" ("+fa(Math.round(Dn/T*100))+"٪)":"")+" · "+fa(H)+" عادت انجام شد"+(mn?" · میانگین حال‌وهوا "+MJ[Math.round(ms/mn)-1]:"")+(sp?" · هزینه: "+money(sp)+" "+(DB.cur||"تومان"):"")+"."}
 
 /* راهنما */
-function renderHelp(){var h='<h3>راهنمای امکانات</h3><p><b>🆓 نسخه رایگان</b></p><ul style="padding-inline-start:18px;margin:4px 0"><li>تقویم شمسی با مناسبت‌ها و برنامه‌های هر روز</li><li>یادآور با اعلان روی صفحه قفل (نسخه اندروید)</li><li>یادداشت روزانه و جستجوی سراسری</li><li>عادت‌ها با جدول هفتگی و زنجیره روزانه</li><li>اهداف ماهانه</li><li>مناسبت‌ها و تولدها با شمارش معکوس</li><li>ثبت حال‌وهوای روز</li><li>چک‌لیست روز و تایمر تمرکز</li><li>خلاصه صبحگاهی، حالت تیره، پشتیبان‌گیری</li></ul>';
+function renderHelp(){var h='<h3>راهنمای امکانات</h3><p><b>🆓 نسخه رایگان</b></p><ul style="padding-inline-start:18px;margin:4px 0"><li>تقویم شمسی با مناسبت‌ها و برنامه‌های هر روز</li><li>یادآور با اعلان روی صفحه قفل (نسخه اندروید)</li><li>یادداشت روزانه و جستجوی سراسری</li><li>عادت‌ها با جدول هفتگی و زنجیره روزانه</li><li>اهداف ماهانه</li><li>مناسبت‌ها و تولدها با شمارش معکوس</li><li>ثبت حال‌وهوای روز</li><li>چک‌لیست روز و تایمر تمرکز</li><li>خلاصه صبحگاهی، حالت تیره، پشتیبان‌گیری</li><li>سه اولویت و امتیاز روز، قوانین شخصی</li><li>هشدارهای هوشمند، امتیاز رشد و فاصله تا هدف</li><li>محاسبه‌گرهای هدف مالی، پس‌انداز و تخصیص زمان</li><li>مرور هفتگی و ماهانه با سؤال‌های هدایت‌شده</li></ul>';
  ["basic","pro","business"].forEach(function(pl){var m=Object.keys(MODS).filter(function(k){return MODS[k].min===pl});if(m.length)h+="<p><b>✦ پلن "+pname(pl)+"</b></p><ul style=\"padding-inline-start:18px;margin:4px 0\">"+m.map(function(k){return"<li>"+MODS[k].n+(can(k)?" ✅":"")+"</li>"}).join("")+"</ul>"});
  h+='<p class="mu">پلن‌های بالاتر شامل امکانات پلن‌های پایین‌تر هم هستند. برای خرید یا فعال‌سازی به «تنظیمات > حساب و لایسنس» بروید.</p><p><b>نکته‌های استفاده</b></p><ul style="padding-inline-start:18px;margin:4px 0"><li>با کشیدن انگشت به چپ و راست بین صفحه‌ها جابه‌جا شوید.</li><li>برای تغییر روز، از نوار بالای صفحه‌های برنامه، یادداشت و مالی استفاده کنید.</li><li>اطلاعات فقط روی گوشی شماست؛ مرتب از بخش «پشتیبان» فایل بگیرید.</li></ul>';
  $("hlp").innerHTML=h}
@@ -1157,6 +1158,202 @@ var _mg3=merge;merge=function(o){_mg3(o);if(!o||typeof o!=="object")return;var r
  [["mood",function(v){return v>=1&&v<=5?+v:0}],["focus",function(v){return v>0?Math.min(99,+v):0}]].forEach(function(p){var src=o[p[0]];if(src&&typeof src==="object"){DB[p[0]]=DB[p[0]]||{};Object.keys(src).forEach(function(k){var v=p[1](src[k]);if(dr.test(k)&&v&&!DB[p[0]][k])DB[p[0]][k]=v})}});
  if(o.cl&&typeof o.cl==="object"){DB.cl=DB.cl||{};Object.keys(o.cl).forEach(function(k){if(dr.test(k)&&Array.isArray(o.cl[k])&&!DB.cl[k])DB.cl[k]=o.cl[k].filter(function(x){return x&&re.test(x.id)}).map(function(x){return{id:x.id,t:String(x.t||"").slice(0,80),d:x.d?1:0}})})}};
 var _r5=render;render=function(){_r5();renderOcc();renderMood();renderCl();renderFocus();renderDebt();renderSav();renderRev();renderHelp()};
+
+/* ===== نسخه ۱٫۰۳: اولویت و امتیاز روز، قوانین، مرور هدایت‌شده، اهداف فصلی/سالانه، هدف بزرگ، پیگیری فروش ===== */
+MODS.lgoals={n:"اهداف فصلی و سالانه",min:"pro"};MODS.biggoal={n:"هدف بزرگ: تقسیم خودکار و مقایسه با درآمد",min:"business"};MODS.sales={n:"پیگیری فروش و نرخ تبدیل",min:"business"};
+var BAR=function(p,c){return'<div style="height:9px;border-radius:99px;background:var(--bd);overflow:hidden"><i style="display:block;height:100%;width:'+Math.max(0,Math.min(100,Math.round(p)))+'%;background:'+(c||"linear-gradient(90deg,#14b8a6,#f59e0b)")+'"></i></div>'};
+var UN=function(){return DB.cur||"تومان"};
+document.querySelectorAll(".wrap>section")[1].insertAdjacentHTML("beforeend",
+'<div class="card" id="prc"><div class="box tip" id="rul" style="display:block;margin:0 0 10px"></div><h3>سه اولویت امروز ⭐</h3><div id="prl"></div><p class="mu" id="scr" style="margin-top:10px"></p><div id="scb0"></div><details style="margin-top:8px"><summary class="mu">قوانین شخصی من (هر قانون در یک خط)</summary><textarea id="rult" rows="5" placeholder="مثلاً: قبل از کارهای کم‌اهمیت، مهم‌ترین کار درآمدزایم را انجام می‌دهم."></textarea></details></div>'+
+'<div class="card" id="rvc"><h3>مرور هفتگی و ماهانه 📋</h3><div class="row"><select id="rvt"><option value="w">هفتگی</option><option value="m">ماهانه</option></select><button class="g" id="rvp">قبل</button><button class="g" id="rvn">بعد</button></div><p><b id="rvl"></b></p><p class="mu" id="rvs"></p><div id="rvq"></div></div>'+
+'<div class="card" id="lgc"><h3>اهداف فصلی و سالانه 🗓</h3><div class="row"><select id="lgs"><option value="y">سالانه</option><option value="q">فصلی</option></select><input id="lgn" placeholder="هدف" maxlength="100"><button id="lga">افزودن</button></div><div id="lgl"></div></div>'+
+'<div class="card" id="big"><h3>هدف بزرگ من 🎯</h3><div class="row"><input id="bgn" placeholder="عنوان (مثلاً درآمد سالانه)" maxlength="60"><input id="bga" inputmode="numeric" placeholder="مبلغ هدف سال"></div><button id="bgs">ذخیره هدف</button><div id="bgd"></div></div>'+
+'<div class="card" id="sac"><h3>پیگیری فروش 📞</h3><div class="row"><input id="sln" placeholder="نام مشتری یا سرنخ" maxlength="60"><input id="slv" inputmode="numeric" placeholder="مبلغ احتمالی"></div><button id="sla">افزودن سرنخ</button><p class="mu" id="sst"></p><div id="slst"></div></div>');
+var _pg=$("prc").parentNode;_pg.insertBefore($("prc"),C("tl"));_pg.insertBefore($("big"),C("gl"));
+[["prc","plan"],["rvc","note"],["lgc","goal"],["big","goal"],["sac","fin"]].forEach(function(a){var c=$(a[0]);c.classList.add("pgc");c.dataset.pg=a[1]});
+$("scb0").innerHTML=BAR(0).replace("<i ",'<i id="scb" ');
+MCARDS.lgoals=[$("lgc")];MCARDS.biggoal=[$("big")];MCARDS.sales=[$("sac")];
+function sK(){return key(SEL.y,SEL.m,SEL.d)}
+function esq(v){return esc(v).replace(/"/g,"&quot;")}
+
+/* اولویت‌ها، امتیاز روز و قوانین */
+function renderScore(){var k=sK(),a=(DB.pri||{})[k]||[],p=a.filter(function(x){return x.d&&x.t.trim()}).length,h=Object.keys(DB.hc[k]||{}).length?1:0,f=(DB.focus||{})[k]>0?1:0,r=((DB.mood||{})[k]||(DB.notes||{})[k])?1:0,t=p+h+f+r;
+ $("scr").innerHTML="امتیاز روز: <b>"+fa(t)+" از ۶</b> <small>(۳ اولویت + عادت + تمرکز + مرور روز)</small>";$("scb").style.width=Math.round(t/6*100)+"%"}
+function renderPri(){var k=sK(),a=(DB.pri||{})[k]||[{t:"",d:0},{t:"",d:0},{t:"",d:0}];
+ $("prl").innerHTML=a.map(function(x,i){return'<div class="row" style="align-items:center"><input type="checkbox" style="width:auto;flex:none" data-pc="'+i+'"'+(x.d?" checked":"")+'><input data-pt="'+i+'" value="'+esq(x.t)+'" placeholder="اولویت '+fa(i+1)+'" maxlength="80"></div>'}).join("");
+ var R=(DB.rules||"").split("\n").map(function(x){return x.trim()}).filter(Boolean);
+ $("rul").innerHTML=R.length?"📜 <b>قانون امروز:</b> "+esc(R[j2d(SEL.y,SEL.m,SEL.d)%R.length]):"📜 قوانین شخصی‌ات را پایین‌تر بنویس تا هر روز یکی از آن‌ها اینجا نمایش داده شود.";
+ if(document.activeElement!==$("rult"))$("rult").value=DB.rules||"";renderScore()}
+function pset(i,f){var k=sK();DB.pri=DB.pri||{};var a=DB.pri[k]=DB.pri[k]||[{t:"",d:0},{t:"",d:0},{t:"",d:0}];f(a[i]);if(!a.some(function(x){return x.t||x.d}))delete DB.pri[k];save()}
+$("prl").oninput=function(e){var i=e.target.dataset.pt;if(i==null)return;pset(+i,function(x){x.t=e.target.value});renderScore()};
+$("prl").onchange=function(e){var i=e.target.dataset.pc;if(i==null)return;pset(+i,function(x){x.d=e.target.checked?1:0});renderScore()};
+$("rult").oninput=function(){DB.rules=$("rult").value.slice(0,2000);save()};
+
+/* مرور هفتگی و ماهانه */
+var RV=0,RQ={w:["این هفته چه دستاوردی داشتم؟","کدام کار بیشترین نتیجه را داشت؟","چه چیزی باعث اتلاف وقت من شد؟","هفته آینده چه چیزی را تغییر می‌دهم؟","به عملکردم چه نمره‌ای می‌دهم و چرا؟"],m:["هدف درآمدی من در برابر درآمد واقعی چطور بود؟ (آمار بالا را ببین)","مهم‌ترین مانع رشد این ماه چه بود؟","مهم‌ترین تغییر ماه بعد چیست؟"]};
+function rvR(){var t=$("rvt").value;if(t==="w"){var a=todayN()-wday(t0.jy,t0.jm,t0.jd)+RV*7,x=d2j(a),y=d2j(a+6);return{k:"w"+a,a:a,b:a+6,t:t,l:"هفته "+fa(x.jd)+" "+MN[x.jm-1]+" تا "+fa(y.jd)+" "+MN[y.jm-1]}}
+ var mm=t0.jm-1+RV,yy=t0.jy+Math.floor(mm/12),m=((mm%12)+12)%12+1;return{k:"m"+yy+"-"+m,a:j2d(yy,m,1),b:j2d(yy,m,mLen(yy,m)),t:t,l:"ماه "+MN[m-1]+" "+fa(yy)}}
+function renderRev(){var R=rvR(),ks={},T=0,Dn=0,H=0,F=0,i,inc=0,out=0;
+ for(i=R.a;i<=R.b;i++){var d=d2j(i),k=key(d.jy,d.jm,d.jd);ks[k]=1;(DB.tasks[k]||[]).forEach(function(t){T++;if(t.done)Dn++});H+=Object.keys(DB.hc[k]||{}).length;F+=(DB.fmin||{})[k]||0}
+ DB.tx.forEach(function(t){if(ks[t.date]){if(t.type==="in")inc+=t.amt;else out+=t.amt}});
+ $("rvl").textContent=R.l;$("rvs").innerHTML="📊 "+fa(Dn)+" از "+fa(T)+" برنامه انجام شد · "+fa(H)+" عادت · کار عمیق: "+fa(Math.round(F/6)/10)+" ساعت"+(can("finance")?" · درآمد: "+money(inc)+" · هزینه: "+money(out)+" "+esc(UN()):"");
+ var q=RQ[R.t],v=(DB.rev||{})[R.k]||{};$("rvq").innerHTML=q.map(function(x,i){return'<p class="mu" style="margin:8px 0 2px">'+fa(i+1)+". "+x+'</p><textarea data-rq="'+i+'" rows="2">'+esc(v[i]||"")+"</textarea>"}).join("")}
+$("rvq").oninput=function(e){var i=e.target.dataset.rq;if(i==null)return;var k=rvR().k;DB.rev=DB.rev||{};var o=DB.rev[k]=DB.rev[k]||{};o[i]=e.target.value.slice(0,1000);if(!Object.keys(o).some(function(x){return o[x]}))delete DB.rev[k];save()};
+$("rvt").onchange=function(){RV=0;renderRev()};$("rvp").onclick=function(){RV--;renderRev()};$("rvn").onclick=function(){RV++;renderRev()};
+
+/* اهداف فصلی و سالانه */
+function qOf(m){return Math.ceil(m/3)}
+$("lga").onclick=function(){var n=$("lgn").value.trim();if(!n)return toast("عنوان هدف را بنویسید.");DB.lg=DB.lg||[];DB.lg.push({id:uid(),s:$("lgs").value,y:t0.jy,q:qOf(t0.jm),name:n,p:0});$("lgn").value="";save();render()};
+function renderLg(){var a=(DB.lg||[]).filter(function(x){return x.y===t0.jy});
+ $("lgl").innerHTML=a.length?a.map(function(x){return'<div style="margin:10px 0"><div class="it"><span class="nm">'+(x.s==="y"?"سالانه":"فصل "+fa(x.q))+" · "+esc(x.name)+'</span><input type="number" min="0" max="100" value="'+x.p+'" data-lp="'+x.id+'" style="max-width:70px"><button class="g" data-xl="'+x.id+'">×</button></div>'+BAR(x.p)+"</div>"}).join(""):'<p class="mu">هدفی برای امسال ثبت نشده.</p>'}
+$("lgl").onchange=function(e){var id=e.target.dataset.lp;if(!id)return;DB.lg.forEach(function(x){if(x.id===id)x.p=Math.max(0,Math.min(100,Math.round(+en(e.target.value))||0))});save();render()};
+$("lgl").onclick=function(e){var id=e.target.dataset.xl;if(!id)return;DB.lg=DB.lg.filter(function(x){return x.id!==id});save();render()};
+
+/* هدف بزرگ */
+function incR(a,b){var r=0;DB.tx.forEach(function(t){if(t.type==="in"){var j=jk(t.date);if(j>=a&&j<=b)r+=t.amt}});return r}
+$("bgs").onclick=function(){var n=$("bgn").value.trim(),a=Math.round(num($("bga").value));if(!(a>0))return toast("مبلغ هدف را وارد کنید.");DB.big={name:n||"هدف بزرگ",amount:a};save();render()};
+function renderBig(){var b=DB.big;if(b&&document.activeElement!==$("bgn")&&document.activeElement!==$("bga")){$("bgn").value=b.name;$("bga").value=b.amount}
+ if(!b){$("bgd").innerHTML='<p class="mu">مبلغ هدف سال را بنویسید تا خودکار به ماه، هفته و روز تقسیم شود و با درآمدهای ثبت‌شده در بخش مالی مقایسه شود.</p>';return}
+ var A=b.amount,tj=todayN(),y0=j2d(t0.jy,1,1),ws=tj-wday(t0.jy,t0.jm,t0.jd),yr=incR(y0,y0+364),mo=incR(j2d(t0.jy,t0.jm,1),j2d(t0.jy,t0.jm,mLen(t0.jy,t0.jm))),wk=incR(ws,ws+6),dy=incR(tj,tj),day=tj-y0+1,exp=A*day/365,df=yr-exp,left=Math.max(0,A-yr),u=esc(UN());
+ var rows=[["امسال",yr,A],["این ماه",mo,A/12],["این هفته",wk,A/52],["امروز",dy,A/365]];
+ $("bgd").innerHTML="<h3>"+esc(b.name)+": "+money(A)+" "+u+"</h3>"+rows.map(function(r){var p=r[2]?r[1]/r[2]*100:0;return'<div style="margin:8px 0"><div class="it"><span class="nm">'+r[0]+"</span><span>"+money(Math.round(r[1]))+" از "+money(Math.round(r[2]))+" ("+fa(Math.round(p))+"٪)</span></div>"+BAR(p)+"</div>"}).join("")+
+ '<p>'+(df>=0?"✅ <b>جلوتر از برنامه</b> هستی: ":"⚠️ <b>عقب‌تر از برنامه</b> هستی: ")+money(Math.round(Math.abs(df)))+" "+u+" (بر پایه رشد خطی در سال شمسی جاری)</p><p class=\"mu\">برای رسیدن به هدف از امروز روزانه حدود <b>"+money(Math.round(left/Math.max(1,365-day+1)))+"</b> "+u+" لازم است. درآمد از تراکنش‌های «درآمد» در بخش مالی محاسبه می‌شود.</p>"}
+
+/* پیگیری فروش */
+var ST=["سرنخ","تماس","جلسه","پیشنهاد","فروش نهایی"];
+$("sla").onclick=function(){var n=$("sln").value.trim();if(!n)return toast("نام را وارد کنید.");DB.leads=DB.leads||[];DB.leads.push({id:uid(),name:n,val:Math.max(0,Math.round(num($("slv").value))||0),st:0,nx:"",lost:0});$("sln").value=$("slv").value="";save();render()};
+function renderSales(){var L=DB.leads||[],tot=L.length,won=L.filter(function(x){return x.st===4}).length,pv=0,wv=0;
+ L.forEach(function(x){if(x.st===4)wv+=x.val;else if(!x.lost)pv+=x.val});
+ $("sst").innerHTML=tot?ST.map(function(n,i){return n+": <b>"+fa(L.filter(function(x){return x.st===i&&!x.lost}).length)+"</b>"}).join(" · ")+"<br>نرخ تبدیل: <b>"+fa(Math.round(won/tot*100))+"٪</b> · ارزش در جریان: <b>"+money(pv)+"</b> · فروش نهایی: <b>"+money(wv)+"</b>"+(won?" · میانگین هر فروش: <b>"+money(Math.round(wv/won))+"</b>":"")+" "+esc(UN()):"";
+ $("slst").innerHTML=L.slice().sort(function(a,b){return a.lost-b.lost||a.st-b.st}).map(function(x){var d=x.nx?jk(x.nx)-todayN():null;
+  return'<div class="it" style="opacity:'+(x.lost?.45:1)+'"><span class="nm"><b>'+esc(x.name)+"</b> · "+ST[x.st]+(x.val?" · "+money(x.val):"")+"<br><small class=\"mu\">"+(x.lost?"از دست رفت":x.nx?(d<0?'<span style="color:var(--red)">پیگیری '+fa(-d)+" روز عقب‌افتاده</span>":d===0?"پیگیری امروز":"پیگیری "+fa(d)+" روز دیگر"):"بدون پیگیری")+'</small></span>'+(x.st<4&&!x.lost?'<button class="g" data-sn="'+x.id+'">مرحله بعد</button><button class="g" data-sf="'+x.id+'">📅</button>':"")+'<button class="g" data-sl="'+x.id+'">'+(x.lost?"↩":"✗")+'</button><button class="g" data-xs2="'+x.id+'">×</button></div>'}).join("")}
+$("slst").onclick=function(e){var D=e.target.dataset,L=DB.leads||[];
+ L.forEach(function(x){if(x.id===D.sn&&x.st<4){x.st++;if(x.st===4&&x.val&&confirm("مبلغ این فروش به‌عنوان درآمد در بخش مالی ثبت شود؟"))DB.tx.push({id:uid(),date:key(t0.jy,t0.jm,t0.jd),type:"in",amt:x.val,cat:"فروش",note:x.name.slice(0,80)})}
+  if(x.id===D.sf){x.nx=sK();var r={id:uid(),title:"پیگیری فروش: "+x.name,date:x.nx,time:"09:00",done:false,notified:false};if(dueDate(r)>new Date())DB.rem.push(r);toast("پیگیری برای روز انتخاب‌شده ثبت شد.")}
+  if(x.id===D.sl)x.lost=x.lost?0:1});
+ if(D.xs2)DB.leads=L.filter(function(x){return x.id!==D.xs2});if(D.sn||D.sf||D.sl||D.xs2){save();render()}};
+
+/* ادغام داده‌های جدید در بازیابی پشتیبان */
+var _mg4=merge;merge=function(o){_mg4(o);if(!o||typeof o!=="object")return;var re=/^[\w-]{1,40}$/,dr=/^\d{4}-\d{1,2}-\d{1,2}$/;
+ function ad(n,f){DB[n]=DB[n]||[];(Array.isArray(o[n])?o[n]:[]).forEach(function(x){if(x&&re.test(x.id)&&!DB[n].some(function(c){return c.id===x.id})){var y=f(x);if(y)DB[n].push(y)}})}
+ ad("lg",function(x){return(x.s==="y"||x.s==="q")&&x.name?{id:x.id,s:x.s,y:+x.y||t0.jy,q:Math.min(4,Math.max(1,+x.q||1)),name:String(x.name).slice(0,100),p:Math.max(0,Math.min(100,+x.p||0))}:0});
+ ad("leads",function(x){return x.name?{id:x.id,name:String(x.name).slice(0,60),val:Math.max(0,Math.round(+x.val||0)),st:Math.min(4,Math.max(0,+x.st||0)),nx:dr.test(x.nx)?x.nx:"",lost:x.lost?1:0}:0});
+ if(o.pri&&typeof o.pri==="object"){DB.pri=DB.pri||{};Object.keys(o.pri).forEach(function(k){var a=o.pri[k];if(dr.test(k)&&!DB.pri[k]&&Array.isArray(a))DB.pri[k]=a.slice(0,3).map(function(x){return{t:String(x&&x.t||"").slice(0,80),d:x&&x.d?1:0}})})}
+ if(o.rev&&typeof o.rev==="object"){DB.rev=DB.rev||{};Object.keys(o.rev).forEach(function(k){var v=o.rev[k];if(/^[wm][\d-]{1,12}$/.test(k)&&!DB.rev[k]&&v&&typeof v==="object"){var r={};Object.keys(v).slice(0,6).forEach(function(i){if(/^\d$/.test(i))r[i]=String(v[i]).slice(0,1000)});DB.rev[k]=r}})}
+ if(o.fmin&&typeof o.fmin==="object"){DB.fmin=DB.fmin||{};Object.keys(o.fmin).forEach(function(k){if(dr.test(k)&&!DB.fmin[k]&&o.fmin[k]>0)DB.fmin[k]=Math.min(1440,+o.fmin[k])})}
+ if(!DB.big&&o.big&&o.big.amount>0)DB.big={name:String(o.big.name||"هدف بزرگ").slice(0,60),amount:Math.round(+o.big.amount)};
+ if(!DB.rules&&typeof o.rules==="string")DB.rules=o.rules.slice(0,2000)};
+var _r6=render;render=function(){_r6();renderPri();renderRev();renderLg();renderBig();renderSales()};
+
+/* ===== نسخه ۱٫۰۴: هشدارهای هوشمند، امتیاز رشد، وضعیت فعلی، مهارت‌ها، محاسبه‌گرها ===== */
+MODS.skills={n:"مهارت‌ها: سطح، ساعت تمرین و نمونه‌کار",min:"pro"};MODS.calcpro={n:"محاسبه‌گرهای مهارت و درآمد (بازده مهارت، قیمت‌گذاری فریلنس)",min:"pro"};MODS.calcbiz={n:"محاسبه‌گرهای کسب‌وکار (CAC، CLV، سربه‌سر، حاشیه سود، پیش‌بینی درآمد)",min:"business"};
+$("occ").insertAdjacentHTML("beforebegin",
+'<div class="card" id="alc"><h3>هشدارها و پیشنهادها 🔔</h3><div id="all"></div><button class="g" id="alt" style="margin-top:8px">پیشنهاد اولویت‌های فردا</button></div>'+
+'<div class="card" id="gsc"><h3>امتیاز رشد 🚀</h3><div style="display:flex;align-items:center;gap:14px"><b id="gsv" style="font-size:2.6rem;min-width:84px;text-align:center"></b><div style="flex:1"><b id="gsl"></b><div class="mu" id="gsn"></div></div></div><div id="gsa"></div><details style="margin-top:10px"><summary class="mu">وضعیت فعلی من و فاصله تا هدف</summary><div class="row"><input id="sti" inputmode="numeric" placeholder="درآمد ماهانه فعلی"><input id="stt" inputmode="numeric" placeholder="هدف درآمد سالانه"></div><div class="row"><input id="stv" inputmode="numeric" placeholder="پس‌انداز فعلی"><input id="std" inputmode="numeric" placeholder="کل بدهی"></div><div class="row"><input id="stk" inputmode="decimal" placeholder="ساعت آزاد در روز"><input id="stp" inputmode="numeric" placeholder="پروژه فعال"></div><button id="stb2">ذخیره و محاسبه</button><p id="stx"></p></details></div>');
+document.querySelectorAll(".wrap>section")[1].insertAdjacentHTML("beforeend",
+'<div class="card" id="skc"><h3>مهارت‌ها 🧠</h3><div class="row"><input id="skn" placeholder="مهارت (مثلاً فروش، طراحی)" maxlength="40"><button id="ska">افزودن</button></div><div id="skls"></div></div>'+
+'<div class="card" id="clc"><h3>محاسبه‌گرها 🧮</h3><select id="cls"></select><div id="clf"></div><button id="clb">محاسبه</button><div id="clr" style="margin-top:8px"></div></div>');
+[["alc","cal"],["gsc","cal"],["skc","goal"],["clc","goal"]].forEach(function(a){var c=$(a[0]);c.classList.add("pgc");c.dataset.pg=a[1]});
+MCARDS.skills=[$("skc")];
+function avg(a){return a.length?a.reduce(function(x,y){return x+y},0)/a.length:null}
+function cl01(v){return Math.max(0,Math.min(100,v))}
+function dk(i){var d=d2j(todayN()-i);return key(d.jy,d.jm,d.jd)}
+
+/* هشدارها */
+function alerts(){var A=[],tj=todayN(),tk=dk(0),i,u=esc(UN());
+ function add(l,t,s,a){A.push({l:l,t:t,s:s,a:a||""})}
+ var gs=DB.goals[t0.jy+"-"+t0.jm]||[],el=t0.jd/mLen(t0.jy,t0.jm)*100,lag=gs.filter(function(g){return goalPct(g).p<el-25});
+ if(lag.length)add("w",fa(lag.length)+" هدف این ماه از زمان‌بندی عقب‌تر است.","اولویت‌بندی مجدد؛ برای هر هدف امروز یک اقدام کوچک بگذار.","اقدام روی هدف «"+lag[0].name+"»");
+ var od=0,odt="";for(i=1;i<=14;i++){(DB.tasks[dk(i)]||[]).forEach(function(t){if(!t.done){od++;odt=odt||t.title}})}
+ if(od>=3)add("w",fa(od)+" برنامه از دو هفته اخیر انجام نشده است.","کارهای غیرضروری را حذف و مهم‌ها را به امروز منتقل کن.","انجام کار معوق: "+odt);
+ var hk=DB.hc[tk]||{};DB.habits.forEach(function(h){var n=streak(h.id);if(n>=3&&!hk[h.id])add("i","زنجیره «"+h.name+"» ("+fa(n)+" روز) امروز هنوز ثبت نشده.","قبل از پایان روز انجامش بده تا زنجیره نشکند.","انجام عادت: "+h.name)});
+ if(!((DB.pri||{})[tk]||[]).some(function(x){return x.t}))add("i","اولویت‌های امروز هنوز مشخص نشده.","سه کار مهم امروز را در صفحه برنامه‌ها بنویس.");
+ if(can("finance")){var pre=t0.jy+"-"+t0.jm+"-",out=0;DB.tx.forEach(function(t){if(t.type==="out"&&t.date.indexOf(pre)===0)out+=t.amt});var bd=DB.budget[t0.jy+"-"+t0.jm]||0;
+  if(bd&&out>bd)add("w","هزینه‌های این ماه ("+money(out)+") از بودجه ("+money(bd)+" "+u+") بیشتر شده.","دسته‌های قابل کاهش را در بخش مالی بررسی کن.");else if(bd&&out>=bd*.8)add("i","بیش از ۸۰٪ بودجه این ماه مصرف شده است.","هزینه‌های غیرضروری را تا پایان ماه کنترل کن.")}
+ if(can("debts")){var n=(DB.debt||[]).filter(function(x){return !x.paid&&x.due&&jk(x.due)<tj}).length;if(n)add("w",fa(n)+" مورد چک، قسط یا بدهی از سررسید گذشته است.","پرداخت یا تسویه را همین امروز انجام بده.","تسویه موارد سررسیدگذشته")}
+ if(can("sales")){var m=(DB.leads||[]).filter(function(x){return !x.lost&&x.st<4&&x.nx&&jk(x.nx)<tj}).length;if(m)add("w",fa(m)+" مشتری بالقوه موعد پیگیری‌اش گذشته است.","پیگیری‌های معوق را قبل از سرنخ‌های جدید انجام بده.","پیگیری مشتریان معوق")}
+ if(can("skills"))(DB.sk||[]).forEach(function(x){if(x.hrs>=20&&!x.port)add("i","روی «"+x.name+"» "+fa(x.hrs)+" ساعت وقت گذاشته‌ای ولی نمونه‌کاری ثبت نشده.","یک پروژه عملی برای اثبات مهارت تعریف کن.","ساخت نمونه‌کار برای "+x.name)});
+ if(can("biggoal")&&DB.big){var y0=j2d(t0.jy,1,1),ex=DB.big.amount*(tj-y0+1)/365,yr=incR(y0,y0+364);if(yr<ex*.9)add("w","درآمد امسال ("+money(Math.round(yr))+" "+u+") از روند لازم برای هدف بزرگ عقب‌تر است.","فعالیت‌های درآمدزا را اولویت اول روز بگذار.","مهم‌ترین کار درآمدزا")}
+ var cur=0,j=tj;if(!anyDone(j))j--;while(anyDone(j)){cur++;j--}
+ if(cur>=7)add("g","زنجیره روزانه‌ات "+fa(cur)+" روز است. 🔥","همین ریتم را حفظ کن.");
+ if(!A.length)add("g","همه‌چیز طبق برنامه است ✅","ادامه بده.");
+ return A}
+var AL={w:["⚠️","rgba(245,158,11,.16)"],i:["💡","rgba(56,189,248,.14)"],g:["✅","rgba(20,184,166,.14)"]};
+function renderAlerts(){$("all").innerHTML=alerts().slice(0,6).map(function(x){var c=AL[x.l];return'<div style="display:flex;gap:8px;padding:8px 10px;border-radius:10px;margin:6px 0;background:'+c[1]+'"><span>'+c[0]+'</span><div><b>'+esc(x.t)+'</b><div class="mu">'+esc(x.s)+"</div></div></div>"}).join("")}
+$("alt").onclick=function(){var d=d2j(todayN()+1),tk=key(d.jy,d.jm,d.jd),a=alerts().filter(function(x){return x.a}).slice(0,3);
+ if(!a.length)return toast("پیشنهاد اقدامی وجود ندارد؛ وضعیتت خوب است!");
+ if(((DB.pri||{})[tk]||[]).some(function(x){return x.t}))return toast("برای فردا از قبل اولویت ثبت کرده‌ای.");
+ DB.pri=DB.pri||{};DB.pri[tk]=[0,1,2].map(function(i){return{t:a[i]?a[i].a.slice(0,80):"",d:0}});save();toast("اولویت‌های فردا ثبت شد.")};
+
+/* امتیاز رشد */
+function gscore(){var tj=todayN(),ax=[],i,fin=can("finance"),biz=can("sales");
+ var gs=(DB.goals[t0.jy+"-"+t0.jm]||[]).map(function(g){return goalPct(g).p}).concat((DB.lg||[]).filter(function(x){return x.y===t0.jy}).map(function(x){return x.p}));
+ ax.push({n:"هدف و پیشرفت",k:"g",v:avg(gs),why:gs.length?"میانگین پیشرفت "+fa(gs.length)+" هدف":"هدفی ثبت نشده"});
+ var H=DB.habits.length,hd=0,td=0,tn=0;
+ for(i=0;i<14;i++){var k=dk(i),c=DB.hc[k]||{};DB.habits.forEach(function(h){if(c[h.id])hd++});(DB.tasks[k]||[]).forEach(function(t){tn++;if(t.done)td++})}
+ var pt=[];if(H)pt.push(hd/(H*14)*100);if(tn)pt.push(td/tn*100);
+ ax.push({n:"نظم و استمرار",k:"d",v:avg(pt),why:pt.length?"عادت‌ها و برنامه‌های ۱۴ روز اخیر":"عادت یا برنامه‌ای ثبت نشده"});
+ var fm=0;for(i=0;i<7;i++)fm+=(DB.fmin||{})[dk(i)]||0;
+ ax.push({n:"کار عمیق",k:"f",v:cl01(fm/300*100),why:fa(Math.round(fm/6)/10)+" ساعت تمرکز در ۷ روز (هدف ۵ ساعت)"});
+ if(fin){var pre=t0.jy+"-"+t0.jm+"-",inc=0,out=0;DB.tx.forEach(function(t){if(t.date.indexOf(pre)===0){if(t.type==="in")inc+=t.amt;else out+=t.amt}});
+  var bd=DB.budget[t0.jy+"-"+t0.jm]||0,fv=null,fw="تراکنش درآمدی ثبت نشده";
+  if(inc>0){var sr=(inc-out)/inc;fv=cl01(sr/.2*100);fw="نرخ پس‌انداز ماه "+fa(Math.round(sr*100))+"٪ (هدف ۲۰٪)";if(bd)fv=(fv+(out<=bd?100:cl01(bd/out*100)))/2}
+  ax.push({n:"عملکرد مالی",k:"m",v:fv,why:fw})}
+ if(biz){var L=(DB.leads||[]).filter(function(x){return !x.lost}),bv=null,bw="سرنخی ثبت نشده";
+  if(L.length){var ac=L.filter(function(x){return x.st<4}),ok=ac.filter(function(x){return !x.nx||jk(x.nx)>=tj}).length,p1=ac.length?ok/ac.length*100:100,p2=L.filter(function(x){return x.st===4}).length/L.length*100;bv=cl01(p1*.5+Math.min(100,p2*2)*.5);bw="پیگیری به‌روز "+fa(Math.round(p1))+"٪ · نرخ تبدیل "+fa(Math.round(p2))+"٪"}
+  ax.push({n:"کسب‌وکار",k:"b",v:bv,why:bw})}
+ var W=biz?{g:20,d:25,f:10,m:25,b:20}:fin?{g:25,d:30,f:15,m:30}:{g:30,d:40,f:30},sw=0,sv=0,has=0;
+ ax.forEach(function(a){if(a.v!=null&&!(a.k==="f"&&fm===0)){sw+=W[a.k];sv+=W[a.k]*a.v;has=1}});
+ return{ax:ax,score:has?Math.round(sv/sw):null}}
+function renderScore2(){var g=gscore(),sc=g.score;
+ $("gsv").textContent=sc==null?"—":fa(sc);$("gsl").textContent=sc==null?"هنوز داده کافی نیست":sc>=90?"عالی":sc>=70?"عملکرد قوی":sc>=40?"در حال رشد":"شروع مسیر";
+ $("gsn").textContent=sc==null?"چند روز عادت، برنامه یا هدف ثبت کن تا امتیازت محاسبه شود.":"از ۱۰۰ · بر پایه داده‌های ثبت‌شده؛ تضمین نتیجه نیست.";
+ $("gsa").innerHTML=g.ax.map(function(a){return'<div style="margin:8px 0"><div class="it"><span class="nm">'+a.n+"</span><b>"+(a.v==null?"بدون داده":fa(Math.round(a.v))+"٪")+"</b></div>"+BAR(a.v||0)+'<small class="mu">'+esc(a.why)+"</small></div>"}).join("");renderStatus()}
+$("stb2").onclick=function(){var f=function(i){var v=Math.max(0,num($(i).value));return isFinite(v)?v:0};DB.status={inc:f("sti"),t:f("stt"),sav:f("stv"),debt:f("std"),hrs:Math.min(24,f("stk")),proj:Math.round(f("stp"))};save();renderStatus()};
+function renderStatus(){var s=DB.status;if(!s){$("stx").textContent="";return}
+ [["sti","inc"],["stt","t"],["stv","sav"],["std","debt"],["stk","hrs"],["stp","proj"]].forEach(function(p){if(document.activeElement!==$(p[0]))$(p[0]).value=s[p[1]]||""});
+ var u=esc(UN()),t=["ارزش خالص (پس‌انداز منهای بدهی): <b>"+money(s.sav-s.debt)+"</b> "+u],A=s.t||(DB.big&&DB.big.amount)||0;
+ if(A&&s.inc){var gap=Math.max(0,A-s.inc*12);t.push("درآمد فعلی تو ("+money(s.inc*12)+" در سال) "+money(gap)+" تا هدف فاصله دارد؛ حدود <b>"+money(gap/12)+"</b> درآمد ماهانه اضافه لازم است.");if(s.hrs)t.push("با "+fa(s.hrs)+" ساعت وقت آزاد در روز، هر ساعت باید حدود <b>"+money(A/(s.hrs*365))+"</b> درآمد بسازد.")}
+ if(s.proj>3)t.push("⚠️ "+fa(s.proj)+" پروژه فعال زیاد است؛ تمرکز روی یک پروژه اصلی معمولاً سرعت را بالا می‌برد.");
+ $("stx").innerHTML=t.join("<br>")}
+
+/* مهارت‌ها */
+function renderSk(){$("skls").innerHTML=(DB.sk||[]).map(function(x){return'<div style="margin:10px 0"><div class="it"><span class="nm"><b>'+esc(x.name)+"</b> · "+fa(x.hrs)+" ساعت · "+fa(x.port)+' نمونه‌کار</span><button class="g" data-skh="'+x.id+'">+ ساعت</button><button class="g" data-skp="'+x.id+'">+ نمونه‌کار</button><button class="g" data-skx="'+x.id+'">×</button></div><div class="row" style="align-items:center"><small class="mu">سطح من (۰ تا ۱۰۰)</small><input type="number" min="0" max="100" value="'+x.lvl+'" data-skl="'+x.id+'" style="max-width:70px"></div>'+BAR(x.lvl)+"</div>"}).join("")||'<p class="mu">مهارت‌هایی که می‌خواهی به درآمد تبدیل کنی را اینجا ثبت کن.</p>'}
+$("ska").onclick=function(){var n=$("skn").value.trim();if(!n)return toast("نام مهارت را بنویسید.");DB.sk=DB.sk||[];DB.sk.push({id:uid(),name:n,lvl:0,hrs:0,port:0});$("skn").value="";save();render()};
+$("skls").onclick=function(e){var D=e.target.dataset,S=DB.sk||[];
+ if(D.skh){var v=num(prompt("چند ساعت تمرین/یادگیری؟")||"");if(v>0&&v<=24)S.forEach(function(x){if(x.id===D.skh)x.hrs=Math.round((x.hrs+v)*10)/10})}
+ else if(D.skp)S.forEach(function(x){if(x.id===D.skp)x.port++});
+ else if(D.skx){if(confirm("این مهارت حذف شود؟"))DB.sk=S.filter(function(x){return x.id!==D.skx})}else return;save();render()};
+$("skls").onchange=function(e){var id=e.target.dataset.skl;if(!id)return;(DB.sk||[]).forEach(function(x){if(x.id===id)x.lvl=Math.max(0,Math.min(100,Math.round(num(e.target.value))||0))});save();render()};
+
+/* محاسبه‌گرها */
+var CM=function(n){return"<b>"+money(Math.round(n))+"</b> "+esc(UN())},CP=function(n){return"<b>"+fa(Math.round(n*10)/10)+"٪</b>"},CF=function(n){return"<b>"+fa(Math.round(n*10)/10)+"</b>"};
+var CALC=[
+{id:"g",n:"هدف مالی",m:"",f:[["t","هدف درآمد/سود سالانه"],["c","درآمد/سود فعلی سالانه"],["mo","مدت برنامه (ماه)",12]],r:function(v){var gap=Math.max(0,v.t-v.c),mo=v.mo||12;return["فاصله تا هدف: "+CM(gap),"میانگین ماهانه لازم: "+CM(gap/mo),"هفتگی: "+CM(gap/(mo*4.345))+" · روزانه: "+CM(gap/(mo*30.4)),"<small>تقسیم ساده است؛ رشد مرکب، مالیات، هزینه و نوسان درآمد لحاظ نشده.</small>"]}},
+{id:"s",n:"پس‌انداز",m:"",f:[["p","پس‌انداز ماهانه"],["mo","مدت (ماه)"],["r","سود سالانه ٪ (اختیاری)",0]],r:function(v){var r=v.r/1200,fv=r?v.p*(Math.pow(1+r,v.mo)-1)/r:v.p*v.mo;return["مجموع واریزی: "+CM(v.p*v.mo),"ارزش نهایی: "+CM(fv),"سود حاصل: "+CM(fv-v.p*v.mo)]}},
+{id:"t",n:"تخصیص زمان",m:"",f:[["a","ساعت بیداری در روز",16],["h","ساعت کار روی هدف در روز"]],r:function(v){return["سهم هدف از روز: "+CP(v.h/v.a*100),"ساعت در هفته: "+CF(v.h*7)+" · در سال: "+CF(v.h*365)]}},
+{id:"sr",n:"بازده مهارت",m:"calcpro",f:[["c","هزینه دوره/آموزش"],["h","ساعت یادگیری"],["i","افزایش درآمد ماهانه پس از یادگیری"]],r:function(v){return["بازگشت سرمایه در: "+CF(v.c/v.i)+" ماه","بازده سالانه: "+CP((v.i*12-v.c)/v.c*100),"درآمد سالانه به‌ازای هر ساعت یادگیری: "+CM(v.i*12/v.h)]}},
+{id:"fp",n:"قیمت‌گذاری فریلنس",m:"calcpro",f:[["t","درآمد ماهانه هدف"],["c","هزینه‌های ماهانه"],["h","ساعت کاری در ماه"],["b","درصد زمان قابل‌فروش",60]],r:function(v){var r=(v.t+v.c)/(v.h*v.b/100);return["نرخ ساعتی حداقل: "+CM(r),"نرخ روزانه (۶ ساعت): "+CM(r*6)]}},
+{id:"lt",n:"زمان یادگیری",m:"calcpro",f:[["h","ساعت لازم تا تسلط"],["d","ساعت یادگیری در روز"]],r:function(v){var d=v.h/v.d;return["حدود "+CF(d)+" روز","یعنی نزدیک "+CF(d/30.4)+" ماه"]}},
+{id:"cac",n:"هزینه جذب مشتری (CAC)",m:"calcbiz",f:[["s","هزینه بازاریابی و فروش"],["n","تعداد مشتری جدید"]],r:function(v){return["CAC: "+CM(v.s/v.n)]}},
+{id:"clv",n:"ارزش طول عمر مشتری (CLV)",m:"calcbiz",f:[["a","میانگین مبلغ هر خرید"],["f","تعداد خرید در سال"],["y","سال‌های ماندگاری مشتری"],["m","حاشیه سود ٪"],["c","CAC (اختیاری)",0]],r:function(v){var l=v.a*v.f*v.y*v.m/100;return["CLV: "+CM(l)].concat(v.c?["نسبت CLV به CAC: "+CF(l/v.c)+" (حدود ۳ یا بیشتر معمولاً مطلوب است)"]:[])}},
+{id:"pm",n:"حاشیه سود",m:"calcbiz",f:[["r","درآمد"],["c","هزینه‌ها"]],r:function(v){return["سود: "+CM(v.r-v.c),"حاشیه سود: "+CP((v.r-v.c)/v.r*100)]}},
+{id:"be",n:"نقطه سربه‌سر",m:"calcbiz",f:[["f","هزینه ثابت ماهانه"],["p","قیمت هر واحد"],["v","هزینه متغیر هر واحد"]],r:function(v){var u=v.f/(v.p-v.v);return["تعداد سربه‌سر: "+CF(Math.ceil(u))+" واحد در ماه","درآمد سربه‌سر: "+CM(u*v.p)]}},
+{id:"rf",n:"پیش‌بینی درآمد",m:"calcbiz",f:[["c","درآمد فعلی ماهانه"],["g","رشد ماهانه ٪"],["n","تعداد ماه",12]],r:function(v){var g=v.g/100,t=0,x=v.c;for(var i=0;i<v.n;i++){x=i?x*(1+g):x;t+=x}return["درآمد ماه آخر: "+CM(x),"مجموع درآمد دوره: "+CM(t),"<small>فرض ثابت‌بودن نرخ رشد؛ پیش‌بینی قطعی نیست.</small>"]}}];
+function renderCalcSel(){var cur=$("cls").value;$("cls").innerHTML=CALC.map(function(c){var lk=c.m&&!can(c.m);return'<option value="'+c.id+'">'+(lk?"🔒 ":"")+c.n+"</option>"}).join("");if(cur)$("cls").value=cur;calcForm()}
+function calcForm(){var c=CALC.filter(function(x){return x.id===$("cls").value})[0];$("clr").innerHTML="";$("clf").innerHTML=c.f.map(function(f){return'<p class="mu" style="margin:6px 0 2px">'+f[1]+'</p><input inputmode="decimal" data-cf="'+f[0]+'"'+(f[2]!=null?' value="'+f[2]+'"':"")+">"}).join("")}
+$("cls").onchange=calcForm;
+$("clb").onclick=function(){var c=CALC.filter(function(x){return x.id===$("cls").value})[0];
+ if(c.m&&!can(c.m))return $("clr").innerHTML="🔒 این محاسبه‌گر مخصوص پلن "+pname(MODS[c.m].min)+(MODS[c.m].min==="business"?"":" و بالاتر")+" است.";
+ var v={};[].forEach.call($("clf").querySelectorAll("input"),function(i){v[i.dataset.cf]=num(i.value)});
+ var out;try{out=c.r(v).join("<br>")}catch(e){out=""}
+ $("clr").innerHTML=(!out||/NaN|Infinity/.test(out))?"مقدارها را کامل و معتبر وارد کنید.":out};
+
+/* ادغام داده‌های جدید در بازیابی پشتیبان */
+var _mg5=merge;merge=function(o){_mg5(o);if(!o||typeof o!=="object")return;DB.sk=DB.sk||[];
+ (Array.isArray(o.sk)?o.sk:[]).forEach(function(x){if(x&&/^[\w-]{1,40}$/.test(x.id)&&x.name&&!DB.sk.some(function(c){return c.id===x.id}))DB.sk.push({id:x.id,name:String(x.name).slice(0,40),lvl:Math.max(0,Math.min(100,+x.lvl||0)),hrs:Math.max(0,+x.hrs||0),port:Math.max(0,Math.round(+x.port||0))})});
+ if(!DB.status&&o.status&&typeof o.status==="object"){var q=o.status,f=function(v){return Math.max(0,+v||0)};DB.status={inc:f(q.inc),t:f(q.t),sav:f(q.sav),debt:f(q.debt),hrs:Math.min(24,f(q.hrs)),proj:Math.round(f(q.proj))}}};
+var _r7=render;render=function(){_r7();renderAlerts();renderScore2();renderSk();renderCalcSel()};
 function rank(p){var i=PLANS.indexOf(p);return i<0?0:i}
 function can(m){var d=MODS[m];if(!d){try{console.warn("ماژول ناشناخته: "+m)}catch(e){}return false}return rank(PLAN)>=rank(d.min)||XMOD.indexOf(m)>=0}
 function pname(p){return PLAN_FA[p]||p}
